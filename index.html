@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Móveis Planejados 3 Irmãos</title>
-<meta name="claude:search" content="Site de uma marcenaria de móveis planejados em Araraquara: cozinhas, dormitórios, closets e armários sob medida. Mostra horário de funcionamento com aviso de aberto ou fechado agora, endereço, avaliação e contatos diretos por WhatsApp, telefone e endereço para orçamento. Visual moderno em preto, branco e vermelho com a logo da empresa, com fotos reais de cozinhas, quarto e estantes, galeria ampliável e foto da fachada.">
+<meta name="claude:search" content="Site de uma marcenaria de móveis planejados em Araraquara: cozinhas, dormitórios, closets e armários sob medida. Mostra horário de funcionamento com aviso de aberto ou fechado agora, endereço, avaliação e contatos diretos por WhatsApp, telefone e endereço para orçamento. Visual moderno em preto, branco e vermelho com a logo da empresa, com fotos reais de cozinhas, quarto e estantes, galeria ampliável, foto da fachada e animações 3D que revelam as seções ao rolar.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23000%22/%3E%3Ctext x=%2232%22 y=%2250%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2252%22 fill=%22%23e21924%22%3E3%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,6 +79,15 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;opacity:1}
 .kicker{font:500 13px Jost,sans-serif;letter-spacing:.45em;text-transform:uppercase;color:#d0d0d0;margin-bottom:18px}
 @media(max-width:600px){.kicker{letter-spacing:.22em;font-size:12px}}
 .svc .ic{background:var(--acc)!important}
+
+/* 3D scroll reveal */
+.rv{opacity:0;transform:perspective(1100px) rotateX(24deg) translate3d(0,60px,-80px);transform-origin:50% 100%;transition:opacity .8s ease,transform 1s cubic-bezier(.2,.75,.2,1);will-change:transform,opacity}
+.rv.l{transform:perspective(1100px) rotateY(28deg) translate3d(-70px,0,-80px);transform-origin:0 50%}
+.rv.r{transform:perspective(1100px) rotateY(-28deg) translate3d(70px,0,-80px);transform-origin:100% 50%}
+.rv.z{transform:perspective(1100px) rotateX(-14deg) scale(.86) translate3d(0,40px,-120px)}
+.rv.in{opacity:1;transform:none}
+.art img,.big3{will-change:transform}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
 /* services */
 section{padding:clamp(56px,8vw,104px) 0}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
@@ -425,6 +434,40 @@ document.getElementById('lbNext').addEventListener('click',()=>show(cur+1));
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 $('yr').textContent=new Date().getFullYear();
+
+/* 3D scroll animations */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){
+ const groups=[
+  ['.head',''],['.svc','z'],['.ph','lr'],['.step',''],['.panel','lr'],['.way','r'],['.quote .head,.quote .lead,.contact','l']
+ ];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target;io.unobserve(el);
+  el.classList.add('in');
+  setTimeout(()=>{el.classList.remove('rv','in','l','r','z');el.style.transitionDelay=''},1400+(parseFloat(el.style.transitionDelay)||0)*1000);
+ }),{threshold:.12,rootMargin:'0px 0px -20px 0px'});
+ for(const [sel,kind] of groups){
+  const els=[...document.querySelectorAll(sel)];
+  els.forEach((el,i)=>{
+   if(el.closest('.hero'))return;
+   const k=kind==='lr'?(i%2?'r':'l'):kind;
+   el.classList.add('rv');if(k)el.classList.add(k);
+   el.style.transitionDelay=(Math.min(i%4,3)*0.12)+'s';
+   io.observe(el);
+  });
+ }
+ /* hero: photo tilts back in 3D and the big 3 drifts as you scroll */
+ const hi=document.querySelector('.art img'),b3=document.querySelector('.big3');
+ let tick=false;
+ const move=()=>{tick=false;const y=Math.min(scrollY,900);
+  if(hi)hi.style.transform=`perspective(1200px) rotateX(${y/30}deg) scale(${1-y/4000})`;
+  if(b3)b3.style.transform=`translate3d(0,${y*.35}px,0) rotate(${y/40}deg)`;};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(move)}},{passive:true});
+ /* intro for the hero */
+ document.querySelectorAll('.hero .wrap > div > *').forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=(i*0.08)+'s';requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1600+i*80)});
+}
+
 }
 </script>
 </body>
