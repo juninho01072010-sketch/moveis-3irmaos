@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0a0e17">
 <title>TatiBet — Jogos (Demo)</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <style>
   :root{
     --bg:#0a0e17; --bg2:#0e1420; --panel:#131a28; --panel2:#1a2334; --panel3:#212c40; --line:#26324a;
@@ -93,22 +94,24 @@
   .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:8px}
   .tab{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
   .tab.hide{display:none}
-  .tab .gthumb{position:relative;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;background:var(--g,linear-gradient(160deg,#2a3550,#141b2a))}
+  .tab .gthumb{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:var(--g,linear-gradient(160deg,#2a3550,#141b2a))}
   .tab .gthumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,14,23,.75));pointer-events:none}
   .tab .gthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .tab .ic{font-size:3.6rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
   .tab .badge{position:absolute;top:10px;left:10px;z-index:3;font-size:.65rem;font-weight:900;letter-spacing:.6px;padding:3px 8px;border-radius:6px;background:var(--gold);color:#2a1d00}
-  .tab .badge.hot{background:var(--red);color:#fff}
+  .tab .badge.hot{background:#c42435;color:#fff}
   .tab .badge.new{background:var(--brand);color:#04140c}
   .tab .play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(10,14,23,.45);opacity:0;transition:opacity .2s}
   .tab .play i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#04140c;font-size:1.3rem;box-shadow:0 0 0 8px rgba(25,230,140,.2);transform:scale(.7);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   .tab .meta{padding:10px 12px 12px}
   .tab b{display:block;font-family:var(--display);font-size:1rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tab .sub{display:block;color:var(--muted);font-size:.75rem;font-weight:600;margin-top:2px}
-  .tab:hover{transform:translateY(-4px);border-color:#3a4864;box-shadow:0 14px 30px rgba(0,0,0,.4)}
-  .tab:hover .play{opacity:1}
-  .tab:hover .play i{transform:scale(1)}
-  .tab:hover .thumb img,.tab:hover .ic{transform:scale(1.06)}
+  @media (hover:hover){
+    .tab:hover{transform:translateY(-4px);border-color:#3a4864;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+    .tab:hover .play{opacity:1}
+    .tab:hover .play i{transform:scale(1)}
+    .tab:hover .gthumb img,.tab:hover .ic{transform:scale(1.06)}
+  }
   .tab.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 10px 30px rgba(25,230,140,.18)}
   .tab.active .meta{background:linear-gradient(180deg,rgba(25,230,140,.12),transparent)}
   .tab.active b::after{content:" ● jogando";font-family:var(--font);font-size:.62rem;font-weight:800;color:var(--brand);letter-spacing:.3px;vertical-align:middle}
@@ -251,7 +254,6 @@
 
   @media (max-width:1100px){
     .tabs{grid-template-columns:repeat(3,1fr)}
-    .tab .gthumb{aspect-ratio:4/3}
   }
   @media (max-width:900px){
     .nav{display:none}
@@ -278,14 +280,18 @@
     .hero{padding:24px 18px;border-radius:18px;min-height:0}
     .hero p{font-size:.92rem}
     .trust{gap:10px;font-size:.75rem}
-    .tabs{gap:10px}
+    .tabs{gap:10px;grid-template-columns:repeat(2,1fr)}
+    #refill{display:none}
     .tab .ic{font-size:2.4rem}
     .tab .meta{padding:8px 9px 10px}
     .tab b{font-size:.85rem}
     .tab .sub{font-size:.66rem}
     .tab.active b::after{content:""}
-    .tab .badge{top:6px;left:6px;font-size:.55rem;padding:2px 6px}
-    .stage{min-height:380px;padding:16px}
+    .tab .badge{top:6px;left:auto;right:6px;font-size:.55rem;padding:2px 6px}
+    .stage{min-height:0;padding:16px}
+    .crash-box{height:200px}
+    .controls .desc{display:none}
+    .controls{gap:10px;padding:14px}
     .bac-table{grid-template-columns:1fr;border-radius:60px 60px 18px 18px;padding:18px}
     .card{width:56px;height:84px}
     .foot{grid-template-columns:1fr}
@@ -328,7 +334,7 @@
         <a class="btn" href="#lobby">Escolher jogo</a>
         <button class="btn ghost" type="button" data-refill>🎁 Pegar 1.000 TC grátis</button>
       </div>
-      <div class="trust"><span>🔒 Sem depósito</span><span>🪙 Créditos fictícios</span><span>🔞 Só para maiores de 18</span></div>
+      <div class="trust"><span>🔒 Depósito simulado</span><span>🪙 Créditos fictícios</span><span>🔞 Só para maiores de 18</span></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="orb o1">💣</div>
@@ -407,11 +413,11 @@
       <h2>🚀 Crash</h2>
       <p class="desc">O multiplicador sobe até explodir. Retire antes do crash para ganhar.</p>
       <div><label>Valor da aposta</label><div class="amt" data-for="crash"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
-      <div><label>Auto retirar em (opcional)</label><input class="field" id="crashAuto" type="number" step="0.1" min="1.01" placeholder="ex: 2.00"></div>
+      <div><label>Auto retirar em (opcional)</label><input class="field" id="crashAuto" type="number" step="0.1" min="1.01" placeholder="ex: 2.00 (ponto)"></div>
       <button class="btn full" id="crashBtn">Apostar</button>
     </div>
     <div class="stage">
-      <div class="crash-box"><canvas id="crashCanvas"></canvas><div class="crash-mult" id="crashMult">1.00×</div></div>
+      <div class="crash-box"><canvas id="crashCanvas"></canvas><div class="crash-mult" id="crashMult">1,00×</div></div>
       <div class="msg" id="crashMsg"></div>
       <div class="crash-hist" id="crashHist"></div>
     </div>
@@ -472,7 +478,7 @@
       <button class="btn full" id="diceBtn">Rolar</button>
     </div>
     <div class="stage">
-      <div class="dice-result" id="diceResult">50.00</div>
+      <div class="dice-result" id="diceResult">50,00</div>
       <div class="slider-wrap">
         <div class="bar-track" id="diceTrack">
           <div class="marker" id="diceMarker" style="left:50%;display:none"></div>
@@ -518,7 +524,7 @@
 
   <div class="rg-strip" id="responsavel">
     <div class="age">18+</div>
-    <p><strong>Jogue com responsabilidade.</strong> Aqui tudo é de mentira: as TatiCoins não valem dinheiro e não podem ser sacadas. Se você sente que apostar está te fazendo mal, procure ajuda: ligue 188 (CVV).</p>
+    <p><strong>Jogue com responsabilidade.</strong> Depósitos e saques são só simulados, com TatiCoins. Nenhum dinheiro real é aceito ou pago. Se você sente que apostar está te fazendo mal, procure ajuda: ligue 188 (CVV).</p>
   </div>
 </div>
 
@@ -526,7 +532,7 @@
   <div class="foot">
     <div>
       <div class="logo"><span class="mark">T</span><div>Tati<span>Bet</span></div></div>
-      <p>Cassino de demonstração feito só para diversão. Não aceitamos depósitos nem fazemos pagamentos.</p>
+      <p>Cassino de demonstração feito só para diversão. Depósitos e saques são só simulados, com TatiCoins. Nenhum dinheiro real é aceito ou pago.</p>
     </div>
     <div>
       <h4>Jogos</h4>
@@ -606,7 +612,7 @@
   }
   function renderHistory(){
     $('#histBody').innerHTML = state.history.length ? state.history.map(h =>
-      `<tr><td>${esc(h.game)}</td><td>${fmt(h.stake)}</td><td>${(+h.mult || 0).toFixed(2)}×</td>
+      `<tr><td>${esc(h.game)}</td><td>${fmt(h.stake)}</td><td>${x2(+h.mult || 0)}</td>
        <td class="${h.net >= 0 ? 'pos' : 'neg'}">${h.net >= 0 ? '+' : ''}${fmt(h.net)}</td></tr>`).join('')
       : '<tr><td colspan="4" style="color:var(--muted)">Nenhuma jogada ainda.</td></tr>';
   }
@@ -736,15 +742,15 @@
     if (crash.auto && !crash.cashed && crash.mult >= crash.auto && crash.auto < crash.point){ crash.mult = crash.auto; crashCashout(); }
     if (crash.mult >= crash.point){
       crash.mult = crash.point; crash.phase = 'crashed';
-      $('#crashMult').textContent = crash.point.toFixed(2) + '×'; $('#crashMult').classList.add('boom');
+      $('#crashMult').textContent = x2(crash.point); $('#crashMult').classList.add('boom');
       if (!crash.cashed){ settle('Crash', crash.stake, 0); setMsg($('#crashMsg'), `💥 Crash em ${x2(crash.point)} — perdeu ${fmt(crash.stake)} TC`, 'lose'); }
-      const h = $('#crashHist'); h.insertAdjacentHTML('afterbegin', `<span class="chip ${crash.point >= 2 ? 'g' : 'r'}">${crash.point.toFixed(2)}×</span>`);
+      const h = $('#crashHist'); h.insertAdjacentHTML('afterbegin', `<span class="chip ${crash.point >= 2 ? 'g' : 'r'}">${x2(crash.point)}</span>`);
       while (h.children.length > 12) h.lastChild.remove();
       drawCrash();
       $('#crashBtn').disabled = false; $('#crashBtn').textContent = 'Apostar'; $('#crashBtn').className = 'btn full';
       return;
     }
-    $('#crashMult').textContent = crash.mult.toFixed(2) + '×';
+    $('#crashMult').textContent = x2(crash.mult);
     if (!crash.cashed) $('#crashBtn').textContent = `Retirar ${fmt(crash.stake * crash.mult)} TC`;
     drawCrash(); requestAnimationFrame(crashLoop);
   }
@@ -868,9 +874,9 @@
     diceBusy = true; $('#diceBtn').disabled = true; tgt.disabled = true; $('#diceChoice').dataset.lock = 1;
     const roll = Math.floor(Math.random() * 10001) / 100;
     const el = $('#diceResult'); el.style.color = '';
-    for (let i = 0; i < 12; i++){ el.textContent = (Math.random()*100).toFixed(2); await sleep(45); }
-    el.textContent = roll.toFixed(2);
-    const mk = $('#diceMarker'); mk.style.display = 'block'; mk.style.left = roll + '%'; mk.textContent = roll.toFixed(2);
+    for (let i = 0; i < 12; i++){ el.textContent = (Math.random()*100).toFixed(2).replace('.', ','); await sleep(45); }
+    el.textContent = roll.toFixed(2).replace('.', ',');
+    const mk = $('#diceMarker'); mk.style.display = 'block'; mk.style.left = roll + '%'; mk.textContent = roll.toFixed(2).replace('.', ',');
     const win = diceMode() === 'under' ? roll < diceTgt() : roll > diceTgt();
     const p = settle('Dice', s, win ? diceMult() : 0);
     el.style.color = win ? 'var(--brand)' : 'var(--red)';

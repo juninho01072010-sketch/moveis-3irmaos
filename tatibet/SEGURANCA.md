@@ -9,7 +9,7 @@ O TatiBet é um site **de demonstração**: tudo roda no navegador e o dinheiro 
 | `vercel.json` | Cabeçalhos de segurança quando o site é publicado na Vercel (com a pasta `tatibet/` como raiz do projeto). |
 | `_headers` | Os mesmos cabeçalhos para Netlify e Cloudflare Pages. |
 | `seguranca.js` | Roda **antes** do script principal e limpa o `localStorage` (`tatibet-games-v1` e `tatibet-carteira-v1`). Também expõe `window.TatiSeguranca.esc()` para escapar texto. |
-| `img/*.svg` | Ilustrações originais, sem script dentro e sem nada carregado de fora. |
+| `img/*.svg` | Ilustrações originais, sem script dentro e sem nada carregado de fora. O site usa as 6 capas de jogo e o `favicon.svg`. O `hero.svg` e o `logo.svg` ficam de reserva, porque o cabeçalho e o banner são feitos em CSS. O canto superior esquerdo das capas fica livre para os selos (HOT/NOVO). |
 
 ### Cabeçalhos
 
@@ -35,9 +35,9 @@ Teste feito com Playwright: gravei no `localStorage` um histórico com `game: '<
 
 ## Problemas achados no `index.html` (correções sugeridas)
 
-As linhas são da versão de 18/12/2026, ~19h. O arquivo está sendo redesenhado, então procure pelo trecho.
+**Status:** as correções 1 a 6 já foram aplicadas no `index.html` pelo chefe. Na 6, a trava de 300 ms do Crash ficou no clique do botão `#crashBtn`, não dentro de `crashCashout()`, para não atrapalhar o auto-retirar. A 7 e a 8 continuam como sugestão. As referências abaixo usam nomes de função, não números de linha.
 
-### 1. XSS armazenado no histórico (grave): linha ~601–603, `renderHistory()`
+### 1. XSS armazenado no histórico (grave): `renderHistory()` (aplicada)
 `h.game` vai direto para `innerHTML`. Quem editar o `localStorage` executa JS na página. Se o `mult` não for número, `toFixed` quebra o script inteiro.
 ```js
 // antes
@@ -48,7 +48,7 @@ const esc = s => String(s).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>
 ```
 (Outra opção: montar as linhas com `document.createElement` + `textContent`.)
 
-### 2. Estado do localStorage usado sem validação: linhas ~575–576
+### 2. Estado do localStorage usado sem validação: leitura de `state` no início da carteira (aplicada)
 ```js
 // antes
 try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -61,7 +61,7 @@ state.history = state.history.filter(h => h && typeof h.game === 'string' && [h.
 ```
 O `seguranca.js` já faz isso antes. Manter a checagem aqui também protege se alguém tirar o `<script src="seguranca.js">`.
 
-### 3. API pública da carteira aceita Infinity e valores gigantes: linhas ~893–894
+### 3. API pública da carteira aceita Infinity e valores gigantes: `TatiWallet.credit` / `TatiWallet.debit` (aplicada)
 `credit(Infinity)` passa no teste `v > 0` e deixa o saldo `Infinity` para sempre.
 ```js
 // antes
@@ -72,7 +72,7 @@ credit(v){ v = Math.round(+v * 100) / 100; if (!Number.isFinite(v) || v <= 0 || 
 debit(v){ v = Math.round(+v * 100) / 100; if (!Number.isFinite(v) || v <= 0 || v > state.balance) return false; ...
 ```
 
-### 4. Dice: multiplicador infinito se a chance for 0: linhas ~844–845
+### 4. Dice: multiplicador infinito se a chance for 0: `diceChance` → `diceTgt()` (aplicada)
 O slider vai de 2 a 98, mas basta mudar o `min`/`max` no DevTools para a chance virar 0, o multiplicador virar `99/0 = Infinity` e o saldo virar `Infinity`.
 ```js
 // antes
@@ -83,7 +83,7 @@ const diceChance = () => diceMode() === 'under' ? diceTgt() : 100 - diceTgt();
 ```
 Troque também `+tgt.value` por `diceTgt()` em `updateDice()` e na checagem de vitória do `#diceBtn`.
 
-### 5. Defesa geral em `settle()`: linha ~592
+### 5. Defesa geral em `settle()` (aplicada)
 Para nenhum bug futuro gravar NaN ou Infinity no saldo:
 ```js
 // antes
@@ -95,15 +95,15 @@ function settle(game, stake, mult){
   const payout = +(stake * mult).toFixed(2);
 ```
 
-### 6. Crash: clique duplo no início devolve a aposta: linha ~744
-O primeiro clique já põe `phase = 'running'`. O segundo clique (no mesmo instante) cai em `crashCashout()` em 1,00×. Não dá prejuízo, mas é um bug de clique duplo. Sugestão: ignorar a retirada nos primeiros 300 ms.
+### 6. Crash: clique duplo no início devolve a aposta: `#crashBtn` / `crashCashout()` (aplicada no clique do botão)
+O primeiro clique já põe `phase = 'running'`. O segundo clique (no mesmo instante) cai em `crashCashout()` em 1,00×. Não dá prejuízo, mas é um bug de clique duplo. Correção aplicada: ignorar a retirada **manual** nos primeiros 300 ms, no handler do botão. Assim o auto-retirar, que chama `crashCashout()` direto, não é afetado.
 ```js
-// em crashCashout(), depois do primeiro if:
-if (performance.now() - crash.start < 300) return;
+// no clique de #crashBtn, quando a rodada está em andamento:
+if (crash.phase === 'running'){ if (performance.now() - crash.start >= 300) crashCashout(); return; }
 ```
 Os outros jogos (Double, Baccarat, Dice, Cara ou Coroa) já têm a trava `xxxBusy` e desativam o botão, então não gastam duas vezes. O Mines é protegido por `mines.on`.
 
-### 7. Handlers inline obrigam a usar `'unsafe-inline'`: linhas ~303 e ~354–374
+### 7. Handlers inline obrigam a usar `'unsafe-inline'`: `onclick` do logo e `onerror` das capas dos jogos
 ```html
 <!-- antes -->
 <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">

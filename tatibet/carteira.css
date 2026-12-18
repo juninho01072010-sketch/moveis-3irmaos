@@ -16,6 +16,7 @@
 .cw-warn{margin:12px 18px 0;padding:9px 12px;border-radius:10px;background:rgba(255,200,61,.1);border:1px solid rgba(255,200,61,.45);color:var(--gold,#ffc83d);font-size:.82rem;font-weight:700;text-align:center}
 
 .cw-tabs{display:flex;gap:6px;padding:12px 18px 0}
+.cw-tab:focus-visible,.cw-method:focus-visible,.cw-go:focus-visible,.cw-x:focus-visible,.cw-quick button:focus-visible,.cw-coins button:focus-visible,.cw-code button:focus-visible,.cw-open-btn:focus-visible{outline:2px solid var(--gold,#ffc83d);outline-offset:2px}
 .cw-tab{flex:1;background:var(--bg,#0b0f14);border:1px solid var(--line,#243041);color:var(--muted,#8a9bb0);padding:9px 6px;border-radius:10px;font-weight:700;cursor:pointer}
 .cw-tab.cw-on{color:var(--text,#e8eef5);border-color:var(--brand,#19e68c);box-shadow:0 0 0 1px var(--brand,#19e68c) inset}
 
@@ -35,15 +36,13 @@
 .cw-hint{font-size:.75rem;color:var(--muted,#8a9bb0);margin-top:4px}
 .cw-err{color:var(--red,#ff4d5e);font-size:.82rem;font-weight:700;min-height:1.1em;margin-top:6px}
 .cw-go{width:100%;margin-top:12px;background:var(--brand,#19e68c);color:#04140c;border:0;font-weight:800;padding:12px;border-radius:10px;cursor:pointer;font:inherit;font-weight:800}
-.cw-go:disabled{opacity:.45;cursor:not-allowed}
 .cw-go.cw-alt{background:var(--panel2,#18212c);color:var(--text,#e8eef5);border:1px solid var(--line,#243041)}
-.cw-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
 .cw-flow{display:none;text-align:center}
 .cw-flow.cw-on{display:block}
 .cw-qr{background:#fff;border-radius:12px;padding:10px;display:inline-block;margin:6px 0;position:relative}
 .cw-qr canvas{display:block;width:180px;height:180px;image-rendering:pixelated}
-.cw-qr i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:var(--red,#ff4d5e);color:#fff;font-style:normal;font-weight:900;padding:3px 10px;border-radius:6px;font-size:.9rem;letter-spacing:1px}
+.cw-qr i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:#c8283a;color:#fff;font-style:normal;font-weight:900;padding:3px 10px;border-radius:6px;font-size:.9rem;letter-spacing:1px}
 .cw-code{display:flex;gap:6px;margin-top:8px}
 .cw-code input{flex:1;font-size:.72rem;font-family:monospace}
 .cw-code button{background:var(--panel2,#18212c);border:1px solid var(--line,#243041);color:var(--text,#e8eef5);padding:0 12px;border-radius:9px;cursor:pointer;font-weight:700}
@@ -56,7 +55,7 @@
 .cw-card .cw-chip{width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,var(--gold,#ffc83d),#b8860b)}
 .cw-card .cw-num{font-family:monospace;font-size:1.1rem;letter-spacing:2px}
 .cw-card .cw-meta{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted,#8a9bb0)}
-.cw-card .cw-tag{position:absolute;top:12px;right:12px;font-size:.65rem;font-weight:900;background:var(--red,#ff4d5e);color:#fff;padding:2px 7px;border-radius:5px}
+.cw-card .cw-tag{position:absolute;top:12px;right:12px;font-size:.65rem;font-weight:900;background:#c8283a;color:#fff;padding:2px 7px;border-radius:5px}
 
 .cw-spin{width:46px;height:46px;border-radius:50%;border:4px solid var(--line,#243041);border-top-color:var(--brand,#19e68c);margin:14px auto;animation:cw-rot .8s linear infinite}
 @keyframes cw-rot{to{transform:rotate(360deg)}}

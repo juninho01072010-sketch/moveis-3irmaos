@@ -26,6 +26,6 @@
     <path d="M-3 26h6v8h-6z" fill="#5a6678"/>
   </g>
   <g font-family="Arial Black,Arial,sans-serif" font-weight="900">
-    <text x="34" y="74" font-size="52" fill="#19e68c">5,37×</text>
+    <text x="372" y="272" text-anchor="end" font-size="52" fill="#19e68c">5,37×</text>
   </g>
 </svg>

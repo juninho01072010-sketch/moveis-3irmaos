@@ -159,29 +159,34 @@
 <script>
 /* ======== DADOS DO ESCRITÓRIO (o chefe atualiza aqui) ======== */
 const OFFICE = {
-  atualizado: "18/12/2026 19:21",
+  atualizado: "18/12/2026 19:37",
   chefe: { nome: "Chefe", bicho: "🦁", papel: "Agente 5 — chefe de todos", status: "coordenando",
     fala: "Todo mundo trabalhando!",
     ordens: ["Agente 4 lidera a equipe e revisa tudo", "Trabalho ruim volta para refazer", "Nada de dinheiro real: só TatiCoins"] },
   agentes: [
-    { id: "design", nome: "Agente 1", bicho: "🦊", papel: "Design", status: "revisando", tela: "#1d2f4a",
-      fala: "Site redesenhado! Esperando a revisão", tarefa: "Pesquisar o visual de sites de apostas e redesenhar o TatiBet",
+    { id: "design", nome: "Agente 1", bicho: "🦊", papel: "Design", status: "concluido", tela: "#1d2f4a",
+      fala: "Refeito! Capas inteiras e celular ok ✅", tarefa: "Pesquisar o visual de sites de apostas e redesenhar o TatiBet",
       entregas: ["Pesquisa de padrões de design de cassinos online", "Novo cabeçalho com carteira e menu", "Banner de destaque", "Lobby com cards dos jogos e filtros", "Barra inferior no celular", "Testado: 6 jogos sem erros"] },
-    { id: "pagamento", nome: "Agente 2", bicho: "🐼", papel: "Pagamento simulado", status: "revisando", tela: "#1d3a2c",
-      fala: "Entreguei! Esperando a revisão", tarefa: "Depósito e saque simulados com Pix, cartão e cripto — só TatiCoins",
+    { id: "pagamento", nome: "Agente 2", bicho: "🐼", papel: "Pagamento simulado", status: "concluido", tela: "#1d3a2c",
+      fala: "Ajustes feitos! ✅", tarefa: "Depósito e saque simulados com Pix, cartão e cripto — só TatiCoins",
       entregas: ["Carteira com abas Depositar, Sacar e Histórico", "Pix com QR ilustrativo (não pagável) e confirmação automática", "Cartão de teste fixo, sem campo de digitação", "Cripto BTC/ETH/USDT com endereço falso", "Testado: saldo certo, sem erros, sem acesso à internet"] },
-    { id: "seguranca", nome: "Agente 3", bicho: "🦉", papel: "Imagens e segurança", status: "revisando", tela: "#3a1d2c",
-      fala: "Imagens e proteção prontas!", tarefa: "Criar imagens dos jogos e proteger o site",
+    { id: "seguranca", nome: "Agente 3", bicho: "🦉", papel: "Imagens e segurança", status: "concluido", tela: "#3a1d2c",
+      fala: "Ajustes feitos! ✅", tarefa: "Criar imagens dos jogos e proteger o site",
       entregas: ["Logo, favicon, banner e capas SVG dos 6 jogos", "Cabeçalhos de segurança (CSP, HSTS, anti-iframe)", "seguranca.js: limpa dados adulterados", "Achou e ajudou a corrigir uma falha de XSS no histórico", "Relatório SEGURANCA.md"] },
     { id: "lider", nome: "Agente 4", bicho: "🐻", papel: "Líder do escritório", status: "revisando", tela: "#3a341d", lider: true,
-      fala: "Revisando tudo com lupa 🔍", tarefa: "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim", entregas: [] }
+      fala: "Conferindo as correções 🔍", tarefa: "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim",
+      entregas: ["Agente 1 (Design): REFAZER — capas cortadas, cabeçalho e Crash quebrando no celular", "Agente 2 (Pagamento): APROVADO — ajustes de acessibilidade", "Agente 3 (Imagens/segurança): APROVADO — ajustes nas capas", "Testou tudo no computador e no celular, com 38 capturas de tela"] }
   ],
   tarefas: [
-    { t: "Pesquisa de design e redesenho do site", quem: "design", col: "revisao" },
-    { t: "Carteira: depósito e saque simulados", quem: "pagamento", col: "revisao" },
-    { t: "Capas SVG dos 6 jogos + logo", quem: "seguranca", col: "revisao" },
-    { t: "Cabeçalhos de segurança e revisão do código", quem: "seguranca", col: "revisao" },
-    { t: "Revisão geral das entregas", quem: "lider", col: "fazendo" },
+    { t: "Pesquisa de design e redesenho do site", quem: "design", col: "feito" },
+    { t: "REFAZER: capas cortadas e layout do celular", quem: "design", col: "feito" },
+    { t: "Carteira: depósito e saque simulados", quem: "pagamento", col: "feito" },
+    { t: "Acessibilidade do teclado na carteira", quem: "pagamento", col: "feito" },
+    { t: "Capas SVG dos 6 jogos + logo", quem: "seguranca", col: "feito" },
+    { t: "Ajustar textos das capas (Crash, Baccarat)", quem: "seguranca", col: "feito" },
+    { t: "Cabeçalhos de segurança e revisão do código", quem: "seguranca", col: "feito" },
+    { t: "Revisão geral das entregas", quem: "lider", col: "feito" },
+    { t: "Conferir as correções", quem: "lider", col: "fazendo" },
     { t: "Juntar tudo no site e corrigir a falha de segurança", quem: "chefe", col: "feito" },
     { t: "Publicar a versão final na branch", quem: "chefe", col: "afazer" },
     { t: "Montar o escritório digital", quem: "chefe", col: "feito" },
@@ -195,7 +200,13 @@ const OFFICE = {
     ["19:15", "Agente 1 entregou o novo design do site. Foi para revisão."],
     ["19:17", "Agente 3 entregou imagens e segurança. Achou uma falha de XSS."],
     ["19:20", "Chefe juntou tudo no site e corrigiu a falha. Teste completo passou."],
-    ["19:21", "Agente 4 (líder) começou a revisão geral."]
+    ["19:21", "Agente 4 (líder) começou a revisão geral."],
+    ["19:28", "Líder: Agente 1 REFAZER; Agentes 2 e 3 APROVADOS com ajustes."],
+    ["19:29", "Chefe mandou os três corrigirem o que o líder apontou."],
+    ["19:32", "Agente 3 terminou os ajustes das capas e do relatório."],
+    ["19:34", "Agente 1 refez o design: capas inteiras, celular corrigido, textos certos."],
+    ["19:36", "Agente 2 terminou a acessibilidade da carteira (teclado e vírgula)."],
+    ["19:37", "Líder começou a conferir as correções."]
   ]
 };
 /* ============================================================= */

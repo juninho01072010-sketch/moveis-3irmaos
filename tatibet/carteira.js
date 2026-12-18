@@ -38,22 +38,22 @@
         '<button class="cw-x" id="cwClose" aria-label="Fechar">×</button></div>' +
       '<div class="cw-warn">⚠️ ' + AVISO + '</div>' +
       '<div class="cw-tabs" role="tablist">' +
-        '<button class="cw-tab cw-on" data-tab="dep">Depositar</button>' +
-        '<button class="cw-tab" data-tab="saq">Sacar</button>' +
-        '<button class="cw-tab" data-tab="hist">Histórico</button></div>' +
+        '<button class="cw-tab cw-on" role="tab" aria-selected="true" data-tab="dep">Depositar</button>' +
+        '<button class="cw-tab" role="tab" aria-selected="false" data-tab="saq">Sacar</button>' +
+        '<button class="cw-tab" role="tab" aria-selected="false" data-tab="hist">Histórico</button></div>' +
       '<div class="cw-body">' +
         /* DEPOSITAR */
         '<div class="cw-pane cw-on" data-pane="dep">' +
           '<div id="cwDepForm">' +
             '<span class="cw-label">Método (simulado)</span>' +
             '<div class="cw-methods" id="cwDepMethods">' +
-              '<button class="cw-method cw-on" data-m="pix"><span>⚡</span>Pix</button>' +
-              '<button class="cw-method" data-m="cartao"><span>💳</span>Cartão</button>' +
-              '<button class="cw-method" data-m="cripto"><span>🪙</span>Cripto</button></div>' +
+              '<button class="cw-method cw-on" aria-pressed="true" data-m="pix"><span>⚡</span>Pix</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cartao"><span>💳</span>Cartão</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cripto"><span>🪙</span>Cripto</button></div>' +
             '<span class="cw-label">Valor em TatiCoins</span>' +
             '<div class="cw-quick" data-for="cwDepVal"><button>20</button><button>50</button><button>100</button><button>500</button></div>' +
-            '<input class="cw-input" id="cwDepVal" type="number" inputmode="decimal" min="' + LIM.depMin + '" max="' + LIM.depMax + '" step="1" value="100" style="margin-top:8px">' +
-            '<div class="cw-hint">Mínimo ' + LIM.depMin + ' TC · máximo ' + LIM.depMax + ' TC por depósito.</div>' +
+            '<input class="cw-input" id="cwDepVal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cwDepHint cwDepErr" value="100" style="margin-top:8px">' +
+            '<div class="cw-hint" id="cwDepHint">Mínimo ' + fmt(LIM.depMin) + ' TC · máximo ' + fmt(LIM.depMax) + ' TC por depósito.</div>' +
             '<div id="cwCardBox" style="display:none">' +
               '<span class="cw-label">Cartão de teste (fixo, não editável)</span>' +
               '<div class="cw-card"><div class="cw-tag">TESTE</div><div class="cw-chip"></div>' +
@@ -62,7 +62,7 @@
               '<div class="cw-hint" style="text-align:center">Nenhum dado de cartão é pedido, guardado ou enviado.</div></div>' +
             '<div id="cwCoinBox" style="display:none">' +
               '<span class="cw-label">Moeda (apenas rótulo)</span>' +
-              '<div class="cw-coins" id="cwCoins"><button class="cw-on">BTC</button><button>ETH</button><button>USDT</button></div></div>' +
+              '<div class="cw-coins" id="cwCoins"><button class="cw-on" aria-pressed="true">BTC</button><button aria-pressed="false">ETH</button><button aria-pressed="false">USDT</button></div></div>' +
             '<div class="cw-err" id="cwDepErr"></div>' +
             '<button class="cw-go" id="cwDepGo">Gerar depósito simulado</button>' +
           '</div>' +
@@ -73,13 +73,13 @@
           '<div id="cwSaqForm">' +
             '<span class="cw-label">Destino (simulado)</span>' +
             '<div class="cw-methods" id="cwSaqMethods">' +
-              '<button class="cw-method cw-on" data-m="pix"><span>⚡</span>Pix</button>' +
-              '<button class="cw-method" data-m="cartao"><span>💳</span>Cartão</button>' +
-              '<button class="cw-method" data-m="cripto"><span>🪙</span>Cripto</button></div>' +
+              '<button class="cw-method cw-on" aria-pressed="true" data-m="pix"><span>⚡</span>Pix</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cartao"><span>💳</span>Cartão</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cripto"><span>🪙</span>Cripto</button></div>' +
             '<span class="cw-label">Valor em TatiCoins</span>' +
             '<div class="cw-quick" data-for="cwSaqVal"><button>20</button><button>50</button><button>100</button><button>500</button></div>' +
-            '<input class="cw-input" id="cwSaqVal" type="number" inputmode="decimal" min="' + LIM.saqMin + '" max="' + LIM.saqMax + '" step="1" value="50" style="margin-top:8px">' +
-            '<div class="cw-hint">Mínimo ' + LIM.saqMin + ' TC · máximo ' + LIM.saqMax + ' TC · até o seu saldo.</div>' +
+            '<input class="cw-input" id="cwSaqVal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cwSaqHint cwSaqErr" value="50" style="margin-top:8px">' +
+            '<div class="cw-hint" id="cwSaqHint">Mínimo ' + fmt(LIM.saqMin) + ' TC · máximo ' + fmt(LIM.saqMax) + ' TC · até o seu saldo.</div>' +
             '<div class="cw-err" id="cwSaqErr"></div>' +
             '<button class="cw-go" id="cwSaqGo">Sacar (simulado)</button>' +
           '</div>' +
@@ -97,9 +97,12 @@
   var depM = 'pix', saqM = 'pix', coin = 'BTC', busy = false;
 
   function readVal(id, min, max, extraMax) {
-    var raw = String($(id).value).replace(',', '.').trim();
+    /* aceita "100", "100,50", "1.000", "1.000,50" e "100.50" */
+    var raw = String($(id).value).replace(/\s/g, '');
+    if (raw.indexOf(',') >= 0 || /^\d{1,3}(\.\d{3})+$/.test(raw)) raw = raw.replace(/\./g, '').replace(',', '.');
+    if (!/^\d+(\.\d{1,2})?$/.test(raw)) return { err: 'Digite um valor válido (ex.: 100 ou 100,50).' };
     var v = Math.round(+raw * 100) / 100;
-    if (!raw || !isFinite(v) || v <= 0) return { err: 'Digite um valor válido.' };
+    if (!isFinite(v) || v <= 0) return { err: 'Digite um valor válido.' };
     if (v < min) return { err: 'O mínimo é ' + fmt(min) + ' TC.' };
     if (v > max) return { err: 'O máximo é ' + fmt(max) + ' TC.' };
     if (extraMax != null && v > extraMax) return { err: 'Saldo insuficiente (você tem ' + fmt(extraMax) + ' TC).' };
@@ -236,18 +239,44 @@
   }
 
   function tab(name) {
-    ov.querySelectorAll('.cw-tab').forEach(function (b) { b.classList.toggle('cw-on', b.dataset.tab === name); });
+    ov.querySelectorAll('.cw-tab').forEach(function (b) { var on = b.dataset.tab === name; b.classList.toggle('cw-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     ov.querySelectorAll('.cw-pane').forEach(function (p) { p.classList.toggle('cw-on', p.dataset.pane === name); });
     if (name === 'hist') renderHist();
   }
 
-  function open(which) { renderBal(); renderHist(); if (which) tab(which); ov.classList.add('cw-show'); document.body.style.overflow = 'hidden'; }
-  function close() { ov.classList.remove('cw-show'); document.body.style.overflow = ''; }
+  var prev = null;
+  function open(which) {
+    prev = document.activeElement;
+    renderBal(); renderHist(); if (which) tab(which);
+    ov.classList.add('cw-show'); document.body.style.overflow = 'hidden';
+    $('#cwClose').focus();
+  }
+  function close() {
+    if (!ov.classList.contains('cw-show')) return;
+    ov.classList.remove('cw-show'); document.body.style.overflow = '';
+    if (prev && typeof prev.focus === 'function' && document.contains(prev)) prev.focus();
+    prev = null;
+  }
+  function focusables() {
+    return Array.prototype.filter.call(
+      ov.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])'),
+      function (el) { return !el.disabled && el.offsetParent !== null; });
+  }
+  /* Tab preso dentro do modal; Esc fecha */
+  function onKey(e) {
+    if (!ov.classList.contains('cw-show')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focusables(); if (!f.length) { e.preventDefault(); return; }
+    var first = f[0], last = f[f.length - 1], a = document.activeElement;
+    if (e.shiftKey && (a === first || !ov.contains(a))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (a === last || !ov.contains(a))) { e.preventDefault(); first.focus(); }
+  }
 
   function pickMethod(container, cb) {
     container.addEventListener('click', function (e) {
       var b = e.target.closest('.cw-method'); if (!b || busy) return;
-      container.querySelectorAll('.cw-method').forEach(function (x) { x.classList.toggle('cw-on', x === b); });
+      container.querySelectorAll('.cw-method').forEach(function (x) { x.classList.toggle('cw-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       cb(b.dataset.m);
     });
   }
@@ -283,7 +312,7 @@
       var q = e.target.closest('.cw-quick button');
       if (q) { var inp = $('#' + q.parentNode.dataset.for); inp.value = q.textContent; }
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('cw-show')) close(); });
+    document.addEventListener('keydown', onKey);
 
     pickMethod($('#cwDepMethods'), function (m) {
       depM = m;
@@ -294,7 +323,7 @@
     $('#cwCoins').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       coin = b.textContent;
-      $('#cwCoins').querySelectorAll('button').forEach(function (x) { x.classList.toggle('cw-on', x === b); });
+      $('#cwCoins').querySelectorAll('button').forEach(function (x) { x.classList.toggle('cw-on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     });
     $('#cwDepGo').onclick = startDeposit;
     $('#cwSaqGo').onclick = startWithdraw;
