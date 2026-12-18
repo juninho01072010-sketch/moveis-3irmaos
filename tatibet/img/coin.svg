@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Cara ou Coroa">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#3b2a07"/><stop offset="1" stop-color="#0b0f14"/></radialGradient>
+    <radialGradient id="face" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#ffc83d"/><stop offset="1" stop-color="#b87800"/></radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a00"/><stop offset=".5" stop-color="#d79a10"/><stop offset="1" stop-color="#6e4700"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#ffc83d" stop-opacity=".55"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9dffd3"/><stop offset="1" stop-color="#0fb36b"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="140" r="130" fill="url(#halo)"/>
+  <g fill="#ffc83d"><path d="M70 60l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M330 70l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/><path d="M320 220l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M84 214l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+  <ellipse cx="200" cy="262" rx="80" ry="10" fill="#000" opacity=".4"/>
+  <g transform="translate(200 140)">
+    <ellipse cx="10" cy="0" rx="78" ry="92" fill="url(#edge)"/>
+    <ellipse cx="0" cy="0" rx="78" ry="92" fill="url(#face)"/>
+    <ellipse cx="0" cy="0" rx="64" ry="76" fill="none" stroke="#a86d00" stroke-width="3" stroke-dasharray="2 5"/>
+    <ellipse cx="0" cy="0" rx="56" ry="67" fill="#e8a91a"/>
+    <path d="M-24-30h48v13h-17v46h-14v-46h-17z" fill="#7a4f00" transform="translate(1.5 2)" opacity=".5"/>
+    <path d="M-24-30h48v13h-17v46h-14v-46h-17z" fill="#fff6d0"/>
+    <ellipse cx="-30" cy="-50" rx="16" ry="8" fill="#fff" opacity=".45" transform="rotate(-30 -30 -50)"/>
+  </g>
+  <g font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20">
+    <rect x="22" y="246" width="96" height="36" rx="18" fill="url(#g2)"/><text x="70" y="270" text-anchor="middle" fill="#04140c">CARA</text>
+    <rect x="282" y="246" width="96" height="36" rx="18" fill="#ff4d5e"/><text x="330" y="270" text-anchor="middle" fill="#fff">COROA</text>
+  </g>
+</svg>
