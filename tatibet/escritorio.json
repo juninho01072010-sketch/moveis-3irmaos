@@ -1,0 +1,10 @@
+{
+  "atualizado": "2026-12-18T19:05:00Z",
+  "chefe": { "id": "chefe", "nome": "Chefe", "papel": "Chefe geral (agente 5)", "status": "coordenando", "nota": "Distribuiu as tarefas e acompanha tudo." },
+  "agentes": [
+    { "id": "design", "nome": "Agente 1", "bicho": "🦊", "papel": "Design", "status": "trabalhando", "tarefa": "Pesquisar o visual de sites de apostas e redesenhar o TatiBet", "entregas": [] },
+    { "id": "pagamento", "nome": "Agente 2", "bicho": "🐼", "papel": "Pagamento simulado", "status": "trabalhando", "tarefa": "Depósito e saque simulados com Pix, cartão e cripto (só TatiCoins)", "entregas": [] },
+    { "id": "seguranca", "nome": "Agente 3", "bicho": "🦉", "papel": "Imagens e segurança", "status": "trabalhando", "tarefa": "Criar imagens dos jogos e proteger o site", "entregas": [] },
+    { "id": "lider", "nome": "Agente 4", "bicho": "🐻", "papel": "Líder do escritório", "status": "aguardando", "tarefa": "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim", "entregas": [] }
+  ]
+}

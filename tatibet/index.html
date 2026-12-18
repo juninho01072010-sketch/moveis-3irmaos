@@ -320,7 +320,8 @@
   try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   state = state || { balance: 1000, history: [] };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-  const renderBalance = () => { $('#balance').textContent = fmt(state.balance); };
+  const listeners = [];
+  const renderBalance = () => { $('#balance').textContent = fmt(state.balance); listeners.forEach(f => f(state.balance)); };
 
   function toast(msg){
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -629,6 +630,15 @@
     const p = settle('Cara ou Coroa', s, win ? 1.96 : 0);
     setMsg($('#coinMsg'), win ? `🎉 Deu ${res}! +${fmt(p)} TC` : `Deu ${res}. Você perdeu ${fmt(s)} TC`, win ? 'win' : 'lose');
     coinBusy = false; $('#coinBtn').disabled = false; delete $('#coinChoice').dataset.lock;
+  };
+
+  /* API pública da carteira (usada por carteira.js e outros módulos) */
+  window.TatiWallet = {
+    get balance(){ return state.balance; },
+    credit(v){ v = +v; if (!(v > 0)) return false; state.balance = +(state.balance + v).toFixed(2); save(); renderBalance(); return true; },
+    debit(v){ v = +v; if (!(v > 0) || v > state.balance) return false; state.balance = +(state.balance - v).toFixed(2); save(); renderBalance(); return true; },
+    onChange(f){ listeners.push(f); },
+    fmt, toast
   };
 
   renderBalance(); renderHistory();
