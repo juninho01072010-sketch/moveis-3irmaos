@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CrisBet — Jogos (Demo)</title>
+<title>TatiBet — Jogos (Demo)</title>
 <style>
   :root{
     --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --line:#243041;
@@ -148,10 +148,10 @@
 
 <header>
   <div class="bar">
-    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">Cris<span>Bet</span><small>DEMO</small></div>
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">Tati<span>Bet</span><small>DEMO</small></div>
     <div class="spacer"></div>
-    <div class="balance"><span>Saldo: </span><b id="balance">0,00</b> CC</div>
-    <button class="btn" id="refill">+ 1.000 CC</button>
+    <div class="balance"><span>Saldo: </span><b id="balance">0,00</b> TC</div>
+    <button class="btn" id="refill">+ 1.000 TC</button>
   </div>
 </header>
 
@@ -300,7 +300,7 @@
 
 <footer>
   <div class="age">18+</div>
-  <p><strong>CrisBet</strong> — versão de demonstração. Todos os jogos usam <strong>CrisCoins (CC)</strong>, créditos fictícios sem valor monetário. Nenhum dinheiro real é aceito ou pago.</p>
+  <p><strong>TatiBet</strong> — versão de demonstração. Todos os jogos usam <strong>TatiCoins (TC)</strong>, créditos fictícios sem valor monetário. Nenhum dinheiro real é aceito ou pago.</p>
   <p style="margin-top:8px">Jogue com responsabilidade. Apostas podem causar dependência. Precisa de ajuda? Ligue 188 (CVV).</p>
 </footer>
 
@@ -315,7 +315,7 @@
   const x2 = n => n.toFixed(2).replace('.', ',') + '×';
 
   /* ---------- Carteira ---------- */
-  const KEY = 'crisbet-games-v1';
+  const KEY = 'tatibet-games-v1';
   let state = null;
   try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   state = state || { balance: 1000, history: [] };
@@ -349,7 +349,7 @@
   }
   function setMsg(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
 
-  $('#refill').onclick = () => { state.balance = +(state.balance + 1000).toFixed(2); save(); renderBalance(); toast('🎁 +1.000 CC grátis!'); };
+  $('#refill').onclick = () => { state.balance = +(state.balance + 1000).toFixed(2); save(); renderBalance(); toast('🎁 +1.000 TC grátis!'); };
 
   $$('.amt').forEach(box => {
     const inp = box.querySelector('input');
@@ -411,19 +411,19 @@
     if (mines.bombs.has(i)){
       t.textContent = '💣'; t.classList.add('bomb');
       settle('Mines', mines.stake, 0);
-      setMsg($('#minesMsg'), `💥 Bomba! Você perdeu ${fmt(mines.stake)} CC`, 'lose');
+      setMsg($('#minesMsg'), `💥 Bomba! Você perdeu ${fmt(mines.stake)} TC`, 'lose');
       revealAll(); endMines(); return;
     }
     t.textContent = '💎'; t.classList.add('gem'); t.disabled = true;
     mines.opened++;
     updateMinesInfo();
-    $('#minesBtn').textContent = `Retirar ${fmt(mines.stake * minesMult(mines.opened, mines.count))} CC`;
+    $('#minesBtn').textContent = `Retirar ${fmt(mines.stake * minesMult(mines.opened, mines.count))} TC`;
     if (mines.opened === 25 - mines.count) cashMines();
   }
   function cashMines(){
     const m = minesMult(mines.opened, mines.count);
     const p = settle('Mines', mines.stake, m);
-    setMsg($('#minesMsg'), `🎉 Você retirou ${fmt(p)} CC (${x2(m)})`, 'win');
+    setMsg($('#minesMsg'), `🎉 Você retirou ${fmt(p)} TC (${x2(m)})`, 'win');
     revealAll(); endMines();
   }
   $('#minesBtn').onclick = () => {
@@ -464,7 +464,7 @@
     crash.cashed = true;
     const m = Math.floor(crash.mult * 100) / 100;
     const p = settle('Crash', crash.stake, m);
-    setMsg($('#crashMsg'), `🎉 Retirou em ${x2(m)} — +${fmt(p)} CC`, 'win');
+    setMsg($('#crashMsg'), `🎉 Retirou em ${x2(m)} — +${fmt(p)} TC`, 'win');
     $('#crashBtn').disabled = true; $('#crashBtn').textContent = 'Aguardando...';
   }
   function crashLoop(now){
@@ -474,7 +474,7 @@
     if (crash.mult >= crash.point){
       crash.mult = crash.point; crash.phase = 'crashed';
       $('#crashMult').textContent = crash.point.toFixed(2) + '×'; $('#crashMult').classList.add('boom');
-      if (!crash.cashed){ settle('Crash', crash.stake, 0); setMsg($('#crashMsg'), `💥 Crash em ${x2(crash.point)} — perdeu ${fmt(crash.stake)} CC`, 'lose'); }
+      if (!crash.cashed){ settle('Crash', crash.stake, 0); setMsg($('#crashMsg'), `💥 Crash em ${x2(crash.point)} — perdeu ${fmt(crash.stake)} TC`, 'lose'); }
       const h = $('#crashHist'); h.insertAdjacentHTML('afterbegin', `<span class="chip ${crash.point >= 2 ? 'g' : 'r'}">${crash.point.toFixed(2)}×</span>`);
       while (h.children.length > 12) h.lastChild.remove();
       drawCrash();
@@ -482,7 +482,7 @@
       return;
     }
     $('#crashMult').textContent = crash.mult.toFixed(2) + '×';
-    if (!crash.cashed) $('#crashBtn').textContent = `Retirar ${fmt(crash.stake * crash.mult)} CC`;
+    if (!crash.cashed) $('#crashBtn').textContent = `Retirar ${fmt(crash.stake * crash.mult)} TC`;
     drawCrash(); requestAnimationFrame(crashLoop);
   }
   $('#crashBtn').onclick = () => {
@@ -531,7 +531,7 @@
     const m = c === pick ? (c === 'white' ? 14 : 2) : 0;
     const p = settle('Double', s, m);
     const name = {red:'Vermelho', black:'Preto', white:'Branco'}[c];
-    setMsg($('#dblMsg'), m ? `🎉 Deu ${name}! +${fmt(p)} CC` : `Deu ${name}. Você perdeu ${fmt(s)} CC`, m ? 'win' : 'lose');
+    setMsg($('#dblMsg'), m ? `🎉 Deu ${name}! +${fmt(p)} TC` : `Deu ${name}. Você perdeu ${fmt(s)} TC`, m ? 'win' : 'lose');
     const h = $('#dblHist'); h.insertAdjacentHTML('afterbegin', `<span class="dot c-${c}">${c === 'white' ? '★' : ''}</span>`);
     while (h.children.length > 16) h.lastChild.remove();
     dblBusy = false; $('#dblBtn').disabled = false; delete $('#dblChoice').dataset.lock;
@@ -576,9 +576,9 @@
     else if (res === 'tie') m = 1; // empate devolve a aposta
     const p = settle('Baccarat', s, m);
     const name = {player:'Jogador vence', banker:'Banca vence', tie:'Empate'}[res];
-    if (m > 1) setMsg($('#bacMsg'), `🎉 ${name} (${fp} a ${fb})! +${fmt(p)} CC`, 'win');
+    if (m > 1) setMsg($('#bacMsg'), `🎉 ${name} (${fp} a ${fb})! +${fmt(p)} TC`, 'win');
     else if (m === 1) setMsg($('#bacMsg'), `${name} — aposta devolvida.`);
-    else setMsg($('#bacMsg'), `${name} (${fp} a ${fb}). Você perdeu ${fmt(s)} CC`, 'lose');
+    else setMsg($('#bacMsg'), `${name} (${fp} a ${fb}). Você perdeu ${fmt(s)} TC`, 'lose');
     bacBusy = false; $('#bacBtn').disabled = false; delete $('#bacChoice').dataset.lock;
   };
 
@@ -610,7 +610,7 @@
     const win = diceMode() === 'under' ? roll < +tgt.value : roll > +tgt.value;
     const p = settle('Dice', s, win ? diceMult() : 0);
     el.style.color = win ? 'var(--brand)' : 'var(--red)';
-    setMsg($('#diceMsg'), win ? `🎉 Ganhou! +${fmt(p)} CC` : `Não foi dessa vez. -${fmt(s)} CC`, win ? 'win' : 'lose');
+    setMsg($('#diceMsg'), win ? `🎉 Ganhou! +${fmt(p)} TC` : `Não foi dessa vez. -${fmt(s)} TC`, win ? 'win' : 'lose');
     diceBusy = false; $('#diceBtn').disabled = false; tgt.disabled = false; delete $('#diceChoice').dataset.lock;
   };
 
@@ -627,7 +627,7 @@
     await sleep(1700);
     const win = res === coinPick();
     const p = settle('Cara ou Coroa', s, win ? 1.96 : 0);
-    setMsg($('#coinMsg'), win ? `🎉 Deu ${res}! +${fmt(p)} CC` : `Deu ${res}. Você perdeu ${fmt(s)} CC`, win ? 'win' : 'lose');
+    setMsg($('#coinMsg'), win ? `🎉 Deu ${res}! +${fmt(p)} TC` : `Deu ${res}. Você perdeu ${fmt(s)} TC`, win ? 'win' : 'lose');
     coinBusy = false; $('#coinBtn').disabled = false; delete $('#coinChoice').dataset.lock;
   };
 
