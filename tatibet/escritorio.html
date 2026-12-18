@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escritório Digital — TatiBet</title>
+<style>
+  :root{--bg:#0b0f14;--panel:#121821;--panel2:#18212c;--line:#243041;--text:#e8eef5;--muted:#8a9bb0;
+    --brand:#19e68c;--gold:#ffc83d;--red:#ff4d5e;--blue:#4da3ff;--purple:#b57bff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.4}
+  header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);background:#0d1218}
+  header h1{font-size:1.25rem}
+  header h1 span{color:var(--brand)}
+  header .sub{color:var(--muted);font-size:.85rem}
+  header .spacer{flex:1}
+  header a{color:var(--muted);font-size:.85rem;text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:8px}
+  .wrap{max-width:1250px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+
+  /* ---------- Planta do escritório ---------- */
+  .floor{display:grid;grid-template-columns:2.2fr 1fr;gap:0;border:6px solid #3a2f25;border-radius:18px;overflow:hidden;
+    background:#2b2219;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .room{position:relative;padding:44px 22px 22px;min-height:420px;
+    background:
+      repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 60px),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 60px),
+      #c9a77c}
+  .room.team{border-right:6px solid #3a2f25}
+  .room.boss{background:
+      radial-gradient(circle at 50% 60%,rgba(255,200,61,.25),transparent 60%),
+      repeating-linear-gradient(45deg,#6b1f2e 0 14px,#5a1a27 14px 28px)}
+  .plate{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#1b1410;color:#f3dfc1;
+    font-weight:800;font-size:.8rem;letter-spacing:1px;padding:5px 14px;border-radius:6px;border:2px solid #8a6a3f;white-space:nowrap}
+  .boss .plate{border-color:var(--gold);color:var(--gold)}
+  .door{position:absolute;left:-6px;bottom:60px;width:6px;height:70px;background:#c9a77c}
+  .plant{position:absolute;font-size:2rem}
+  .desks{display:grid;grid-template-columns:repeat(2,1fr);gap:64px 22px;padding-top:24px}
+
+  .desk{position:relative;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+  .desk .table{width:100%;max-width:230px;height:64px;background:linear-gradient(#7b5332,#5c3d24);border-radius:10px;
+    position:relative;box-shadow:0 8px 0 #3d2816, 0 14px 18px rgba(0,0,0,.35);display:flex;justify-content:center;align-items:flex-start;gap:10px;padding-top:6px}
+  .monitor{width:74px;height:46px;background:#111;border:3px solid #333;border-radius:5px;position:relative;overflow:hidden}
+  .monitor::after{content:"";position:absolute;inset:0;background:var(--scr,#1d3a2c);opacity:.9}
+  .monitor i{position:absolute;left:6px;right:6px;height:3px;background:rgba(255,255,255,.55);border-radius:2px;z-index:1}
+  .working .monitor i{animation:type 1.2s steps(6) infinite}
+  @keyframes type{from{width:6px}to{width:60px}}
+  .mug{font-size:1.1rem;margin-top:8px}
+  .char{font-size:3rem;line-height:1;margin-top:-6px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35));position:relative;z-index:2}
+  .working .char{animation:bob .9s ease-in-out infinite}
+  .reviewing .char{animation:look 2.4s ease-in-out infinite}
+  .done .char{animation:jump 1.6s ease-in-out infinite}
+  .waiting .char{opacity:.85}
+  @keyframes bob{50%{transform:translateY(-4px)}}
+  @keyframes look{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+  @keyframes jump{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-12px)}}
+  .badge{margin-top:8px;background:rgba(17,22,30,.92);border-radius:10px;padding:6px 10px;text-align:center;min-width:170px;border:1px solid rgba(255,255,255,.08)}
+  .badge b{display:block;font-size:.9rem}
+  .badge small{color:var(--muted);font-size:.75rem}
+  .st{display:inline-block;margin-top:4px;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px}
+  .st.trabalhando{background:rgba(77,163,255,.18);color:var(--blue)}
+  .st.revisando{background:rgba(181,123,255,.18);color:var(--purple)}
+  .st.refazendo{background:rgba(255,77,94,.18);color:var(--red)}
+  .st.concluido{background:rgba(25,230,140,.18);color:var(--brand)}
+  .st.aguardando{background:rgba(138,155,176,.18);color:var(--muted)}
+  .st.coordenando{background:rgba(255,200,61,.2);color:var(--gold)}
+  .bubble{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:#fff;color:#111;font-size:.72rem;font-weight:700;
+    padding:5px 9px;border-radius:10px;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:3}
+  .bubble::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#fff;border-bottom:0}
+
+  .leader-desk .table{background:linear-gradient(#4b5a6e,#33404f);box-shadow:0 8px 0 #222b36,0 14px 18px rgba(0,0,0,.35)}
+
+  /* Sala do chefe */
+  .boss-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:6px;padding-top:70px}
+  .boss .table{max-width:240px;height:74px;background:linear-gradient(#2b1a10,#140c07);box-shadow:0 8px 0 #0a0603,0 14px 22px rgba(0,0,0,.5)}
+  .boss .char{font-size:3.8rem}
+  .boss .bubble{top:-68px}
+  .crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:1.8rem;z-index:3;animation:bob 2s ease-in-out infinite}
+  .boss .badge{border-color:rgba(255,200,61,.5)}
+  .boss-screens{display:flex;gap:6px}
+  .boss-screens .monitor{width:58px;height:40px}
+  .orders{margin-top:14px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,200,61,.5);border-radius:10px;padding:10px 12px;width:100%;max-width:260px;font-size:.78rem}
+  .orders b{color:var(--gold);display:block;margin-bottom:4px}
+  .orders li{margin-left:16px;color:#f3e6d0}
+
+  /* Quadro de tarefas */
+  .board-head{display:flex;align-items:baseline;gap:10px}
+  .board-head h2{font-size:1.15rem}
+  .board-head span{color:var(--muted);font-size:.85rem}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:180px}
+  .col h3{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
+  .col h3 em{font-style:normal;background:var(--panel2);border-radius:999px;padding:0 8px}
+  .task{background:var(--panel2);border-radius:10px;padding:10px;margin-bottom:8px;border-left:4px solid var(--c,var(--line));font-size:.85rem}
+  .task .who{font-size:.75rem;color:var(--muted);margin-top:4px}
+
+  /* Registro */
+  .log{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;max-height:260px;overflow:auto;font-size:.85rem}
+  .log h2{font-size:1rem;margin-bottom:8px}
+  .log div{padding:6px 0;border-bottom:1px solid var(--line)}
+  .log time{color:var(--muted);margin-right:8px;font-variant-numeric:tabular-nums}
+
+  /* Detalhe */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:30}
+  .modal.open{display:grid}
+  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(480px,92vw)}
+  .modal .box h3{display:flex;align-items:center;gap:10px;font-size:1.2rem}
+  .modal .box h3 span{font-size:2.2rem}
+  .modal p{color:var(--muted);margin:10px 0}
+  .modal ul{margin-left:18px;font-size:.9rem}
+  .modal button{margin-top:14px;background:var(--brand);color:#04140c;border:0;font-weight:800;padding:10px 16px;border-radius:10px;cursor:pointer}
+
+  @media (max-width:900px){
+    .floor{grid-template-columns:1fr}
+    .room.team{border-right:0;border-bottom:6px solid #3a2f25}
+    .board{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:520px){
+    .desks{grid-template-columns:1fr}
+    .board{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>🏢 Escritório Digital <span>TatiBet</span></h1>
+    <div class="sub">Os agentes trabalhando no site — clique em um agente para ver o que ele está fazendo</div>
+  </div>
+  <div class="spacer"></div>
+  <a href="index.html">← Voltar ao site</a>
+</header>
+
+<div class="wrap">
+  <div class="floor">
+    <div class="room team">
+      <div class="plate">SALA DA EQUIPE</div>
+      <div class="door"></div>
+      <div class="plant" style="left:10px;top:40px">🪴</div>
+      <div class="plant" style="right:10px;bottom:8px">🪴</div>
+      <div class="desks" id="desks"></div>
+    </div>
+    <div class="room boss">
+      <div class="plate" id="bossPlate">SALA DO CHEFE</div>
+      <div class="plant" style="right:12px;top:40px">🪴</div>
+      <div class="boss-inner" id="boss"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="board-head"><h2>📋 Quadro de tarefas</h2><span id="updated"></span></div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="log"><h2>📝 Registro do escritório</h2><div id="log"></div></div>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* ======== DADOS DO ESCRITÓRIO (o chefe atualiza aqui) ======== */
+const OFFICE = {
+  atualizado: "18/12/2026 19:10",
+  chefe: { nome: "Chefe", bicho: "🦁", papel: "Agente 5 — chefe de todos", status: "coordenando",
+    fala: "Todo mundo trabalhando!",
+    ordens: ["Agente 4 lidera a equipe e revisa tudo", "Trabalho ruim volta para refazer", "Nada de dinheiro real: só TatiCoins"] },
+  agentes: [
+    { id: "design", nome: "Agente 1", bicho: "🦊", papel: "Design", status: "trabalhando", tela: "#1d2f4a",
+      fala: "Pesquisando visual de cassinos...", tarefa: "Pesquisar o visual de sites de apostas e redesenhar o TatiBet", entregas: [] },
+    { id: "pagamento", nome: "Agente 2", bicho: "🐼", papel: "Pagamento simulado", status: "trabalhando", tela: "#1d3a2c",
+      fala: "Montando Pix, cartão e cripto (simulados)", tarefa: "Depósito e saque simulados com Pix, cartão e cripto — só TatiCoins", entregas: [] },
+    { id: "seguranca", nome: "Agente 3", bicho: "🦉", papel: "Imagens e segurança", status: "trabalhando", tela: "#3a1d2c",
+      fala: "Desenhando as capas dos jogos...", tarefa: "Criar imagens dos jogos e proteger o site", entregas: [] },
+    { id: "lider", nome: "Agente 4", bicho: "🐻", papel: "Líder do escritório", status: "aguardando", tela: "#3a341d", lider: true,
+      fala: "Esperando as entregas para revisar", tarefa: "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim", entregas: [] }
+  ],
+  tarefas: [
+    { t: "Pesquisa de design e redesenho do site", quem: "design", col: "fazendo" },
+    { t: "Carteira: depósito e saque simulados", quem: "pagamento", col: "fazendo" },
+    { t: "Capas SVG dos 6 jogos + logo", quem: "seguranca", col: "fazendo" },
+    { t: "Cabeçalhos de segurança e revisão do código", quem: "seguranca", col: "fazendo" },
+    { t: "Revisão geral das entregas", quem: "lider", col: "afazer" },
+    { t: "Juntar tudo no site e publicar na branch", quem: "chefe", col: "afazer" },
+    { t: "Montar o escritório digital", quem: "chefe", col: "feito" },
+    { t: "Separar arquivos para ninguém atrapalhar ninguém", quem: "chefe", col: "feito" }
+  ],
+  registro: [
+    ["19:05", "Chefe preparou o site para os agentes trabalharem em paralelo."],
+    ["19:06", "Agentes 1, 2 e 3 começaram a trabalhar."],
+    ["19:08", "Chefe montou o escritório digital."]
+  ]
+};
+/* ============================================================= */
+
+const COLORS = { design: "#4da3ff", pagamento: "#19e68c", seguranca: "#b57bff", lider: "#ffc83d", chefe: "#ff8a3d" };
+const STATUS = { trabalhando: "Trabalhando", revisando: "Revisando", refazendo: "Refazendo", concluido: "Concluído", aguardando: "Aguardando", coordenando: "Coordenando" };
+const CSSST = { trabalhando: "working", revisando: "reviewing", refazendo: "working", concluido: "done", aguardando: "waiting", coordenando: "reviewing" };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const whoName = id => id === "chefe" ? OFFICE.chefe.nome : (OFFICE.agentes.find(a => a.id === id) || {}).nome || id;
+
+function render(){
+  document.getElementById("updated").textContent = "Atualizado em " + OFFICE.atualizado;
+  document.getElementById("desks").innerHTML = OFFICE.agentes.map(a => `
+    <div class="desk ${CSSST[a.status] || ''} ${a.lider ? 'leader-desk' : ''}" data-id="${a.id}">
+      <div class="bubble">${esc(a.fala)}</div>
+      <div class="char">${a.bicho}</div>
+      <div class="table">
+        <div class="monitor" style="--scr:${a.tela}"><i style="top:10px"></i><i style="top:20px;animation-delay:.3s"></i><i style="top:30px;animation-delay:.6s"></i></div>
+        <div class="mug">${a.lider ? '📋' : '☕'}</div>
+      </div>
+      <div class="badge"><b>${esc(a.nome)} · ${esc(a.papel)}</b><span class="st ${a.status}">${STATUS[a.status]}</span></div>
+    </div>`).join("");
+
+  const c = OFFICE.chefe;
+  document.getElementById("bossPlate").textContent = "SALA DO CHEFE — " + c.nome.toUpperCase();
+  document.getElementById("boss").innerHTML = `
+    <div class="desk reviewing" data-id="chefe" style="width:100%">
+      <div class="bubble">${esc(c.fala)}</div>
+      <div class="crown">👑</div>
+      <div class="char">${c.bicho}</div>
+      <div class="table"><div class="boss-screens">
+        <div class="monitor" style="--scr:#3a2a10"><i style="top:10px"></i><i style="top:22px"></i></div>
+        <div class="monitor" style="--scr:#2a103a"><i style="top:10px"></i><i style="top:22px"></i></div>
+      </div></div>
+      <div class="badge"><b>${esc(c.nome)} · ${esc(c.papel)}</b><span class="st ${c.status}">${STATUS[c.status]}</span></div>
+    </div>
+    <div class="orders"><b>📌 Ordens do chefe</b><ul>${c.ordens.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>`;
+
+  const cols = [["afazer", "A fazer"], ["fazendo", "Fazendo"], ["revisao", "Em revisão"], ["feito", "Feito"]];
+  document.getElementById("board").innerHTML = cols.map(([k, n]) => {
+    const ts = OFFICE.tarefas.filter(t => t.col === k);
+    return `<div class="col"><h3>${n}<em>${ts.length}</em></h3>${ts.map(t =>
+      `<div class="task" style="--c:${COLORS[t.quem]}">${esc(t.t)}<div class="who">${esc(whoName(t.quem))}</div></div>`).join("")}</div>`;
+  }).join("");
+
+  document.getElementById("log").innerHTML = OFFICE.registro.slice().reverse()
+    .map(([h, m]) => `<div><time>${esc(h)}</time>${esc(m)}</div>`).join("");
+
+  document.querySelectorAll(".desk").forEach(d => d.onclick = () => openAgent(d.dataset.id));
+}
+
+function openAgent(id){
+  const a = id === "chefe" ? { ...OFFICE.chefe, tarefa: "Coordenar todos os agentes", entregas: OFFICE.chefe.ordens } : OFFICE.agentes.find(x => x.id === id);
+  document.getElementById("modalBox").innerHTML = `
+    <h3><span>${a.bicho}</span>${esc(a.nome)} — ${esc(a.papel)}</h3>
+    <p><strong>Status:</strong> ${STATUS[a.status]}<br><strong>Tarefa:</strong> ${esc(a.tarefa)}</p>
+    ${a.entregas && a.entregas.length ? `<strong>${id === "chefe" ? "Ordens" : "Entregas"}:</strong><ul>${a.entregas.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : '<p>Nenhuma entrega ainda.</p>'}
+    <button onclick="document.getElementById('modal').classList.remove('open')">Fechar</button>`;
+  document.getElementById("modal").classList.add("open");
+}
+document.getElementById("modal").onclick = e => { if (e.target.id === "modal") e.target.classList.remove("open"); };
+render();
+</script>
+</body>
+</html>
