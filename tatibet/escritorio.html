@@ -159,34 +159,43 @@
 <script>
 /* ======== DADOS DO ESCRITÓRIO (o chefe atualiza aqui) ======== */
 const OFFICE = {
-  atualizado: "18/12/2026 19:10",
+  atualizado: "18/12/2026 19:21",
   chefe: { nome: "Chefe", bicho: "🦁", papel: "Agente 5 — chefe de todos", status: "coordenando",
     fala: "Todo mundo trabalhando!",
     ordens: ["Agente 4 lidera a equipe e revisa tudo", "Trabalho ruim volta para refazer", "Nada de dinheiro real: só TatiCoins"] },
   agentes: [
-    { id: "design", nome: "Agente 1", bicho: "🦊", papel: "Design", status: "trabalhando", tela: "#1d2f4a",
-      fala: "Pesquisando visual de cassinos...", tarefa: "Pesquisar o visual de sites de apostas e redesenhar o TatiBet", entregas: [] },
-    { id: "pagamento", nome: "Agente 2", bicho: "🐼", papel: "Pagamento simulado", status: "trabalhando", tela: "#1d3a2c",
-      fala: "Montando Pix, cartão e cripto (simulados)", tarefa: "Depósito e saque simulados com Pix, cartão e cripto — só TatiCoins", entregas: [] },
-    { id: "seguranca", nome: "Agente 3", bicho: "🦉", papel: "Imagens e segurança", status: "trabalhando", tela: "#3a1d2c",
-      fala: "Desenhando as capas dos jogos...", tarefa: "Criar imagens dos jogos e proteger o site", entregas: [] },
-    { id: "lider", nome: "Agente 4", bicho: "🐻", papel: "Líder do escritório", status: "aguardando", tela: "#3a341d", lider: true,
-      fala: "Esperando as entregas para revisar", tarefa: "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim", entregas: [] }
+    { id: "design", nome: "Agente 1", bicho: "🦊", papel: "Design", status: "revisando", tela: "#1d2f4a",
+      fala: "Site redesenhado! Esperando a revisão", tarefa: "Pesquisar o visual de sites de apostas e redesenhar o TatiBet",
+      entregas: ["Pesquisa de padrões de design de cassinos online", "Novo cabeçalho com carteira e menu", "Banner de destaque", "Lobby com cards dos jogos e filtros", "Barra inferior no celular", "Testado: 6 jogos sem erros"] },
+    { id: "pagamento", nome: "Agente 2", bicho: "🐼", papel: "Pagamento simulado", status: "revisando", tela: "#1d3a2c",
+      fala: "Entreguei! Esperando a revisão", tarefa: "Depósito e saque simulados com Pix, cartão e cripto — só TatiCoins",
+      entregas: ["Carteira com abas Depositar, Sacar e Histórico", "Pix com QR ilustrativo (não pagável) e confirmação automática", "Cartão de teste fixo, sem campo de digitação", "Cripto BTC/ETH/USDT com endereço falso", "Testado: saldo certo, sem erros, sem acesso à internet"] },
+    { id: "seguranca", nome: "Agente 3", bicho: "🦉", papel: "Imagens e segurança", status: "revisando", tela: "#3a1d2c",
+      fala: "Imagens e proteção prontas!", tarefa: "Criar imagens dos jogos e proteger o site",
+      entregas: ["Logo, favicon, banner e capas SVG dos 6 jogos", "Cabeçalhos de segurança (CSP, HSTS, anti-iframe)", "seguranca.js: limpa dados adulterados", "Achou e ajudou a corrigir uma falha de XSS no histórico", "Relatório SEGURANCA.md"] },
+    { id: "lider", nome: "Agente 4", bicho: "🐻", papel: "Líder do escritório", status: "revisando", tela: "#3a341d", lider: true,
+      fala: "Revisando tudo com lupa 🔍", tarefa: "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim", entregas: [] }
   ],
   tarefas: [
-    { t: "Pesquisa de design e redesenho do site", quem: "design", col: "fazendo" },
-    { t: "Carteira: depósito e saque simulados", quem: "pagamento", col: "fazendo" },
-    { t: "Capas SVG dos 6 jogos + logo", quem: "seguranca", col: "fazendo" },
-    { t: "Cabeçalhos de segurança e revisão do código", quem: "seguranca", col: "fazendo" },
-    { t: "Revisão geral das entregas", quem: "lider", col: "afazer" },
-    { t: "Juntar tudo no site e publicar na branch", quem: "chefe", col: "afazer" },
+    { t: "Pesquisa de design e redesenho do site", quem: "design", col: "revisao" },
+    { t: "Carteira: depósito e saque simulados", quem: "pagamento", col: "revisao" },
+    { t: "Capas SVG dos 6 jogos + logo", quem: "seguranca", col: "revisao" },
+    { t: "Cabeçalhos de segurança e revisão do código", quem: "seguranca", col: "revisao" },
+    { t: "Revisão geral das entregas", quem: "lider", col: "fazendo" },
+    { t: "Juntar tudo no site e corrigir a falha de segurança", quem: "chefe", col: "feito" },
+    { t: "Publicar a versão final na branch", quem: "chefe", col: "afazer" },
     { t: "Montar o escritório digital", quem: "chefe", col: "feito" },
     { t: "Separar arquivos para ninguém atrapalhar ninguém", quem: "chefe", col: "feito" }
   ],
   registro: [
     ["19:05", "Chefe preparou o site para os agentes trabalharem em paralelo."],
     ["19:06", "Agentes 1, 2 e 3 começaram a trabalhar."],
-    ["19:08", "Chefe montou o escritório digital."]
+    ["19:08", "Chefe montou o escritório digital."],
+    ["19:13", "Agente 2 entregou a carteira simulada. Foi para revisão."],
+    ["19:15", "Agente 1 entregou o novo design do site. Foi para revisão."],
+    ["19:17", "Agente 3 entregou imagens e segurança. Achou uma falha de XSS."],
+    ["19:20", "Chefe juntou tudo no site e corrigiu a falha. Teste completo passou."],
+    ["19:21", "Agente 4 (líder) começou a revisão geral."]
   ]
 };
 /* ============================================================= */

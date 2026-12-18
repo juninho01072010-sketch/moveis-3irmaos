@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Dice">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#0e3b3a"/><stop offset="1" stop-color="#0b0f14"/></radialGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dffc4"/><stop offset="1" stop-color="#19e68c"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14c277"/><stop offset="1" stop-color="#0a7a4a"/></linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0fa463"/><stop offset="1" stop-color="#075a36"/></linearGradient>
+    <linearGradient id="rtop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9aa4"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient>
+    <linearGradient id="rleft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e23447"/><stop offset="1" stop-color="#9c1a29"/></linearGradient>
+    <linearGradient id="rright" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c22436"/><stop offset="1" stop-color="#7a0f1c"/></linearGradient>
+    <linearGradient id="track" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19e68c"/><stop offset=".55" stop-color="#19e68c"/><stop offset=".55" stop-color="#ff4d5e"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <ellipse cx="200" cy="216" rx="150" ry="18" fill="#000" opacity=".35"/>
+  <g transform="translate(150 130)">
+    <path d="M0-60L52-30 0 0-52-30Z" fill="url(#top)"/>
+    <path d="M-52-30L0 0V60L-52 30Z" fill="url(#left)"/>
+    <path d="M52-30L0 0V60L52 30Z" fill="url(#right)"/>
+    <g fill="#fff"><ellipse cx="0" cy="-30" rx="8" ry="4.6"/><ellipse cx="-20" cy="-42" rx="6" ry="3.4"/><ellipse cx="20" cy="-18" rx="6" ry="3.4"/></g>
+    <g fill="#eafff4"><ellipse cx="-38" cy="-6" rx="4" ry="5.5"/><ellipse cx="-14" cy="22" rx="4" ry="5.5"/></g>
+    <g fill="#eafff4"><ellipse cx="14" cy="-2" rx="4" ry="5.5"/><ellipse cx="38" cy="-6" rx="4" ry="5.5"/><ellipse cx="14" cy="26" rx="4" ry="5.5"/><ellipse cx="38" cy="22" rx="4" ry="5.5"/></g>
+  </g>
+  <g transform="translate(265 160) rotate(18) scale(.72)">
+    <path d="M0-60L52-30 0 0-52-30Z" fill="url(#rtop)"/>
+    <path d="M-52-30L0 0V60L-52 30Z" fill="url(#rleft)"/>
+    <path d="M52-30L0 0V60L52 30Z" fill="url(#rright)"/>
+    <g fill="#fff"><ellipse cx="0" cy="-30" rx="8" ry="4.6"/></g>
+    <g fill="#ffe8ea"><ellipse cx="-26" cy="0" rx="4.5" ry="6"/><ellipse cx="-38" cy="-12" rx="4" ry="5.5"/><ellipse cx="-14" cy="14" rx="4" ry="5.5"/></g>
+    <g fill="#ffe8ea"><ellipse cx="26" cy="0" rx="4.5" ry="6"/><ellipse cx="14" cy="-8" rx="4" ry="5.5"/><ellipse cx="38" cy="8" rx="4" ry="5.5"/></g>
+  </g>
+  <rect x="40" y="248" width="320" height="12" rx="6" fill="url(#track)"/>
+  <circle cx="216" cy="254" r="13" fill="#fff" stroke="#0b0f14" stroke-width="3"/>
+  <text x="200" y="52" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="38" fill="#ffc83d">42,17</text>
+</svg>

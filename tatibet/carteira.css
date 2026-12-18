@@ -84,3 +84,6 @@
 @media (prefers-reduced-motion:reduce){
   .cw-spin,.cw-confs span.cw-pulse{animation:none}
 }
+
+/* deixa o toast do site visível por cima do modal da carteira */
+#toast.toast{z-index:120}

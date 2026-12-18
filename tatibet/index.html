@@ -2,167 +2,386 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e17">
 <title>TatiBet — Jogos (Demo)</title>
 <style>
   :root{
-    --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --line:#243041;
-    --text:#e8eef5; --muted:#8a9bb0; --brand:#19e68c; --brand2:#0fb36b;
-    --gold:#ffc83d; --red:#ff4d5e; --black:#2a3442; --radius:14px;
+    --bg:#0a0e17; --bg2:#0e1420; --panel:#131a28; --panel2:#1a2334; --panel3:#212c40; --line:#26324a;
+    --text:#eef2f8; --muted:#93a1b8; --brand:#19e68c; --brand2:#0fb36b; --brand-glow:rgba(25,230,140,.35);
+    --accent:#8b5cf6; --gold:#ffc83d; --red:#ff4d5e; --black:#2a3442; --radius:16px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --font:"Inter","Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;
+    --display:"Montserrat","Segoe UI",Roboto,system-ui,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(1200px 500px at 85% -10%,rgba(139,92,246,.12),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(25,230,140,.08),transparent 60%);background-attachment:fixed}
+  button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
   button:disabled{opacity:.45;cursor:not-allowed}
   input,select{font:inherit}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .num,#balance,.info b,.stat b,.dice-result,.crash-mult,td{font-variant-numeric:tabular-nums}
 
-  header{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
-  .logo{font-size:1.6rem;font-weight:900;letter-spacing:-.5px;cursor:pointer}
+  /* ---------- Cabeçalho ---------- */
+  header{position:sticky;top:0;z-index:30;background:rgba(10,14,23,.82);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+  .bar{max-width:1280px;margin:auto;display:flex;align-items:center;gap:22px;padding:12px 20px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.55rem;font-weight:900;letter-spacing:-.5px;cursor:pointer;white-space:nowrap}
+  .logo .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:1.1rem;color:#04140c;font-weight:900;
+    background:linear-gradient(135deg,var(--brand),#7cf7c3 60%,var(--gold));box-shadow:0 0 18px var(--brand-glow);transform:rotate(-6deg);transition:transform .3s}
+  .logo:hover .mark{transform:rotate(6deg) scale(1.06)}
   .logo span{color:var(--brand)}
-  .logo small{font-size:.6rem;color:var(--muted);font-weight:600;margin-left:6px;border:1px solid var(--line);padding:2px 6px;border-radius:6px;vertical-align:middle}
+  .logo small{font-family:var(--font);font-size:.58rem;color:var(--gold);font-weight:800;letter-spacing:1px;border:1px solid rgba(255,200,61,.4);padding:2px 6px;border-radius:6px;vertical-align:middle}
+  .nav{display:flex;gap:4px}
+  .nav a{padding:8px 14px;border-radius:10px;color:var(--muted);font-weight:600;font-size:.92rem;transition:color .15s,background .15s}
+  .nav a:hover,.nav a.on{color:var(--text);background:var(--panel2)}
   .spacer{flex:1}
-  .balance{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;white-space:nowrap}
-  .balance b{color:var(--gold)}
-  .btn{background:var(--brand);color:#04140c;font-weight:800;padding:11px 18px;border-radius:10px;transition:transform .12s,background .12s}
-  .btn:hover:not(:disabled){background:var(--brand2);transform:translateY(-1px)}
-  .btn.full{width:100%}
-  .btn.gold{background:var(--gold)}
+  .wallet{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+  .balance{padding:6px 12px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:8px}
+  .balance .coin-ic{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font-size:.62rem;font-weight:900;color:#5a3b00;background:radial-gradient(circle at 35% 30%,#ffe58a,#e0a821 65%,#a8740c)}
+  .balance b{color:var(--gold);transition:transform .2s}
+  .balance b.bump{animation:bump .45s ease}
+  @keyframes bump{40%{transform:scale(1.15)}}
+  .btn{background:linear-gradient(180deg,#2bf09a,var(--brand2));color:#04140c;font-weight:800;padding:11px 18px;border-radius:10px;transition:transform .12s,filter .12s,box-shadow .2s;box-shadow:0 4px 14px rgba(25,230,140,.25)}
+  .btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 20px rgba(25,230,140,.4)}
+  .btn:active:not(:disabled){transform:translateY(1px) scale(.98)}
+  .btn.full{width:100%;padding:14px 18px;font-size:1.02rem}
+  .btn.gold{background:linear-gradient(180deg,#ffd76a,#f0aa16);box-shadow:0 4px 14px rgba(255,200,61,.3)}
+  .btn.ghost{background:rgba(255,255,255,.06);color:var(--text);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+  .wallet .btn{padding:8px 14px;border-radius:9px}
 
-  .wrap{max-width:1200px;margin:0 auto;padding:20px}
+  .wrap{max-width:1280px;margin:0 auto;padding:22px 20px}
 
-  .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
-  .tab{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 10px;text-align:center;transition:all .15s}
-  .tab .ic{font-size:2rem;display:block}
-  .tab b{display:block;margin-top:4px}
-  .tab:hover{border-color:var(--brand);transform:translateY(-2px)}
-  .tab.active{border-color:var(--brand);background:linear-gradient(180deg,#123224,var(--panel));box-shadow:0 0 0 1px var(--brand) inset}
+  /* ---------- Banner ---------- */
+  .hero{position:relative;overflow:hidden;border-radius:22px;padding:44px 44px;min-height:300px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;
+    background:radial-gradient(600px 300px at 90% 20%,rgba(255,200,61,.22),transparent 60%),radial-gradient(500px 340px at 70% 110%,rgba(25,230,140,.28),transparent 60%),linear-gradient(120deg,#1b1240 0%,#2a1a5e 45%,#0f3b3a 100%);
+    border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent,#000 60%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+  .hero-copy{position:relative;z-index:1}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.3px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 var(--brand-glow);animation:pulse 1.8s infinite;font-style:normal}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(25,230,140,0)}100%{box-shadow:0 0 0 0 rgba(25,230,140,0)}}
+  .hero h1{font-family:var(--display);font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.05;font-weight:900;letter-spacing:-1px;margin:14px 0 12px}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:#c9d2e3;max-width:470px;font-size:1.02rem}
+  .hero-cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .hero-cta .btn{padding:13px 22px;font-size:1rem}
+  .hero-art{position:relative;height:240px;z-index:1}
+  .orb{position:absolute;display:grid;place-items:center;border-radius:22px;font-size:2.6rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);box-shadow:0 12px 30px rgba(0,0,0,.35);animation:float 6s ease-in-out infinite}
+  .orb.o1{width:110px;height:110px;left:12%;top:8%;transform:rotate(-10deg)}
+  .orb.o2{width:132px;height:132px;left:44%;top:30%;font-size:3.4rem;animation-delay:-2s;background:linear-gradient(135deg,rgba(25,230,140,.35),rgba(25,230,140,.08))}
+  .orb.o3{width:88px;height:88px;right:4%;top:0;animation-delay:-4s}
+  .orb.o4{width:80px;height:80px;left:4%;bottom:0;animation-delay:-1s;background:linear-gradient(135deg,rgba(255,200,61,.35),rgba(255,200,61,.06))}
+  .orb.o5{width:92px;height:92px;right:10%;bottom:-4%;animation-delay:-3s;background:linear-gradient(135deg,rgba(255,77,94,.35),rgba(255,77,94,.06))}
+  @keyframes float{50%{translate:0 -12px}}
+  .trust{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap;color:#b6c1d6;font-size:.82rem;font-weight:600}
+  .trust span{display:flex;align-items:center;gap:6px}
 
-  .game{display:none;grid-template-columns:300px 1fr;gap:16px}
-  .game.active{display:grid}
-  .controls,.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-  .controls{display:flex;flex-direction:column;gap:12px;height:fit-content}
-  .controls h2{font-size:1.2rem}
+  /* ---------- Lobby ---------- */
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
+  .sec-head h2{font-family:var(--display);font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:10px}
+  .sec-head h2 .dot-live{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 10px var(--brand)}
+  .sec-head p{color:var(--muted);font-size:.88rem}
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0}
+  .chips::-webkit-scrollbar{display:none}
+  .fchip{padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:.85rem;white-space:nowrap;transition:all .15s}
+  .fchip:hover{color:var(--text);border-color:#3a4864}
+  .fchip.on{background:var(--text);color:#0a0e17;border-color:var(--text)}
+
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-bottom:8px}
+  .tab{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s;display:flex;flex-direction:column}
+  .tab.hide{display:none}
+  .tab .gthumb{position:relative;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;background:var(--g,linear-gradient(160deg,#2a3550,#141b2a))}
+  .tab .gthumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,14,23,.75));pointer-events:none}
+  .tab .gthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .tab .ic{font-size:3.6rem;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .tab .badge{position:absolute;top:10px;left:10px;z-index:3;font-size:.65rem;font-weight:900;letter-spacing:.6px;padding:3px 8px;border-radius:6px;background:var(--gold);color:#2a1d00}
+  .tab .badge.hot{background:var(--red);color:#fff}
+  .tab .badge.new{background:var(--brand);color:#04140c}
+  .tab .play{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(10,14,23,.45);opacity:0;transition:opacity .2s}
+  .tab .play i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#04140c;font-size:1.3rem;box-shadow:0 0 0 8px rgba(25,230,140,.2);transform:scale(.7);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .tab .meta{padding:10px 12px 12px}
+  .tab b{display:block;font-family:var(--display);font-size:1rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tab .sub{display:block;color:var(--muted);font-size:.75rem;font-weight:600;margin-top:2px}
+  .tab:hover{transform:translateY(-4px);border-color:#3a4864;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+  .tab:hover .play{opacity:1}
+  .tab:hover .play i{transform:scale(1)}
+  .tab:hover .thumb img,.tab:hover .ic{transform:scale(1.06)}
+  .tab.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 10px 30px rgba(25,230,140,.18)}
+  .tab.active .meta{background:linear-gradient(180deg,rgba(25,230,140,.12),transparent)}
+  .tab.active b::after{content:" ● jogando";font-family:var(--font);font-size:.62rem;font-weight:800;color:var(--brand);letter-spacing:.3px;vertical-align:middle}
+  .tab[data-g="mines"]{--g:linear-gradient(160deg,#16624a,#0b2b25 70%)}
+  .tab[data-g="crash"]{--g:linear-gradient(160deg,#5b2bd1,#1d1046 70%)}
+  .tab[data-g="double"]{--g:linear-gradient(160deg,#c62a3c,#3a0e18 70%)}
+  .tab[data-g="baccarat"]{--g:linear-gradient(160deg,#0f6b3c,#0a2a1d 70%)}
+  .tab[data-g="dice"]{--g:linear-gradient(160deg,#1c64d8,#0c1f4a 70%)}
+  .tab[data-g="coin"]{--g:linear-gradient(160deg,#d99a12,#4a3006 70%)}
+
+  /* ---------- Mesa de jogo ---------- */
+  .table-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
+  .table-head h2{font-family:var(--display);font-size:1.35rem;font-weight:800}
+  .table-head h2 span{color:var(--brand)}
+  .table-head .hint{color:var(--muted);font-size:.85rem}
+  .game{display:none;grid-template-columns:320px minmax(0,1fr);gap:16px}
+  .game.active{display:grid;animation:fadeUp .35s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+  .controls,.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+  .controls{display:flex;flex-direction:column;gap:14px;height:fit-content;padding:20px;background:linear-gradient(180deg,var(--panel2),var(--panel) 120px)}
+  .controls h2{font-family:var(--display);font-size:1.25rem;font-weight:800}
   .controls .desc{color:var(--muted);font-size:.85rem}
-  label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px}
-  .amt{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .amt input{flex:1;min-width:0;background:none;border:0;color:var(--text);padding:10px;font-size:1rem;outline:none}
-  .amt button{background:var(--panel2);padding:0 12px;font-weight:700;border-left:1px solid var(--line)}
-  select,.field{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px}
+  label{font-size:.75rem;color:var(--muted);display:block;margin-bottom:6px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+  .amt{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:11px;overflow:hidden;transition:border-color .15s}
+  .amt:focus-within{border-color:var(--brand)}
+  .amt input{flex:1;min-width:0;background:none;border:0;color:var(--text);padding:12px;font-size:1rem;font-weight:700;outline:none}
+  .amt button{background:var(--panel2);padding:0 14px;font-weight:800;border-left:1px solid var(--line);transition:background .15s}
+  .amt button:hover{background:var(--panel3)}
+  select,.field{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:11px;outline:none}
+  select:focus,.field:focus{border-color:var(--brand)}
   .choice{display:grid;gap:8px}
-  .choice button{background:var(--panel2);border:2px solid transparent;border-radius:10px;padding:10px;font-weight:700}
-  .choice button.on{border-color:var(--brand)}
-  .info{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+  .choice button{background:var(--panel2);border:2px solid transparent;border-radius:11px;padding:10px;font-weight:800;transition:border-color .15s,background .15s,transform .1s}
+  .choice button:hover{background:var(--panel3)}
+  .choice button:active{transform:scale(.97)}
+  .choice button.on{border-color:var(--brand);background:rgba(25,230,140,.1)}
+  .info{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:9px 12px;border-radius:10px}
   .info b{color:var(--text)}
-  .stage{min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;overflow:hidden}
+  .stage{min-height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;overflow:hidden;padding:22px;
+    background:radial-gradient(600px 300px at 50% 0%,rgba(255,255,255,.04),transparent 70%),var(--panel)}
   .msg{min-height:1.6em;font-weight:800;font-size:1.15rem;text-align:center}
-  .msg.win{color:var(--brand)} .msg.lose{color:var(--red)}
+  .msg.win{color:var(--brand);animation:pop .4s ease} .msg.lose{color:var(--red);animation:shake .4s ease}
+  @keyframes pop{50%{transform:scale(1.08)}}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
   /* Mines */
-  .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(420px,100%)}
-  .tile{aspect-ratio:1;background:var(--panel2);border-radius:10px;border-bottom:4px solid #0d131a;font-size:1.8rem;display:grid;place-items:center;transition:transform .1s,background .2s}
-  .tile:hover:not(:disabled){transform:translateY(-2px);background:#223040}
-  .tile.gem{background:#0f3a28;border-color:#0a2a1d}
-  .tile.bomb{background:#4a1520;border-color:#300d14}
+  .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;width:min(440px,100%)}
+  .tile{aspect-ratio:1;background:linear-gradient(180deg,#26324a,#1d2739);border-radius:12px;border-bottom:4px solid #0d131a;font-size:1.8rem;display:grid;place-items:center;transition:transform .12s,background .2s,box-shadow .2s}
+  .tile:hover:not(:disabled){transform:translateY(-3px);background:linear-gradient(180deg,#30405e,#243049);box-shadow:0 6px 16px rgba(0,0,0,.35)}
+  .tile.gem{background:linear-gradient(180deg,#14543a,#0f3a28);border-color:#0a2a1d;animation:flip .3s ease}
+  .tile.bomb{background:linear-gradient(180deg,#6a1d2b,#4a1520);border-color:#300d14;animation:flip .3s ease}
+  @keyframes flip{from{transform:rotateY(90deg)}}
   .tile:disabled{cursor:default;opacity:1}
-  .tile.dim:disabled{opacity:.45}
+  .tile.dim:disabled{opacity:.45;animation:none}
 
   /* Crash */
-  .crash-box{width:100%;height:340px;position:relative;background:radial-gradient(circle at 50% 120%,#13301f,transparent 60%),var(--bg);border-radius:12px;overflow:hidden}
-  #crashCanvas{width:100%;height:100%;display:block}
-  .crash-mult{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(2.5rem,8vw,4.5rem);font-weight:900;pointer-events:none}
+  .crash-box{width:100%;height:340px;position:relative;background:radial-gradient(circle at 50% 120%,#1c1452,transparent 60%),linear-gradient(180deg,#0b1020,#0a0e17);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .crash-box::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px}
+  #crashCanvas{width:100%;height:100%;display:block;position:relative}
+  .crash-mult{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:clamp(2.5rem,8vw,4.5rem);font-weight:900;pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.6)}
   .crash-mult.boom{color:var(--red)}
   .crash-hist,.dbl-hist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-  .chip{padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--panel2)}
+  .chip{padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--panel2);border:1px solid var(--line)}
   .chip.g{color:var(--brand)} .chip.r{color:var(--red)}
 
   /* Double */
-  .roll-wrap{width:100%;overflow:hidden;position:relative;padding:14px 0}
-  .roll-wrap::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 12px var(--gold);z-index:2}
+  .roll-wrap{width:100%;overflow:hidden;position:relative;padding:16px 0;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+  .roll-wrap::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--bg),transparent 18%,transparent 82%,var(--bg))}
+  .roll-wrap::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 14px var(--gold);z-index:3}
   .strip{display:flex;gap:6px;will-change:transform}
-  .sq{flex:0 0 64px;height:64px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+  .sq{flex:0 0 64px;height:64px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:1.1rem;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
   .sq.red{background:var(--red)} .sq.black{background:var(--black)} .sq.white{background:#fff;color:#111}
   .dot{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;font-size:.7rem;font-weight:900;color:#111}
   .c-red{background:var(--red)} .c-black{background:var(--black)} .c-white{background:#fff}
 
   /* Baccarat */
-  .bac-table{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .bac-table{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px;border-radius:120px 120px 20px 20px;background:radial-gradient(ellipse at 50% 0%,#17734a,#0c3a26 70%);border:6px solid #3b2a14;box-shadow:inset 0 0 40px rgba(0,0,0,.45)}
   .hand{text-align:center}
-  .hand h3{font-size:.95rem;color:var(--muted);margin-bottom:8px}
-  .hand .tot{font-size:2rem;font-weight:900}
-  .cards{display:flex;gap:8px;justify-content:center;min-height:104px;margin-top:8px}
+  .hand h3{font-size:.8rem;color:#bfe9d2;margin-bottom:8px;letter-spacing:2px}
+  .hand .tot{font-family:var(--display);font-size:2rem;font-weight:900;width:58px;height:58px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.15)}
+  .cards{display:flex;gap:8px;justify-content:center;min-height:104px;margin-top:10px}
   .card{width:68px;height:100px;background:#fff;color:#111;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;font-weight:900;font-size:1.2rem;box-shadow:0 4px 12px rgba(0,0,0,.4);animation:deal .35s ease-out}
   .card.r{color:#d0142c}
   .card span:last-child{align-self:flex-end;transform:rotate(180deg)}
   @keyframes deal{from{transform:translateY(-30px) rotate(-8deg);opacity:0}}
-  .hand.winner .tot{color:var(--brand)}
+  .hand.winner .tot{color:#04140c;background:var(--brand);border-color:#b9ffe0;box-shadow:0 0 20px var(--brand-glow)}
 
   /* Dice */
-  .dice-result{font-size:clamp(3rem,10vw,5rem);font-weight:900}
-  .slider-wrap{width:min(560px,100%)}
+  .dice-result{font-family:var(--display);font-size:clamp(3rem,10vw,5rem);font-weight:900}
+  .slider-wrap{width:min(560px,100%);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 18px 12px}
   .bar-track{position:relative;height:14px;border-radius:999px;margin:40px 0 6px}
   .bar-track input{position:absolute;inset:-8px 0;width:100%;opacity:0;cursor:pointer}
   .marker{position:absolute;top:-34px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:2px 8px;border-radius:6px;font-weight:800;font-size:.85rem;transition:left .4s}
   .thumb{position:absolute;top:50%;width:26px;height:26px;border-radius:8px;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
   .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
   .dice-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(560px,100%)}
-  .stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-  .stat small{color:var(--muted);display:block;font-size:.75rem}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .stat small{color:var(--muted);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;font-weight:700}
   .stat b{font-size:1.1rem}
 
   /* Coin */
-  .coin-scene{perspective:800px}
+  .coin-scene{perspective:800px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
   .coin{width:180px;height:180px;position:relative;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
   .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.3rem;backface-visibility:hidden;
     background:radial-gradient(circle at 35% 30%,#ffe58a,#e0a821 60%,#a8740c);color:#5a3b00;border:6px solid #c48c12;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
   .face .big{font-size:3.4rem;line-height:1}
   .face.back{transform:rotateY(180deg)}
 
-  .history{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-  .history h3{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+  /* Histórico */
+  .history{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;overflow-x:auto}
+  .history h3{font-family:var(--display);font-size:1rem;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
   table{width:100%;border-collapse:collapse;font-size:.88rem}
-  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
-  th{color:var(--muted);font-weight:600}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.6px}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:rgba(255,255,255,.03)}
   td.pos{color:var(--brand);font-weight:700} td.neg{color:var(--red);font-weight:700}
 
-  footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 20px;text-align:center;color:var(--muted);font-size:.85rem}
-  footer .age{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:900;border-radius:50%;width:42px;height:42px;line-height:38px;margin-bottom:10px}
+  /* Faixa de jogo responsável */
+  .rg-strip{margin-top:24px;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:var(--radius);background:linear-gradient(90deg,rgba(255,77,94,.12),rgba(255,77,94,.02));border:1px solid rgba(255,77,94,.3)}
+  .rg-strip .age{flex:0 0 auto}
+  .rg-strip p{color:#d6dbe6;font-size:.9rem}
 
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--panel2);border:1px solid var(--line);padding:12px 20px;border-radius:10px;font-weight:700;transition:transform .3s;z-index:50}
+  /* ---------- Rodapé ---------- */
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:34px 20px 28px;color:var(--muted);font-size:.85rem;background:var(--bg2)}
+  .foot{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+  .foot h4{color:var(--text);font-size:.8rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+  .foot ul{list-style:none;display:grid;gap:6px}
+  .foot a:hover{color:var(--text)}
+  .foot .logo{font-size:1.3rem;margin-bottom:10px;cursor:default}
+  .foot-legal{max-width:1280px;margin:26px auto 0;padding-top:20px;border-top:1px solid var(--line);text-align:center}
+  .age{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:900;border-radius:50%;width:42px;height:42px;line-height:38px;text-align:center;margin-bottom:10px}
+  .rg-strip .age{margin-bottom:0}
+
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(160px);background:var(--panel2);border:1px solid var(--line);padding:12px 20px;border-radius:12px;font-weight:700;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:60;box-shadow:var(--shadow)}
+  .toast:not(.show){visibility:hidden;transition:transform .3s,visibility 0s .3s}
   .toast.show{transform:translateX(-50%) translateY(0)}
 
-  @media (max-width:900px){
+  /* Barra inferior (celular) */
+  .bnav{display:none}
+
+  @media (max-width:1100px){
     .tabs{grid-template-columns:repeat(3,1fr)}
-    .game.active{grid-template-columns:1fr}
+    .tab .gthumb{aspect-ratio:4/3}
+  }
+  @media (max-width:900px){
+    .nav{display:none}
+    .hero{grid-template-columns:1fr;padding:30px 24px}
+    .hero-art{display:none}
+    .game.active{grid-template-columns:minmax(0,1fr)}
     .game .stage{order:-1}
+    .foot{grid-template-columns:1fr 1fr}
+    .foot>div:first-child{grid-column:1/-1}
+    .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(14,20,32,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+    .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:700;color:var(--muted);padding:6px 0;border-radius:10px}
+    .bnav .i{font-size:1.25rem;line-height:1}
+    .bnav .plus{color:#04140c;background:var(--brand);margin:0 6px}
+    body{padding-bottom:72px}
+    .toast{bottom:88px}
   }
   @media (max-width:520px){
+    .bar{gap:10px;padding:10px 14px}
+    .logo{font-size:1.25rem}.logo .mark{width:30px;height:30px}.logo small{display:none}
     .balance span{display:none}
-    .tabs{gap:8px}.tab{padding:10px 4px}.tab .ic{font-size:1.5rem}.tab b{font-size:.85rem}
-    .bac-table{grid-template-columns:1fr}
+    .balance{padding:6px 8px}
+    .wallet .btn{padding:8px 10px;font-size:.85rem}
+    .wrap{padding:16px 14px}
+    .hero{padding:24px 18px;border-radius:18px;min-height:0}
+    .hero p{font-size:.92rem}
+    .trust{gap:10px;font-size:.75rem}
+    .tabs{gap:10px}
+    .tab .ic{font-size:2.4rem}
+    .tab .meta{padding:8px 9px 10px}
+    .tab b{font-size:.85rem}
+    .tab .sub{font-size:.66rem}
+    .tab.active b::after{content:""}
+    .tab .badge{top:6px;left:6px;font-size:.55rem;padding:2px 6px}
+    .stage{min-height:380px;padding:16px}
+    .bac-table{grid-template-columns:1fr;border-radius:60px 60px 18px 18px;padding:18px}
     .card{width:56px;height:84px}
+    .foot{grid-template-columns:1fr}
+    .rg-strip{flex-direction:column;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   }
 </style>
+<link rel="stylesheet" href="carteira.css">
+<script src="seguranca.js"></script>
+<!-- MODULOS -->
 </head>
 <body>
 
 <header>
   <div class="bar">
-    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">Tati<span>Bet</span><small>DEMO</small></div>
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="mark">T</span><div>Tati<span>Bet</span> <small>DEMO</small></div></div>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#lobby" class="on">Lobby</a>
+      <a href="#jogo">Mesa de jogo</a>
+      <a href="#historico">Histórico</a>
+      <a href="#responsavel">Jogo responsável</a>
+    </nav>
     <div class="spacer"></div>
-    <div class="balance"><span>Saldo: </span><b id="balance">0,00</b> TC</div>
-    <button class="btn" id="refill">+ 1.000 TC</button>
+    <div class="wallet">
+      <div class="balance"><i class="coin-ic" aria-hidden="true">TC</i><span>Saldo: </span><b id="balance">0,00</b></div>
+      <button class="btn" id="refill">+ 1.000 TC</button>
+    </div>
   </div>
 </header>
 
 <div class="wrap">
+  <section class="hero" aria-label="Destaque">
+    <div class="hero-copy">
+      <span class="pill"><i></i> 6 jogos originais · modo demonstração</span>
+      <h1>Diversão de cassino,<br><em>sem dinheiro real.</em></h1>
+      <p>Mines, Crash, Double, Baccarat, Dice e Cara ou Coroa. Comece com 1.000 TatiCoins grátis e pegue mais quando quiser. São créditos fictícios, sem valor em dinheiro.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#lobby">Escolher jogo</a>
+        <button class="btn ghost" type="button" data-refill>🎁 Pegar 1.000 TC grátis</button>
+      </div>
+      <div class="trust"><span>🔒 Sem depósito</span><span>🪙 Créditos fictícios</span><span>🔞 Só para maiores de 18</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb o1">💣</div>
+      <div class="orb o2">🚀</div>
+      <div class="orb o3">🎲</div>
+      <div class="orb o4">🪙</div>
+      <div class="orb o5">🃏</div>
+    </div>
+  </section>
+
+  <div class="sec-head" id="lobby">
+    <div>
+      <h2><span class="dot-live"></span>Jogos TatiBet</h2>
+      <p>Escolha um jogo para abrir a mesa.</p>
+    </div>
+    <div class="chips" id="filters" role="group" aria-label="Filtrar jogos">
+      <button class="fchip on" data-f="all">Todos</button>
+      <button class="fchip" data-f="instant">Instantâneos</button>
+      <button class="fchip" data-f="table">Mesa</button>
+      <button class="fchip" data-f="classic">Clássicos</button>
+    </div>
+  </div>
+
   <div class="tabs" id="tabs">
-    <button class="tab active" data-g="mines"><span class="ic">💣</span><b>Mines</b></button>
-    <button class="tab" data-g="crash"><span class="ic">🚀</span><b>Crash</b></button>
-    <button class="tab" data-g="double"><span class="ic">🎡</span><b>Double</b></button>
-    <button class="tab" data-g="baccarat"><span class="ic">🃏</span><b>Baccarat</b></button>
-    <button class="tab" data-g="dice"><span class="ic">🎲</span><b>Dice</b></button>
-    <button class="tab" data-g="coin"><span class="ic">🪙</span><b>Cara ou Coroa</b></button>
+    <button class="tab active" data-g="mines" data-cat="instant">
+      <span class="gthumb"><span class="ic" aria-hidden="true">💣</span><img src="img/mines.svg" alt="Mines" loading="lazy" onerror="this.remove()"><span class="badge hot">HOT</span><span class="play"><i>▶</i></span></span>
+      <span class="meta"><b>Mines</b><span class="sub">Ache diamantes</span></span>
+    </button>
+    <button class="tab" data-g="crash" data-cat="instant">
+      <span class="gthumb"><span class="ic" aria-hidden="true">🚀</span><img src="img/crash.svg" alt="Crash" loading="lazy" onerror="this.remove()"><span class="badge hot">HOT</span><span class="play"><i>▶</i></span></span>
+      <span class="meta"><b>Crash</b><span class="sub">Retire antes de explodir</span></span>
+    </button>
+    <button class="tab" data-g="double" data-cat="instant classic">
+      <span class="gthumb"><span class="ic" aria-hidden="true">🎡</span><img src="img/double.svg" alt="Double" loading="lazy" onerror="this.remove()"><span class="play"><i>▶</i></span></span>
+      <span class="meta"><b>Double</b><span class="sub">Vermelho, preto ou branco</span></span>
+    </button>
+    <button class="tab" data-g="baccarat" data-cat="table classic">
+      <span class="gthumb"><span class="ic" aria-hidden="true">🃏</span><img src="img/baccarat.svg" alt="Baccarat" loading="lazy" onerror="this.remove()"><span class="badge">MESA</span><span class="play"><i>▶</i></span></span>
+      <span class="meta"><b>Baccarat</b><span class="sub">Jogador ou Banca</span></span>
+    </button>
+    <button class="tab" data-g="dice" data-cat="instant">
+      <span class="gthumb"><span class="ic" aria-hidden="true">🎲</span><img src="img/dice.svg" alt="Dice" loading="lazy" onerror="this.remove()"><span class="badge new">NOVO</span><span class="play"><i>▶</i></span></span>
+      <span class="meta"><b>Dice</b><span class="sub">Acima ou abaixo</span></span>
+    </button>
+    <button class="tab" data-g="coin" data-cat="classic instant">
+      <span class="gthumb"><span class="ic" aria-hidden="true">🪙</span><img src="img/coin.svg" alt="Cara ou Coroa" loading="lazy" onerror="this.remove()"><span class="badge new">NOVO</span><span class="play"><i>▶</i></span></span>
+      <span class="meta"><b>Cara ou Coroa</b><span class="sub">50% de chance</span></span>
+    </button>
+  </div>
+
+  <div class="table-head" id="jogo">
+    <h2>Mesa de jogo: <span id="curGame">Mines</span></h2>
+    <span class="hint">Todas as apostas usam TatiCoins (TC), créditos fictícios.</span>
   </div>
 
   <!-- MINES -->
@@ -258,7 +477,7 @@
         <div class="bar-track" id="diceTrack">
           <div class="marker" id="diceMarker" style="left:50%;display:none"></div>
           <div class="thumb" id="diceThumb"></div>
-          <input type="range" id="diceTarget" min="2" max="98" step="1" value="50">
+          <input type="range" id="diceTarget" min="2" max="98" step="1" value="50" aria-label="Alvo do dado">
         </div>
         <div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
       </div>
@@ -292,17 +511,56 @@
     </div>
   </section>
 
-  <div class="history">
-    <h3>Últimas jogadas</h3>
+  <div class="history" id="historico">
+    <h3>📜 Últimas jogadas</h3>
     <table><thead><tr><th>Jogo</th><th>Aposta</th><th>Mult.</th><th>Resultado</th></tr></thead><tbody id="histBody"></tbody></table>
+  </div>
+
+  <div class="rg-strip" id="responsavel">
+    <div class="age">18+</div>
+    <p><strong>Jogue com responsabilidade.</strong> Aqui tudo é de mentira: as TatiCoins não valem dinheiro e não podem ser sacadas. Se você sente que apostar está te fazendo mal, procure ajuda: ligue 188 (CVV).</p>
   </div>
 </div>
 
 <footer>
-  <div class="age">18+</div>
-  <p><strong>TatiBet</strong> — versão de demonstração. Todos os jogos usam <strong>TatiCoins (TC)</strong>, créditos fictícios sem valor monetário. Nenhum dinheiro real é aceito ou pago.</p>
-  <p style="margin-top:8px">Jogue com responsabilidade. Apostas podem causar dependência. Precisa de ajuda? Ligue 188 (CVV).</p>
+  <div class="foot">
+    <div>
+      <div class="logo"><span class="mark">T</span><div>Tati<span>Bet</span></div></div>
+      <p>Cassino de demonstração feito só para diversão. Não aceitamos depósitos nem fazemos pagamentos.</p>
+    </div>
+    <div>
+      <h4>Jogos</h4>
+      <ul>
+        <li><a href="#lobby" data-go="mines">Mines</a></li>
+        <li><a href="#lobby" data-go="crash">Crash</a></li>
+        <li><a href="#lobby" data-go="double">Double</a></li>
+        <li><a href="#lobby" data-go="baccarat">Baccarat</a></li>
+        <li><a href="#lobby" data-go="dice">Dice</a></li>
+        <li><a href="#lobby" data-go="coin">Cara ou Coroa</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ajuda</h4>
+      <ul>
+        <li><a href="#responsavel">Jogo responsável</a></li>
+        <li><a href="#historico">Minhas jogadas</a></li>
+        <li><a href="#responsavel">CVV — ligue 188</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <div class="age">18+</div>
+    <p><strong>TatiBet</strong> — versão de demonstração. Todos os jogos usam <strong>TatiCoins (TC)</strong>, créditos fictícios sem valor monetário. Nenhum dinheiro real é aceito ou pago.</p>
+    <p style="margin-top:8px">Jogue com responsabilidade. Apostas podem causar dependência. Precisa de ajuda? Ligue 188 (CVV).</p>
+  </div>
 </footer>
+
+<nav class="bnav" aria-label="Navegação rápida">
+  <a href="#lobby"><span class="i">🏠</span>Lobby</a>
+  <a href="#jogo"><span class="i">🎮</span>Jogar</a>
+  <a href="#historico"><span class="i">📜</span>Histórico</a>
+  <button type="button" class="plus" data-refill><span class="i">🎁</span>+1.000 TC</button>
+</nav>
 
 <div class="toast" id="toast"></div>
 
@@ -318,7 +576,10 @@
   const KEY = 'tatibet-games-v1';
   let state = null;
   try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-  state = state || { balance: 1000, history: [] };
+  if (!state || typeof state !== 'object' || !Number.isFinite(state.balance) || state.balance < 0) state = { balance: 1000, history: [] };
+  if (!Array.isArray(state.history)) state.history = [];
+  state.history = state.history.filter(h => h && typeof h.game === 'string' && [h.stake, h.mult, h.net].every(Number.isFinite)).slice(0, 15);
+  const esc = s => String(s).replace(/[&<>"'`]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const listeners = [];
   const renderBalance = () => { $('#balance').textContent = fmt(state.balance); listeners.forEach(f => f(state.balance)); };
@@ -335,6 +596,7 @@
     return v;
   }
   function settle(game, stake, mult){
+    if (!Number.isFinite(mult) || mult < 0) mult = 0;
     const payout = +(stake * mult).toFixed(2);
     state.balance = +(state.balance + payout).toFixed(2);
     state.history.unshift({ game, stake, mult, net: +(payout - stake).toFixed(2) });
@@ -344,7 +606,7 @@
   }
   function renderHistory(){
     $('#histBody').innerHTML = state.history.length ? state.history.map(h =>
-      `<tr><td>${h.game}</td><td>${fmt(h.stake)}</td><td>${h.mult.toFixed(2)}×</td>
+      `<tr><td>${esc(h.game)}</td><td>${fmt(h.stake)}</td><td>${(+h.mult || 0).toFixed(2)}×</td>
        <td class="${h.net >= 0 ? 'pos' : 'neg'}">${h.net >= 0 ? '+' : ''}${fmt(h.net)}</td></tr>`).join('')
       : '<tr><td colspan="4" style="color:var(--muted)">Nenhuma jogada ainda.</td></tr>';
   }
@@ -487,7 +749,7 @@
     drawCrash(); requestAnimationFrame(crashLoop);
   }
   $('#crashBtn').onclick = () => {
-    if (crash.phase === 'running'){ crashCashout(); return; }
+    if (crash.phase === 'running'){ if (performance.now() - crash.start >= 300) crashCashout(); return; }
     const s = take('crash'); if (!s) return;
     const auto = +$('#crashAuto').value;
     crash.auto = auto >= 1.01 ? auto : 0;
@@ -586,10 +848,11 @@
   /* ---------- DICE ---------- */
   const tgt = $('#diceTarget');
   const diceMode = choice('diceChoice', () => updateDice());
-  const diceChance = () => diceMode() === 'under' ? +tgt.value : 100 - +tgt.value;
+  const diceTgt = () => Math.min(98, Math.max(2, Math.round(+tgt.value) || 50));
+  const diceChance = () => diceMode() === 'under' ? diceTgt() : 100 - diceTgt();
   const diceMult = () => 99 / diceChance();
   function updateDice(){
-    const t = +tgt.value, under = diceMode() === 'under';
+    const t = diceTgt(), under = diceMode() === 'under';
     const g = 'var(--brand)', r = 'var(--red)';
     $('#diceTrack').style.background = `linear-gradient(90deg, ${under?g:r} 0 ${t}%, ${under?r:g} ${t}% 100%)`;
     $('#diceThumb').style.left = t + '%';
@@ -608,7 +871,7 @@
     for (let i = 0; i < 12; i++){ el.textContent = (Math.random()*100).toFixed(2); await sleep(45); }
     el.textContent = roll.toFixed(2);
     const mk = $('#diceMarker'); mk.style.display = 'block'; mk.style.left = roll + '%'; mk.textContent = roll.toFixed(2);
-    const win = diceMode() === 'under' ? roll < +tgt.value : roll > +tgt.value;
+    const win = diceMode() === 'under' ? roll < diceTgt() : roll > diceTgt();
     const p = settle('Dice', s, win ? diceMult() : 0);
     el.style.color = win ? 'var(--brand)' : 'var(--red)';
     setMsg($('#diceMsg'), win ? `🎉 Ganhou! +${fmt(p)} TC` : `Não foi dessa vez. -${fmt(s)} TC`, win ? 'win' : 'lose');
@@ -635,8 +898,8 @@
   /* API pública da carteira (usada por carteira.js e outros módulos) */
   window.TatiWallet = {
     get balance(){ return state.balance; },
-    credit(v){ v = +v; if (!(v > 0)) return false; state.balance = +(state.balance + v).toFixed(2); save(); renderBalance(); return true; },
-    debit(v){ v = +v; if (!(v > 0) || v > state.balance) return false; state.balance = +(state.balance - v).toFixed(2); save(); renderBalance(); return true; },
+    credit(v){ v = Math.round(+v * 100) / 100; if (!Number.isFinite(v) || v <= 0 || v > 1e6) return false; state.balance = +(state.balance + v).toFixed(2); save(); renderBalance(); return true; },
+    debit(v){ v = Math.round(+v * 100) / 100; if (!Number.isFinite(v) || v <= 0 || v > state.balance) return false; state.balance = +(state.balance - v).toFixed(2); save(); renderBalance(); return true; },
     onChange(f){ listeners.push(f); },
     fmt, toast
   };
@@ -644,5 +907,41 @@
   renderBalance(); renderHistory();
 })();
 </script>
+<script>
+/* Interface do lobby (só visual; não mexe na lógica dos jogos) */
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const names = { mines:'Mines', crash:'Crash', double:'Double', baccarat:'Baccarat', dice:'Dice', coin:'Cara ou Coroa' };
+  $$('[data-refill]').forEach(b => b.addEventListener('click', () => $('#refill').click()));
+  $$('.tab').forEach(t => t.addEventListener('click', e => {
+    $('#curGame').textContent = names[t.dataset.g] || '';
+    if (e.isTrusted) $('#jogo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(`.tab[data-g="${a.dataset.go}"]`);
+    if (t){ t.click(); $('#jogo').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }));
+  $$('.fchip').forEach(c => c.addEventListener('click', () => {
+    $$('.fchip').forEach(x => x.classList.toggle('on', x === c));
+    const f = c.dataset.f;
+    $$('.tab').forEach(t => t.classList.toggle('hide', f !== 'all' && !(t.dataset.cat || '').split(' ').includes(f)));
+  }));
+  let last = null;
+  if (window.TatiWallet) window.TatiWallet.onChange(v => {
+    const b = $('#balance');
+    if (last !== null && v !== last){ b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
+    last = v;
+  });
+  const links = $$('.nav a'), secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    let i = 0; secs.forEach((s, k) => { if (s && s.getBoundingClientRect().top < 140) i = k; });
+    links.forEach((a, k) => a.classList.toggle('on', k === i));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="carteira.js"></script>
+<!-- MODULOS-JS -->
 </body>
 </html>
