@@ -159,9 +159,9 @@
 <script>
 /* ======== DADOS DO ESCRITÓRIO (o chefe atualiza aqui) ======== */
 const OFFICE = {
-  atualizado: "18/12/2026 19:37",
-  chefe: { nome: "Chefe", bicho: "🦁", papel: "Agente 5 — chefe de todos", status: "coordenando",
-    fala: "Todo mundo trabalhando!",
+  atualizado: "18/12/2026 19:43",
+  chefe: { nome: "Chefe", bicho: "🦁", papel: "Agente 5 — chefe de todos", status: "concluido",
+    fala: "Missão cumprida, equipe! 🎉",
     ordens: ["Agente 4 lidera a equipe e revisa tudo", "Trabalho ruim volta para refazer", "Nada de dinheiro real: só TatiCoins"] },
   agentes: [
     { id: "design", nome: "Agente 1", bicho: "🦊", papel: "Design", status: "concluido", tela: "#1d2f4a",
@@ -173,9 +173,9 @@ const OFFICE = {
     { id: "seguranca", nome: "Agente 3", bicho: "🦉", papel: "Imagens e segurança", status: "concluido", tela: "#3a1d2c",
       fala: "Ajustes feitos! ✅", tarefa: "Criar imagens dos jogos e proteger o site",
       entregas: ["Logo, favicon, banner e capas SVG dos 6 jogos", "Cabeçalhos de segurança (CSP, HSTS, anti-iframe)", "seguranca.js: limpa dados adulterados", "Achou e ajudou a corrigir uma falha de XSS no histórico", "Relatório SEGURANCA.md"] },
-    { id: "lider", nome: "Agente 4", bicho: "🐻", papel: "Líder do escritório", status: "revisando", tela: "#3a341d", lider: true,
-      fala: "Conferindo as correções 🔍", tarefa: "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim",
-      entregas: ["Agente 1 (Design): REFAZER — capas cortadas, cabeçalho e Crash quebrando no celular", "Agente 2 (Pagamento): APROVADO — ajustes de acessibilidade", "Agente 3 (Imagens/segurança): APROVADO — ajustes nas capas", "Testou tudo no computador e no celular, com 38 capturas de tela"] }
+    { id: "lider", nome: "Agente 4", bicho: "🐻", papel: "Líder do escritório", status: "concluido", tela: "#3a341d", lider: true,
+      fala: "Todos aprovados! ✅", tarefa: "Revisar o trabalho dos agentes 1, 2 e 3 e mandar refazer o que estiver ruim",
+      entregas: ["Agente 1 (Design): REFAZER — capas cortadas, cabeçalho e Crash quebrando no celular", "Agente 2 (Pagamento): APROVADO — ajustes de acessibilidade", "Agente 3 (Imagens/segurança): APROVADO — ajustes nas capas", "Testou tudo no computador e no celular, com 38 capturas de tela", "2ª revisão: os 3 agentes APROVADOS"] }
   ],
   tarefas: [
     { t: "Pesquisa de design e redesenho do site", quem: "design", col: "feito" },
@@ -186,9 +186,9 @@ const OFFICE = {
     { t: "Ajustar textos das capas (Crash, Baccarat)", quem: "seguranca", col: "feito" },
     { t: "Cabeçalhos de segurança e revisão do código", quem: "seguranca", col: "feito" },
     { t: "Revisão geral das entregas", quem: "lider", col: "feito" },
-    { t: "Conferir as correções", quem: "lider", col: "fazendo" },
+    { t: "Conferir as correções", quem: "lider", col: "feito" },
     { t: "Juntar tudo no site e corrigir a falha de segurança", quem: "chefe", col: "feito" },
-    { t: "Publicar a versão final na branch", quem: "chefe", col: "afazer" },
+    { t: "Publicar a versão final na branch", quem: "chefe", col: "feito" },
     { t: "Montar o escritório digital", quem: "chefe", col: "feito" },
     { t: "Separar arquivos para ninguém atrapalhar ninguém", quem: "chefe", col: "feito" }
   ],
@@ -206,7 +206,9 @@ const OFFICE = {
     ["19:32", "Agente 3 terminou os ajustes das capas e do relatório."],
     ["19:34", "Agente 1 refez o design: capas inteiras, celular corrigido, textos certos."],
     ["19:36", "Agente 2 terminou a acessibilidade da carteira (teclado e vírgula)."],
-    ["19:37", "Líder começou a conferir as correções."]
+    ["19:37", "Líder começou a conferir as correções."],
+    ["19:42", "Líder: 2ª revisão — os 3 agentes APROVADOS."],
+    ["19:43", "Chefe publicou a versão final na branch."]
   ]
 };
 /* ============================================================= */
