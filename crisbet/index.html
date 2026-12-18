@@ -3,127 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CrisBet — Apostas Esportivas (Demo)</title>
+<title>CrisBet — Jogos (Demo)</title>
 <style>
   :root{
     --bg:#0b0f14; --panel:#121821; --panel2:#18212c; --line:#243041;
     --text:#e8eef5; --muted:#8a9bb0; --brand:#19e68c; --brand2:#0fb36b;
-    --gold:#ffc83d; --red:#ff5470; --radius:12px;
+    --gold:#ffc83d; --red:#ff4d5e; --black:#2a3442; --radius:14px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
-  button{font:inherit;cursor:pointer;border:0}
-  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;color:inherit}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  input,select{font:inherit}
 
-  /* Header */
   header{position:sticky;top:0;z-index:20;background:rgba(11,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .bar{max-width:1280px;margin:auto;display:flex;align-items:center;gap:24px;padding:14px 20px}
-  .logo{font-size:1.7rem;font-weight:900;letter-spacing:-.5px}
+  .bar{max-width:1200px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+  .logo{font-size:1.6rem;font-weight:900;letter-spacing:-.5px;cursor:pointer}
   .logo span{color:var(--brand)}
   .logo small{font-size:.6rem;color:var(--muted);font-weight:600;margin-left:6px;border:1px solid var(--line);padding:2px 6px;border-radius:6px;vertical-align:middle}
-  nav{display:flex;gap:18px;color:var(--muted);font-weight:600}
-  nav a:hover,nav a.active{color:var(--text)}
   .spacer{flex:1}
-  .balance{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
+  .balance{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;white-space:nowrap}
   .balance b{color:var(--gold)}
-  .btn{background:var(--brand);color:#04140c;font-weight:800;padding:10px 18px;border-radius:999px;transition:transform .15s,background .15s}
-  .btn:hover{background:var(--brand2);transform:translateY(-1px)}
-  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .btn{background:var(--brand);color:#04140c;font-weight:800;padding:11px 18px;border-radius:10px;transition:transform .12s,background .12s}
+  .btn:hover:not(:disabled){background:var(--brand2);transform:translateY(-1px)}
+  .btn.full{width:100%}
+  .btn.gold{background:var(--gold)}
 
-  /* Hero */
-  .hero{max-width:1280px;margin:24px auto 0;padding:0 20px}
-  .hero-card{position:relative;overflow:hidden;border-radius:20px;padding:44px 40px;
-    background:radial-gradient(circle at 85% 20%,rgba(25,230,140,.35),transparent 45%),
-               linear-gradient(135deg,#0f2a1f 0%,#101820 60%);border:1px solid #1f3a2e}
-  .hero-card h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;max-width:620px}
-  .hero-card h1 em{font-style:normal;color:var(--brand)}
-  .hero-card p{color:var(--muted);margin:14px 0 24px;max-width:520px}
-  .hero-card .ball{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:9rem;opacity:.9;animation:spin 12s linear infinite}
-  @keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+  .wrap{max-width:1200px;margin:0 auto;padding:20px}
 
-  /* Layout */
-  main{max-width:1280px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:220px 1fr 320px;gap:20px}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
-  aside.sports{padding:12px;height:fit-content;position:sticky;top:84px}
-  aside.sports h3,.slip h3{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:8px}
-  .sport{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px;border-radius:8px;background:none;color:var(--text);font-weight:600}
-  .sport:hover,.sport.active{background:var(--panel2)}
-  .sport.active{box-shadow:inset 3px 0 0 var(--brand)}
-  .sport .count{font-size:.75rem;color:var(--muted);background:var(--bg);padding:2px 8px;border-radius:999px}
+  .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+  .tab{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 10px;text-align:center;transition:all .15s}
+  .tab .ic{font-size:2rem;display:block}
+  .tab b{display:block;margin-top:4px}
+  .tab:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .tab.active{border-color:var(--brand);background:linear-gradient(180deg,#123224,var(--panel));box-shadow:0 0 0 1px var(--brand) inset}
 
-  .events{display:flex;flex-direction:column;gap:12px}
-  #eventList{display:flex;flex-direction:column;gap:12px}
-  .events-head{display:flex;justify-content:space-between;align-items:center}
-  .events-head h2{font-size:1.25rem}
-  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:pulse 1.2s infinite}
-  @keyframes pulse{50%{opacity:.3}}
-  .event{padding:16px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
-  .meta{font-size:.78rem;color:var(--muted);margin-bottom:6px}
-  .meta .live{color:var(--red);font-weight:700}
-  .teams{font-weight:700}
-  .teams div{display:flex;justify-content:space-between;gap:10px}
-  .score{color:var(--gold)}
-  .odds{display:flex;gap:8px}
-  .odd{min-width:78px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--text);display:flex;flex-direction:column;align-items:center;transition:all .15s}
-  .odd small{color:var(--muted);font-size:.7rem}
-  .odd b{font-size:1.05rem}
-  .odd:hover{border-color:var(--brand)}
-  .odd.selected{background:var(--brand);color:#04140c;border-color:var(--brand)}
-  .odd.selected small{color:#064b2c}
-  .odd.up b{color:var(--brand)} .odd.down b{color:var(--red)}
-  .odd.selected.up b,.odd.selected.down b{color:#04140c}
+  .game{display:none;grid-template-columns:300px 1fr;gap:16px}
+  .game.active{display:grid}
+  .controls,.stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .controls{display:flex;flex-direction:column;gap:12px;height:fit-content}
+  .controls h2{font-size:1.2rem}
+  .controls .desc{color:var(--muted);font-size:.85rem}
+  label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:4px}
+  .amt{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .amt input{flex:1;min-width:0;background:none;border:0;color:var(--text);padding:10px;font-size:1rem;outline:none}
+  .amt button{background:var(--panel2);padding:0 12px;font-weight:700;border-left:1px solid var(--line)}
+  select,.field{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:10px}
+  .choice{display:grid;gap:8px}
+  .choice button{background:var(--panel2);border:2px solid transparent;border-radius:10px;padding:10px;font-weight:700}
+  .choice button.on{border-color:var(--brand)}
+  .info{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+  .info b{color:var(--text)}
+  .stage{min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;position:relative;overflow:hidden}
+  .msg{min-height:1.6em;font-weight:800;font-size:1.15rem;text-align:center}
+  .msg.win{color:var(--brand)} .msg.lose{color:var(--red)}
 
-  /* Bet slip */
-  .slip{padding:12px;height:fit-content;position:sticky;top:84px}
-  .slip-empty{color:var(--muted);text-align:center;padding:28px 10px;font-size:.9rem}
-  .pick{background:var(--panel2);border-radius:10px;padding:10px 12px;margin-bottom:8px;position:relative}
-  .pick .x{position:absolute;right:8px;top:6px;background:none;color:var(--muted);font-size:1.1rem}
-  .pick .what{font-weight:700;padding-right:20px}
-  .pick .match{font-size:.78rem;color:var(--muted)}
-  .pick .o{color:var(--gold);font-weight:800;float:right}
-  .slip label{display:block;font-size:.8rem;color:var(--muted);margin:10px 0 6px}
-  .slip input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px;font-size:1rem}
-  .quick{display:flex;gap:6px;margin-top:6px}
-  .quick button{flex:1;background:var(--panel2);color:var(--text);padding:6px;border-radius:6px;font-size:.8rem}
-  .sum{display:flex;justify-content:space-between;margin-top:10px;font-size:.9rem}
-  .sum b{color:var(--brand)}
-  .slip .btn{width:100%;margin-top:12px;border-radius:10px;padding:12px}
-  .slip .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-  .history{margin-top:16px;border-top:1px solid var(--line);padding-top:8px;max-height:260px;overflow:auto}
-  .h-item{font-size:.82rem;padding:8px;border-radius:8px;background:var(--bg);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
-  .won{color:var(--brand);font-weight:700}.lost{color:var(--red);font-weight:700}.pending{color:var(--gold);font-weight:700}
+  /* Mines */
+  .mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:min(420px,100%)}
+  .tile{aspect-ratio:1;background:var(--panel2);border-radius:10px;border-bottom:4px solid #0d131a;font-size:1.8rem;display:grid;place-items:center;transition:transform .1s,background .2s}
+  .tile:hover:not(:disabled){transform:translateY(-2px);background:#223040}
+  .tile.gem{background:#0f3a28;border-color:#0a2a1d}
+  .tile.bomb{background:#4a1520;border-color:#300d14}
+  .tile:disabled{cursor:default;opacity:1}
+  .tile.dim:disabled{opacity:.45}
 
-  /* Promo strip */
-  .promos{max-width:1280px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .promo{padding:20px;border-radius:var(--radius);background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line)}
-  .promo h4{margin-bottom:6px}.promo p{color:var(--muted);font-size:.9rem}
+  /* Crash */
+  .crash-box{width:100%;height:340px;position:relative;background:radial-gradient(circle at 50% 120%,#13301f,transparent 60%),var(--bg);border-radius:12px;overflow:hidden}
+  #crashCanvas{width:100%;height:100%;display:block}
+  .crash-mult{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(2.5rem,8vw,4.5rem);font-weight:900;pointer-events:none}
+  .crash-mult.boom{color:var(--red)}
+  .crash-hist,.dbl-hist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .chip{padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:800;background:var(--panel2)}
+  .chip.g{color:var(--brand)} .chip.r{color:var(--red)}
 
-  footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 20px;text-align:center;color:var(--muted);font-size:.85rem}
+  /* Double */
+  .roll-wrap{width:100%;overflow:hidden;position:relative;padding:14px 0}
+  .roll-wrap::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 12px var(--gold);z-index:2}
+  .strip{display:flex;gap:6px;will-change:transform}
+  .sq{flex:0 0 64px;height:64px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:1.1rem}
+  .sq.red{background:var(--red)} .sq.black{background:var(--black)} .sq.white{background:#fff;color:#111}
+  .dot{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;font-size:.7rem;font-weight:900;color:#111}
+  .c-red{background:var(--red)} .c-black{background:var(--black)} .c-white{background:#fff}
+
+  /* Baccarat */
+  .bac-table{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .hand{text-align:center}
+  .hand h3{font-size:.95rem;color:var(--muted);margin-bottom:8px}
+  .hand .tot{font-size:2rem;font-weight:900}
+  .cards{display:flex;gap:8px;justify-content:center;min-height:104px;margin-top:8px}
+  .card{width:68px;height:100px;background:#fff;color:#111;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 8px;font-weight:900;font-size:1.2rem;box-shadow:0 4px 12px rgba(0,0,0,.4);animation:deal .35s ease-out}
+  .card.r{color:#d0142c}
+  .card span:last-child{align-self:flex-end;transform:rotate(180deg)}
+  @keyframes deal{from{transform:translateY(-30px) rotate(-8deg);opacity:0}}
+  .hand.winner .tot{color:var(--brand)}
+
+  /* Dice */
+  .dice-result{font-size:clamp(3rem,10vw,5rem);font-weight:900}
+  .slider-wrap{width:min(560px,100%)}
+  .bar-track{position:relative;height:14px;border-radius:999px;margin:40px 0 6px}
+  .bar-track input{position:absolute;inset:-8px 0;width:100%;opacity:0;cursor:pointer}
+  .marker{position:absolute;top:-34px;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:2px 8px;border-radius:6px;font-weight:800;font-size:.85rem;transition:left .4s}
+  .thumb{position:absolute;top:50%;width:26px;height:26px;border-radius:8px;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 8px rgba(0,0,0,.5);pointer-events:none}
+  .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
+  .dice-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(560px,100%)}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .stat small{color:var(--muted);display:block;font-size:.75rem}
+  .stat b{font-size:1.1rem}
+
+  /* Coin */
+  .coin-scene{perspective:800px}
+  .coin{width:180px;height:180px;position:relative;transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+  .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:1.3rem;backface-visibility:hidden;
+    background:radial-gradient(circle at 35% 30%,#ffe58a,#e0a821 60%,#a8740c);color:#5a3b00;border:6px solid #c48c12;box-shadow:inset 0 0 0 4px rgba(255,255,255,.25)}
+  .face .big{font-size:3.4rem;line-height:1}
+  .face.back{transform:rotateY(180deg)}
+
+  .history{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .history h3{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600}
+  td.pos{color:var(--brand);font-weight:700} td.neg{color:var(--red);font-weight:700}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 20px;text-align:center;color:var(--muted);font-size:.85rem}
   footer .age{display:inline-block;border:2px solid var(--red);color:var(--red);font-weight:900;border-radius:50%;width:42px;height:42px;line-height:38px;margin-bottom:10px}
 
-  /* Toast & modal */
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--panel2);border:1px solid var(--line);padding:12px 20px;border-radius:10px;font-weight:600;transition:transform .3s;z-index:50}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);background:var(--panel2);border:1px solid var(--line);padding:12px 20px;border-radius:10px;font-weight:700;transition:transform .3s;z-index:50}
   .toast.show{transform:translateX(-50%) translateY(0)}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:60}
-  .modal.open{display:grid}
-  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;width:min(420px,92vw)}
-  .modal h3{margin-bottom:8px}.modal p{color:var(--muted);font-size:.9rem;margin-bottom:16px}
-  .modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 
-  @media (max-width:1000px){
-    main{grid-template-columns:1fr}
-    aside.sports{position:static;display:flex;overflow-x:auto;gap:6px}
-    aside.sports h3{display:none}
-    .sport{white-space:nowrap;width:auto;gap:8px}
-    .slip{position:static}
-    nav{display:none}
-    .promos{grid-template-columns:1fr}
-    .hero-card .ball{display:none}
+  @media (max-width:900px){
+    .tabs{grid-template-columns:repeat(3,1fr)}
+    .game.active{grid-template-columns:1fr}
+    .game .stage{order:-1}
   }
-  @media (max-width:560px){
-    .event{grid-template-columns:1fr}
-    .odd{flex:1;min-width:0}
-    .balance{display:none}
+  @media (max-width:520px){
+    .balance span{display:none}
+    .tabs{gap:8px}.tab{padding:10px 4px}.tab .ic{font-size:1.5rem}.tab b{font-size:.85rem}
+    .bac-table{grid-template-columns:1fr}
+    .card{width:56px;height:84px}
   }
 </style>
 </head>
@@ -131,298 +148,490 @@
 
 <header>
   <div class="bar">
-    <a href="#" class="logo">Cris<span>Bet</span><small>DEMO</small></a>
-    <nav>
-      <a href="#" class="active">Esportes</a>
-      <a href="#" id="navLive">Ao Vivo</a>
-      <a href="#promos">Promoções</a>
-    </nav>
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">Cris<span>Bet</span><small>DEMO</small></div>
     <div class="spacer"></div>
-    <div class="balance">Saldo: <b id="balance">0,00</b> CC</div>
-    <button class="btn" id="refillBtn">+ Créditos</button>
+    <div class="balance"><span>Saldo: </span><b id="balance">0,00</b> CC</div>
+    <button class="btn" id="refill">+ 1.000 CC</button>
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-card">
-    <h1>Sinta a emoção do jogo com a <em>CrisBet</em></h1>
-    <p>As melhores odds em futebol, basquete, tênis e muito mais. Monte seu bilhete, acompanhe ao vivo e jogue com responsabilidade.</p>
-    <button class="btn" onclick="document.getElementById('events').scrollIntoView({behavior:'smooth'})">Apostar agora</button>
-    <div class="ball">⚽</div>
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-g="mines"><span class="ic">💣</span><b>Mines</b></button>
+    <button class="tab" data-g="crash"><span class="ic">🚀</span><b>Crash</b></button>
+    <button class="tab" data-g="double"><span class="ic">🎡</span><b>Double</b></button>
+    <button class="tab" data-g="baccarat"><span class="ic">🃏</span><b>Baccarat</b></button>
+    <button class="tab" data-g="dice"><span class="ic">🎲</span><b>Dice</b></button>
+    <button class="tab" data-g="coin"><span class="ic">🪙</span><b>Cara ou Coroa</b></button>
   </div>
-</section>
 
-<main>
-  <aside class="panel sports" id="sports">
-    <h3>Esportes</h3>
-  </aside>
-
-  <section class="events" id="events">
-    <div class="events-head">
-      <h2 id="sportTitle">Futebol</h2>
-      <span style="color:var(--muted);font-size:.85rem"><span class="live-dot"></span>Odds atualizando</span>
+  <!-- MINES -->
+  <section class="game active" id="g-mines">
+    <div class="controls">
+      <h2>💣 Mines</h2>
+      <p class="desc">Abra casas e encontre diamantes. Cada acerto aumenta o multiplicador — retire antes de achar uma bomba.</p>
+      <div><label>Valor da aposta</label><div class="amt" data-for="mines"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
+      <div><label>Quantidade de minas</label><select id="minesCount"></select></div>
+      <div class="info"><span>Multiplicador</span><b id="minesMult">1,00×</b></div>
+      <div class="info"><span>Próximo acerto</span><b id="minesNext">—</b></div>
+      <button class="btn full" id="minesBtn">Começar</button>
     </div>
-    <div id="eventList"></div>
+    <div class="stage">
+      <div class="mgrid" id="minesGrid"></div>
+      <div class="msg" id="minesMsg"></div>
+    </div>
   </section>
 
-  <aside class="panel slip">
-    <h3>Bilhete de aposta</h3>
-    <div id="picks"></div>
-    <div id="slipForm" hidden>
-      <label for="stake">Valor da aposta (CC)</label>
-      <input id="stake" type="number" min="1" step="1" value="10">
-      <div class="quick">
-        <button data-q="10">+10</button><button data-q="50">+50</button><button data-q="100">+100</button><button data-q="max">Máx</button>
-      </div>
-      <div class="sum"><span>Odd total</span><b id="totalOdd">1.00</b></div>
-      <div class="sum"><span>Retorno potencial</span><b id="potential">0,00 CC</b></div>
-      <button class="btn" id="placeBtn">Fazer aposta</button>
+  <!-- CRASH -->
+  <section class="game" id="g-crash">
+    <div class="controls">
+      <h2>🚀 Crash</h2>
+      <p class="desc">O multiplicador sobe até explodir. Retire antes do crash para ganhar.</p>
+      <div><label>Valor da aposta</label><div class="amt" data-for="crash"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
+      <div><label>Auto retirar em (opcional)</label><input class="field" id="crashAuto" type="number" step="0.1" min="1.01" placeholder="ex: 2.00"></div>
+      <button class="btn full" id="crashBtn">Apostar</button>
     </div>
-    <div class="history" id="history"><h3>Minhas apostas</h3></div>
-  </aside>
-</main>
+    <div class="stage">
+      <div class="crash-box"><canvas id="crashCanvas"></canvas><div class="crash-mult" id="crashMult">1.00×</div></div>
+      <div class="msg" id="crashMsg"></div>
+      <div class="crash-hist" id="crashHist"></div>
+    </div>
+  </section>
 
-<section class="promos" id="promos">
-  <div class="promo"><h4>🎁 Bônus de boas-vindas</h4><p>Comece com 1.000 CrisCoins grátis para testar a plataforma.</p></div>
-  <div class="promo"><h4>⚡ Odds turbinadas</h4><p>Jogos selecionados com odds aumentadas todos os dias.</p></div>
-  <div class="promo"><h4>🔁 Múltiplas</h4><p>Combine várias seleções no mesmo bilhete e multiplique o retorno.</p></div>
-</section>
+  <!-- DOUBLE -->
+  <section class="game" id="g-double">
+    <div class="controls">
+      <h2>🎡 Double</h2>
+      <p class="desc">Escolha uma cor e gire. Vermelho e preto pagam 2×, branco paga 14×.</p>
+      <div><label>Valor da aposta</label><div class="amt" data-for="double"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
+      <div class="choice" id="dblChoice" style="grid-template-columns:repeat(3,1fr)">
+        <button class="on" data-c="red"><span class="dot c-red"></span><br>2×</button>
+        <button data-c="white"><span class="dot c-white">★</span><br>14×</button>
+        <button data-c="black"><span class="dot c-black"></span><br>2×</button>
+      </div>
+      <button class="btn full" id="dblBtn">Girar</button>
+    </div>
+    <div class="stage">
+      <div class="roll-wrap"><div class="strip" id="dblStrip"></div></div>
+      <div class="msg" id="dblMsg"></div>
+      <div class="dbl-hist" id="dblHist"></div>
+    </div>
+  </section>
+
+  <!-- BACCARAT -->
+  <section class="game" id="g-baccarat">
+    <div class="controls">
+      <h2>🃏 Baccarat</h2>
+      <p class="desc">Aposte em quem chega mais perto de 9. Jogador paga 2×, Banca 1,95×, Empate 9× (no empate, apostas em Jogador/Banca são devolvidas).</p>
+      <div><label>Valor da aposta</label><div class="amt" data-for="baccarat"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
+      <div class="choice" id="bacChoice" style="grid-template-columns:repeat(3,1fr)">
+        <button class="on" data-c="player">Jogador<br><small>2×</small></button>
+        <button data-c="tie">Empate<br><small>9×</small></button>
+        <button data-c="banker">Banca<br><small>1,95×</small></button>
+      </div>
+      <button class="btn full" id="bacBtn">Distribuir</button>
+    </div>
+    <div class="stage">
+      <div class="bac-table">
+        <div class="hand" id="handP"><h3>JOGADOR</h3><div class="tot">–</div><div class="cards"></div></div>
+        <div class="hand" id="handB"><h3>BANCA</h3><div class="tot">–</div><div class="cards"></div></div>
+      </div>
+      <div class="msg" id="bacMsg"></div>
+    </div>
+  </section>
+
+  <!-- DICE -->
+  <section class="game" id="g-dice">
+    <div class="controls">
+      <h2>🎲 Dice</h2>
+      <p class="desc">Sorteio de 0 a 100. Escolha o alvo e se o número sai acima ou abaixo dele.</p>
+      <div><label>Valor da aposta</label><div class="amt" data-for="dice"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
+      <div class="choice" id="diceChoice" style="grid-template-columns:1fr 1fr">
+        <button class="on" data-c="under">Abaixo</button>
+        <button data-c="over">Acima</button>
+      </div>
+      <button class="btn full" id="diceBtn">Rolar</button>
+    </div>
+    <div class="stage">
+      <div class="dice-result" id="diceResult">50.00</div>
+      <div class="slider-wrap">
+        <div class="bar-track" id="diceTrack">
+          <div class="marker" id="diceMarker" style="left:50%;display:none"></div>
+          <div class="thumb" id="diceThumb"></div>
+          <input type="range" id="diceTarget" min="2" max="98" step="1" value="50">
+        </div>
+        <div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      </div>
+      <div class="dice-stats">
+        <div class="stat"><small>Alvo</small><b id="diceT">50</b></div>
+        <div class="stat"><small>Chance</small><b id="diceC">50%</b></div>
+        <div class="stat"><small>Multiplicador</small><b id="diceM">1,98×</b></div>
+      </div>
+      <div class="msg" id="diceMsg"></div>
+    </div>
+  </section>
+
+  <!-- COIN -->
+  <section class="game" id="g-coin">
+    <div class="controls">
+      <h2>🪙 Cara ou Coroa</h2>
+      <p class="desc">Escolha um lado e jogue a moeda. Acertou, paga 1,96×.</p>
+      <div><label>Valor da aposta</label><div class="amt" data-for="coin"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
+      <div class="choice" id="coinChoice" style="grid-template-columns:1fr 1fr">
+        <button class="on" data-c="cara">🙂 Cara</button>
+        <button data-c="coroa">👑 Coroa</button>
+      </div>
+      <button class="btn full" id="coinBtn">Jogar moeda</button>
+    </div>
+    <div class="stage">
+      <div class="coin-scene"><div class="coin" id="coin">
+        <div class="face"><div><div class="big">🙂</div>CARA</div></div>
+        <div class="face back"><div><div class="big">👑</div>COROA</div></div>
+      </div></div>
+      <div class="msg" id="coinMsg"></div>
+    </div>
+  </section>
+
+  <div class="history">
+    <h3>Últimas jogadas</h3>
+    <table><thead><tr><th>Jogo</th><th>Aposta</th><th>Mult.</th><th>Resultado</th></tr></thead><tbody id="histBody"></tbody></table>
+  </div>
+</div>
 
 <footer>
   <div class="age">18+</div>
-  <p><strong>CrisBet</strong> — versão de demonstração. Todas as apostas usam <strong>CrisCoins (CC)</strong>, créditos fictícios sem valor monetário. Nenhum dinheiro real é aceito ou pago.</p>
-  <p style="margin-top:8px">Jogue com responsabilidade. Aposta pode causar dependência. Precisa de ajuda? Ligue 188 (CVV).</p>
-  <p style="margin-top:8px">© <span id="year"></span> CrisBet</p>
+  <p><strong>CrisBet</strong> — versão de demonstração. Todos os jogos usam <strong>CrisCoins (CC)</strong>, créditos fictícios sem valor monetário. Nenhum dinheiro real é aceito ou pago.</p>
+  <p style="margin-top:8px">Jogue com responsabilidade. Apostas podem causar dependência. Precisa de ajuda? Ligue 188 (CVV).</p>
 </footer>
 
 <div class="toast" id="toast"></div>
 
-<div class="modal" id="modal">
-  <div class="box">
-    <h3>Recarregar créditos</h3>
-    <p>Na versão de demonstração você recebe CrisCoins grátis para testar. Não há pagamento.</p>
-    <button class="btn" style="width:100%" id="giveCredits">Receber 1.000 CC grátis</button>
-    <div class="row"><button class="btn ghost" id="closeModal">Fechar</button></div>
-  </div>
-</div>
-
 <script>
 (() => {
-  const SPORTS = [
-    {id:'futebol', name:'Futebol', icon:'⚽', draw:true, events:[
-      ['Flamengo','Palmeiras'],['Corinthians','São Paulo'],['Grêmio','Internacional'],
-      ['Real Madrid','Barcelona'],['Manchester City','Liverpool'],['Boca Juniors','River Plate']]},
-    {id:'basquete', name:'Basquete', icon:'🏀', draw:false, events:[
-      ['Lakers','Celtics'],['Warriors','Bucks'],['Flamengo Basquete','Franca']]},
-    {id:'tenis', name:'Tênis', icon:'🎾', draw:false, events:[
-      ['J. Fonseca','C. Alcaraz'],['J. Sinner','N. Djokovic'],['B. Haddad Maia','I. Swiatek']]},
-    {id:'volei', name:'Vôlei', icon:'🏐', draw:false, events:[
-      ['Brasil','Itália'],['Sada Cruzeiro','Minas']]},
-    {id:'mma', name:'MMA', icon:'🥊', draw:false, events:[
-      ['Lutador A','Lutador B'],['Lutador C','Lutador D']]},
-    {id:'esports', name:'eSports', icon:'🎮', draw:false, events:[
-      ['FURIA','MIBR'],['LOUD','paiN Gaming'],['Imperial','Fluxo']]},
-  ];
-
   const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
   const fmt = n => n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const rnd = (a,b) => a + Math.random()*(b-a);
-  const KEY = 'crisbet-demo-v1';
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const x2 = n => n.toFixed(2).replace('.', ',') + '×';
 
-  // Build events with odds derived from random "true" probabilities + margin
-  let uid = 0;
-  const events = [];
-  SPORTS.forEach(sp => sp.events.forEach(([a,b], i) => {
-    let pA = rnd(.2,.7), pD = sp.draw ? rnd(.18,.3) : 0, pB = 1 - pA - pD;
-    if (pB < .1) { pB = .1; pA = 1 - pD - pB; }
-    const live = Math.random() < .35;
-    const h = new Date(); h.setHours(h.getHours() + 1 + i, i % 2 ? 30 : 0, 0);
-    events.push({ id: ++uid, sport: sp.id, a, b, probs: sp.draw ? [pA,pD,pB] : [pA,pB],
-      live, minute: live ? Math.floor(rnd(5,80)) : 0, score: live ? [Math.floor(rnd(0,3)),Math.floor(rnd(0,3))] : null,
-      time: h.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), odds: [], trend: [] });
-  }));
-  const MARGIN = 1.06;
-  const toOdds = ev => ev.probs.map(p => Math.max(1.01, +(1/(p*MARGIN)).toFixed(2)));
-  events.forEach(ev => ev.odds = toOdds(ev));
-
-  // State
+  /* ---------- Carteira ---------- */
+  const KEY = 'crisbet-games-v1';
   let state = null;
   try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   state = state || { balance: 1000, history: [] };
-  let currentSport = 'futebol';
-  let picks = []; // {evId, sel}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
-
-  const labels = ev => ev.probs.length === 3 ? ['1','X','2'] : ['1','2'];
-  const selName = (ev, sel) => ev.probs.length === 3 ? [ev.a,'Empate',ev.b][sel] : [ev.a,ev.b][sel];
-
-  function renderSports(){
-    const box = $('#sports');
-    box.querySelectorAll('.sport').forEach(n => n.remove());
-    SPORTS.forEach(sp => {
-      const b = document.createElement('button');
-      b.className = 'sport' + (sp.id === currentSport ? ' active' : '');
-      b.innerHTML = `<span>${sp.icon} ${sp.name}</span><span class="count">${sp.events.length}</span>`;
-      b.onclick = () => { currentSport = sp.id; renderSports(); renderEvents(); };
-      box.appendChild(b);
-    });
-  }
-
-  let liveOnly = false;
-  function renderEvents(){
-    const sp = SPORTS.find(s => s.id === currentSport);
-    $('#sportTitle').textContent = (liveOnly ? 'Ao Vivo — ' : '') + sp.icon + ' ' + sp.name;
-    const list = $('#eventList');
-    list.innerHTML = '';
-    events.filter(e => e.sport === currentSport && (!liveOnly || e.live)).forEach(ev => {
-      const card = document.createElement('div');
-      card.className = 'panel event';
-      const meta = ev.live ? `<span class="live">● AO VIVO ${ev.minute}'</span>` : `Hoje, ${ev.time}`;
-      card.innerHTML = `
-        <div>
-          <div class="meta">${meta}</div>
-          <div class="teams">
-            <div><span>${ev.a}</span>${ev.score ? `<span class="score">${ev.score[0]}</span>` : ''}</div>
-            <div><span>${ev.b}</span>${ev.score ? `<span class="score">${ev.score[1]}</span>` : ''}</div>
-          </div>
-        </div>
-        <div class="odds"></div>`;
-      const oddsBox = card.querySelector('.odds');
-      labels(ev).forEach((lab, i) => {
-        const o = document.createElement('button');
-        const selected = picks.some(p => p.evId === ev.id && p.sel === i);
-        o.className = 'odd' + (selected ? ' selected' : '') + (ev.trend[i] ? ' ' + ev.trend[i] : '');
-        o.innerHTML = `<small>${lab}</small><b>${ev.odds[i].toFixed(2)}</b>`;
-        o.onclick = () => togglePick(ev.id, i);
-        oddsBox.appendChild(o);
-      });
-      list.appendChild(card);
-    });
-    if (!list.children.length) list.innerHTML = '<div class="panel" style="padding:24px;color:var(--muted)">Nenhum jogo ao vivo neste esporte agora.</div>';
-  }
-
-  function togglePick(evId, sel){
-    const idx = picks.findIndex(p => p.evId === evId);
-    if (idx >= 0 && picks[idx].sel === sel) picks.splice(idx,1);
-    else if (idx >= 0) picks[idx].sel = sel;
-    else picks.push({evId, sel});
-    renderEvents(); renderSlip();
-  }
-
-  const totalOdd = () => picks.reduce((t,p) => t * events.find(e => e.id === p.evId).odds[p.sel], 1);
-
-  function renderSlip(){
-    const box = $('#picks');
-    box.innerHTML = '';
-    if (!picks.length){
-      box.innerHTML = '<div class="slip-empty">Clique em uma odd para adicionar ao bilhete.</div>';
-      $('#slipForm').hidden = true; return;
-    }
-    picks.forEach(p => {
-      const ev = events.find(e => e.id === p.evId);
-      const d = document.createElement('div');
-      d.className = 'pick';
-      d.innerHTML = `<button class="x" title="Remover">×</button>
-        <div class="what">${selName(ev,p.sel)} <span class="o">${ev.odds[p.sel].toFixed(2)}</span></div>
-        <div class="match">${ev.a} x ${ev.b}</div>`;
-      d.querySelector('.x').onclick = () => togglePick(p.evId, p.sel);
-      box.appendChild(d);
-    });
-    $('#slipForm').hidden = false;
-    updateSum();
-  }
-
-  function updateSum(){
-    const stake = Math.max(0, +$('#stake').value || 0);
-    const t = totalOdd();
-    $('#totalOdd').textContent = t.toFixed(2);
-    $('#potential').textContent = fmt(stake * t) + ' CC';
-    $('#placeBtn').disabled = !stake || stake > state.balance;
-    $('#placeBtn').textContent = picks.length > 1 ? `Fazer múltipla (${picks.length})` : 'Fazer aposta';
-  }
-
-  function renderBalance(){ $('#balance').textContent = fmt(state.balance); }
-
-  function renderHistory(){
-    const h = $('#history');
-    h.innerHTML = '<h3>Minhas apostas</h3>';
-    if (!state.history.length){ h.innerHTML += '<div class="slip-empty" style="padding:12px">Nenhuma aposta ainda.</div>'; return; }
-    state.history.slice().reverse().forEach(b => {
-      const cls = b.status === 'won' ? 'won' : b.status === 'lost' ? 'lost' : 'pending';
-      const txt = b.status === 'won' ? `+${fmt(b.ret)}` : b.status === 'lost' ? `-${fmt(b.stake)}` : 'Em andamento';
-      h.innerHTML += `<div class="h-item"><span>${b.desc}<br><small style="color:var(--muted)">${fmt(b.stake)} CC @ ${b.odd.toFixed(2)}</small></span><span class="${cls}">${txt}</span></div>`;
-    });
-  }
+  const renderBalance = () => { $('#balance').textContent = fmt(state.balance); };
 
   function toast(msg){
     const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2800);
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2400);
   }
-
-  function placeBet(){
-    const stake = Math.floor(+$('#stake').value || 0);
-    if (stake <= 0 || stake > state.balance) return;
-    const odd = +totalOdd().toFixed(2);
-    // snapshot selection probabilities for settlement
-    const legs = picks.map(p => { const ev = events.find(e => e.id === p.evId);
-      return { p: ev.probs[p.sel], name: selName(ev,p.sel) }; });
-    const bet = { id: Date.now(), stake, odd, ret: +(stake*odd).toFixed(2), status: 'pending',
-      desc: legs.length > 1 ? `Múltipla (${legs.length} seleções)` : legs[0].name, legs };
-    state.balance -= stake;
-    state.history.push(bet);
-    picks = [];
-    save(); renderBalance(); renderSlip(); renderEvents(); renderHistory();
-    toast('✅ Aposta registrada! Resultado em instantes...');
-    setTimeout(() => settle(bet.id), rnd(4000, 8000));
+  function take(game){
+    const v = Math.round((+document.querySelector(`.amt[data-for="${game}"] input`).value || 0) * 100) / 100;
+    if (v <= 0){ toast('Digite um valor válido.'); return 0; }
+    if (v > state.balance){ toast('Saldo insuficiente. Pegue mais créditos grátis.'); return 0; }
+    state.balance = +(state.balance - v).toFixed(2); save(); renderBalance();
+    return v;
   }
-
-  function settle(id){
-    const bet = state.history.find(b => b.id === id);
-    if (!bet || bet.status !== 'pending') return;
-    const won = bet.legs.every(l => Math.random() < l.p);
-    bet.status = won ? 'won' : 'lost';
-    if (won) state.balance += bet.ret;
+  function settle(game, stake, mult){
+    const payout = +(stake * mult).toFixed(2);
+    state.balance = +(state.balance + payout).toFixed(2);
+    state.history.unshift({ game, stake, mult, net: +(payout - stake).toFixed(2) });
+    state.history = state.history.slice(0, 15);
     save(); renderBalance(); renderHistory();
-    toast(won ? `🎉 Você ganhou ${fmt(bet.ret)} CC!` : '😕 Não foi dessa vez.');
+    return payout;
+  }
+  function renderHistory(){
+    $('#histBody').innerHTML = state.history.length ? state.history.map(h =>
+      `<tr><td>${h.game}</td><td>${fmt(h.stake)}</td><td>${h.mult.toFixed(2)}×</td>
+       <td class="${h.net >= 0 ? 'pos' : 'neg'}">${h.net >= 0 ? '+' : ''}${fmt(h.net)}</td></tr>`).join('')
+      : '<tr><td colspan="4" style="color:var(--muted)">Nenhuma jogada ainda.</td></tr>';
+  }
+  function setMsg(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  $('#refill').onclick = () => { state.balance = +(state.balance + 1000).toFixed(2); save(); renderBalance(); toast('🎁 +1.000 CC grátis!'); };
+
+  $$('.amt').forEach(box => {
+    const inp = box.querySelector('input');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const v = +inp.value || 0;
+      inp.value = b.dataset.a === 'half' ? Math.max(1, Math.floor(v / 2)) : Math.max(1, Math.min(Math.floor(state.balance), v * 2));
+    });
+  });
+
+  function choice(id, cb){
+    const box = document.getElementById(id);
+    let val = box.querySelector('.on').dataset.c;
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      if (box.dataset.lock) return;
+      box.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); val = b.dataset.c; cb && cb(val);
+    });
+    return () => val;
   }
 
-  // Live odds movement
-  setInterval(() => {
-    events.forEach(ev => {
-      if (Math.random() > .3) { ev.trend = []; return; }
-      const i = Math.floor(Math.random() * ev.probs.length);
-      const j = (i + 1) % ev.probs.length;
-      const d = rnd(-.03,.03);
-      if (ev.probs[i] + d < .05 || ev.probs[j] - d < .05) return;
-      ev.probs[i] += d; ev.probs[j] -= d;
-      const old = ev.odds; ev.odds = toOdds(ev);
-      ev.trend = ev.odds.map((o,k) => o > old[k] ? 'up' : o < old[k] ? 'down' : '');
-      if (ev.live && Math.random() < .3) ev.minute = Math.min(90, ev.minute + 1);
-    });
-    renderEvents();
-    if (picks.length) { renderSlip(); }
-  }, 3500);
-
-  // Wire up
-  $('#stake').addEventListener('input', updateSum);
-  document.querySelectorAll('.quick button').forEach(b => b.onclick = () => {
-    const q = b.dataset.q;
-    $('#stake').value = q === 'max' ? Math.floor(state.balance) : (+$('#stake').value || 0) + +q;
-    updateSum();
+  /* ---------- Abas ---------- */
+  $$('.tab').forEach(t => t.onclick = () => {
+    $$('.tab').forEach(x => x.classList.toggle('active', x === t));
+    $$('.game').forEach(g => g.classList.toggle('active', g.id === 'g-' + t.dataset.g));
+    if (t.dataset.g === 'crash') sizeCanvas();
+    if (t.dataset.g === 'double') placeStrip(dblLast, false);
   });
-  $('#placeBtn').onclick = placeBet;
-  $('#refillBtn').onclick = () => $('#modal').classList.add('open');
-  $('#closeModal').onclick = () => $('#modal').classList.remove('open');
-  $('#giveCredits').onclick = () => { state.balance += 1000; save(); renderBalance(); updateSum();
-    $('#modal').classList.remove('open'); toast('🎁 +1.000 CC adicionados!'); };
-  $('#navLive').onclick = e => { e.preventDefault(); liveOnly = !liveOnly;
-    e.target.classList.toggle('active', liveOnly); renderEvents(); };
-  $('#year').textContent = new Date().getFullYear();
 
-  // Resolve bets left pending from an earlier visit
-  state.history.filter(b => b.status === 'pending').forEach(b => setTimeout(() => settle(b.id), 1500));
+  /* ---------- MINES ---------- */
+  const EDGE = 0.97;
+  const mines = { on:false, bombs:new Set(), opened:0, stake:0, count:3 };
+  const sel = $('#minesCount');
+  for (let i = 1; i <= 24; i++) sel.innerHTML += `<option ${i===3?'selected':''}>${i}</option>`;
+  const minesMult = (k, m) => { let x = 1; for (let i = 0; i < k; i++) x *= (25 - i) / (25 - m - i); return x * EDGE; };
 
-  renderSports(); renderEvents(); renderSlip(); renderBalance(); renderHistory();
+  function buildMines(){
+    const g = $('#minesGrid'); g.innerHTML = '';
+    for (let i = 0; i < 25; i++){
+      const t = document.createElement('button');
+      t.className = 'tile'; t.disabled = !mines.on;
+      t.onclick = () => openTile(i, t);
+      g.appendChild(t);
+    }
+  }
+  function updateMinesInfo(){
+    $('#minesMult').textContent = x2(mines.opened ? minesMult(mines.opened, mines.count) : 1);
+    const safeLeft = 25 - mines.count - mines.opened;
+    $('#minesNext').textContent = mines.on && safeLeft > 0 ? x2(minesMult(mines.opened + 1, mines.count)) : '—';
+  }
+  function revealAll(){
+    $$('#minesGrid .tile').forEach((t, i) => {
+      if (!t.textContent){ t.textContent = mines.bombs.has(i) ? '💣' : '💎'; t.classList.add('dim', mines.bombs.has(i) ? 'bomb' : 'gem'); }
+      t.disabled = true;
+    });
+  }
+  function endMines(){ mines.on = false; sel.disabled = false; $('#minesBtn').textContent = 'Começar'; $('#minesBtn').className = 'btn full'; updateMinesInfo(); }
+  function openTile(i, t){
+    if (!mines.on || t.textContent) return;
+    if (mines.bombs.has(i)){
+      t.textContent = '💣'; t.classList.add('bomb');
+      settle('Mines', mines.stake, 0);
+      setMsg($('#minesMsg'), `💥 Bomba! Você perdeu ${fmt(mines.stake)} CC`, 'lose');
+      revealAll(); endMines(); return;
+    }
+    t.textContent = '💎'; t.classList.add('gem'); t.disabled = true;
+    mines.opened++;
+    updateMinesInfo();
+    $('#minesBtn').textContent = `Retirar ${fmt(mines.stake * minesMult(mines.opened, mines.count))} CC`;
+    if (mines.opened === 25 - mines.count) cashMines();
+  }
+  function cashMines(){
+    const m = minesMult(mines.opened, mines.count);
+    const p = settle('Mines', mines.stake, m);
+    setMsg($('#minesMsg'), `🎉 Você retirou ${fmt(p)} CC (${x2(m)})`, 'win');
+    revealAll(); endMines();
+  }
+  $('#minesBtn').onclick = () => {
+    if (mines.on){ if (mines.opened) cashMines(); else toast('Abra pelo menos uma casa.'); return; }
+    const s = take('mines'); if (!s) return;
+    mines.on = true; mines.stake = s; mines.opened = 0; mines.count = +sel.value; sel.disabled = true;
+    mines.bombs = new Set();
+    while (mines.bombs.size < mines.count) mines.bombs.add(Math.floor(Math.random() * 25));
+    buildMines(); updateMinesInfo(); setMsg($('#minesMsg'), '');
+    $('#minesBtn').textContent = 'Retirar'; $('#minesBtn').className = 'btn full gold';
+  };
+  buildMines(); updateMinesInfo();
+
+  /* ---------- CRASH ---------- */
+  const cv = $('#crashCanvas'), ctx = cv.getContext('2d');
+  const crash = { phase:'idle', stake:0, point:1, start:0, mult:1, cashed:false, auto:0 };
+  const K = 0.00015;
+  const multAt = t => Math.exp(K * t);
+  function sizeCanvas(){ const r = cv.getBoundingClientRect(); if (!r.width) return; cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; drawCrash(); }
+  window.addEventListener('resize', sizeCanvas);
+  function drawCrash(){
+    const W = cv.width, H = cv.height, d = devicePixelRatio; ctx.clearRect(0,0,W,H);
+    if (crash.mult <= 1) return;
+    const elapsed = Math.log(crash.mult) / K;
+    const maxT = Math.max(elapsed, 6000), maxM = Math.max(crash.mult, 2);
+    const px = t => 30*d + (t / maxT) * (W - 60*d), py = m => H - 30*d - ((m - 1) / (maxM - 1)) * (H - 80*d);
+    ctx.beginPath(); ctx.moveTo(px(0), py(1));
+    for (let i = 1; i <= 80; i++){ const t = elapsed * i / 80; ctx.lineTo(px(t), py(multAt(t))); }
+    const boom = crash.phase === 'crashed';
+    ctx.strokeStyle = boom ? '#ff4d5e' : '#19e68c'; ctx.lineWidth = 4 * d; ctx.stroke();
+    ctx.lineTo(px(elapsed), H - 30*d); ctx.lineTo(px(0), H - 30*d); ctx.closePath();
+    ctx.fillStyle = boom ? 'rgba(255,77,94,.12)' : 'rgba(25,230,140,.12)'; ctx.fill();
+    ctx.font = `${28 * d}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(boom ? '💥' : '🚀', px(elapsed), py(crash.mult) - 6 * d);
+  }
+  function crashCashout(){
+    if (crash.phase !== 'running' || crash.cashed) return;
+    crash.cashed = true;
+    const m = Math.floor(crash.mult * 100) / 100;
+    const p = settle('Crash', crash.stake, m);
+    setMsg($('#crashMsg'), `🎉 Retirou em ${x2(m)} — +${fmt(p)} CC`, 'win');
+    $('#crashBtn').disabled = true; $('#crashBtn').textContent = 'Aguardando...';
+  }
+  function crashLoop(now){
+    if (crash.phase !== 'running') return;
+    crash.mult = multAt(now - crash.start);
+    if (crash.auto && !crash.cashed && crash.mult >= crash.auto && crash.auto < crash.point){ crash.mult = crash.auto; crashCashout(); }
+    if (crash.mult >= crash.point){
+      crash.mult = crash.point; crash.phase = 'crashed';
+      $('#crashMult').textContent = crash.point.toFixed(2) + '×'; $('#crashMult').classList.add('boom');
+      if (!crash.cashed){ settle('Crash', crash.stake, 0); setMsg($('#crashMsg'), `💥 Crash em ${x2(crash.point)} — perdeu ${fmt(crash.stake)} CC`, 'lose'); }
+      const h = $('#crashHist'); h.insertAdjacentHTML('afterbegin', `<span class="chip ${crash.point >= 2 ? 'g' : 'r'}">${crash.point.toFixed(2)}×</span>`);
+      while (h.children.length > 12) h.lastChild.remove();
+      drawCrash();
+      $('#crashBtn').disabled = false; $('#crashBtn').textContent = 'Apostar'; $('#crashBtn').className = 'btn full';
+      return;
+    }
+    $('#crashMult').textContent = crash.mult.toFixed(2) + '×';
+    if (!crash.cashed) $('#crashBtn').textContent = `Retirar ${fmt(crash.stake * crash.mult)} CC`;
+    drawCrash(); requestAnimationFrame(crashLoop);
+  }
+  $('#crashBtn').onclick = () => {
+    if (crash.phase === 'running'){ crashCashout(); return; }
+    const s = take('crash'); if (!s) return;
+    const auto = +$('#crashAuto').value;
+    crash.auto = auto >= 1.01 ? auto : 0;
+    crash.stake = s; crash.cashed = false; crash.mult = 1;
+    crash.point = Math.min(1000, Math.max(1, Math.floor(99 / (1 - Math.random())) / 100));
+    crash.phase = 'running'; crash.start = performance.now();
+    $('#crashMult').classList.remove('boom'); setMsg($('#crashMsg'), '');
+    $('#crashBtn').className = 'btn full gold';
+    sizeCanvas();
+    requestAnimationFrame(crashLoop);
+  };
+
+  /* ---------- DOUBLE ---------- */
+  const WHEEL = [0,11,5,10,6,9,7,8,1,14,2,13,3,12,4];
+  const colorOf = n => n === 0 ? 'white' : n <= 7 ? 'red' : 'black';
+  const dblPick = choice('dblChoice');
+  const strip = $('#dblStrip'), SQ = 70, REPS = 8;
+  strip.innerHTML = Array.from({length: WHEEL.length * REPS}, (_, i) => {
+    const n = WHEEL[i % WHEEL.length];
+    return `<div class="sq ${colorOf(n)}">${n === 0 ? '★' : n}</div>`;
+  }).join('');
+  let dblLast = WHEEL.length * 2;
+  function placeStrip(idx, animate){
+    const center = strip.parentElement.clientWidth / 2;
+    strip.style.transition = animate ? 'transform 4.5s cubic-bezier(.12,.75,.2,1)' : 'none';
+    const jitter = animate ? Math.random() * 40 - 20 : 0;
+    strip.style.transform = `translateX(${center - idx * SQ - 32 + jitter}px)`;
+  }
+  let dblBusy = false;
+  $('#dblBtn').onclick = async () => {
+    if (dblBusy) return;
+    const s = take('double'); if (!s) return;
+    dblBusy = true; $('#dblBtn').disabled = true; $('#dblChoice').dataset.lock = 1; setMsg($('#dblMsg'), 'Girando...');
+    const r = Math.floor(Math.random() * WHEEL.length);
+    placeStrip(WHEEL.length + (dblLast % WHEEL.length), false);
+    void strip.offsetWidth;
+    const target = WHEEL.length * (REPS - 2) + r;
+    placeStrip(target, true);
+    await sleep(4700);
+    dblLast = target;
+    const c = colorOf(WHEEL[r]), pick = dblPick();
+    const m = c === pick ? (c === 'white' ? 14 : 2) : 0;
+    const p = settle('Double', s, m);
+    const name = {red:'Vermelho', black:'Preto', white:'Branco'}[c];
+    setMsg($('#dblMsg'), m ? `🎉 Deu ${name}! +${fmt(p)} CC` : `Deu ${name}. Você perdeu ${fmt(s)} CC`, m ? 'win' : 'lose');
+    const h = $('#dblHist'); h.insertAdjacentHTML('afterbegin', `<span class="dot c-${c}">${c === 'white' ? '★' : ''}</span>`);
+    while (h.children.length > 16) h.lastChild.remove();
+    dblBusy = false; $('#dblBtn').disabled = false; delete $('#dblChoice').dataset.lock;
+  };
+
+  /* ---------- BACCARAT ---------- */
+  const bacPick = choice('bacChoice');
+  const SUITS = ['♠','♥','♦','♣'], RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  const draw = () => ({ r: RANKS[Math.floor(Math.random()*13)], s: SUITS[Math.floor(Math.random()*4)] });
+  const val = c => c.r === 'A' ? 1 : ['10','J','Q','K'].includes(c.r) ? 0 : +c.r;
+  const total = h => h.reduce((t, c) => t + val(c), 0) % 10;
+  let bacBusy = false;
+  $('#bacBtn').onclick = async () => {
+    if (bacBusy) return;
+    const s = take('baccarat'); if (!s) return;
+    bacBusy = true; $('#bacBtn').disabled = true; $('#bacChoice').dataset.lock = 1; setMsg($('#bacMsg'), '');
+    const P = [], B = [], hp = $('#handP'), hb = $('#handB');
+    [hp, hb].forEach(h => { h.querySelector('.cards').innerHTML = ''; h.querySelector('.tot').textContent = '–'; h.classList.remove('winner'); });
+    const deal = async (arr, el) => {
+      const c = draw(); arr.push(c);
+      const red = c.s === '♥' || c.s === '♦';
+      el.querySelector('.cards').insertAdjacentHTML('beforeend', `<div class="card ${red?'r':''}"><span>${c.r}${c.s}</span><span>${c.r}${c.s}</span></div>`);
+      el.querySelector('.tot').textContent = total(arr);
+      await sleep(550);
+    };
+    await deal(P, hp); await deal(B, hb); await deal(P, hp); await deal(B, hb);
+    if (total(P) < 8 && total(B) < 8){
+      let p3 = null;
+      if (total(P) <= 5){ await deal(P, hp); p3 = val(P[2]); }
+      const b = total(B);
+      const bankerDraws = p3 === null ? b <= 5
+        : b <= 2 || (b === 3 && p3 !== 8) || (b === 4 && p3 >= 2 && p3 <= 7) || (b === 5 && p3 >= 4 && p3 <= 7) || (b === 6 && p3 >= 6 && p3 <= 7);
+      if (bankerDraws) await deal(B, hb);
+    }
+    const fp = total(P), fb = total(B);
+    const res = fp > fb ? 'player' : fb > fp ? 'banker' : 'tie';
+    if (res === 'player') hp.classList.add('winner');
+    if (res === 'banker') hb.classList.add('winner');
+    const pick = bacPick();
+    let m = 0;
+    if (pick === res) m = res === 'tie' ? 9 : res === 'banker' ? 1.95 : 2;
+    else if (res === 'tie') m = 1; // empate devolve a aposta
+    const p = settle('Baccarat', s, m);
+    const name = {player:'Jogador vence', banker:'Banca vence', tie:'Empate'}[res];
+    if (m > 1) setMsg($('#bacMsg'), `🎉 ${name} (${fp} a ${fb})! +${fmt(p)} CC`, 'win');
+    else if (m === 1) setMsg($('#bacMsg'), `${name} — aposta devolvida.`);
+    else setMsg($('#bacMsg'), `${name} (${fp} a ${fb}). Você perdeu ${fmt(s)} CC`, 'lose');
+    bacBusy = false; $('#bacBtn').disabled = false; delete $('#bacChoice').dataset.lock;
+  };
+
+  /* ---------- DICE ---------- */
+  const tgt = $('#diceTarget');
+  const diceMode = choice('diceChoice', () => updateDice());
+  const diceChance = () => diceMode() === 'under' ? +tgt.value : 100 - +tgt.value;
+  const diceMult = () => 99 / diceChance();
+  function updateDice(){
+    const t = +tgt.value, under = diceMode() === 'under';
+    const g = 'var(--brand)', r = 'var(--red)';
+    $('#diceTrack').style.background = `linear-gradient(90deg, ${under?g:r} 0 ${t}%, ${under?r:g} ${t}% 100%)`;
+    $('#diceThumb').style.left = t + '%';
+    $('#diceT').textContent = (under ? '< ' : '> ') + t;
+    $('#diceC').textContent = diceChance() + '%';
+    $('#diceM').textContent = x2(diceMult());
+  }
+  tgt.oninput = updateDice; updateDice();
+  let diceBusy = false;
+  $('#diceBtn').onclick = async () => {
+    if (diceBusy) return;
+    const s = take('dice'); if (!s) return;
+    diceBusy = true; $('#diceBtn').disabled = true; tgt.disabled = true; $('#diceChoice').dataset.lock = 1;
+    const roll = Math.floor(Math.random() * 10001) / 100;
+    const el = $('#diceResult'); el.style.color = '';
+    for (let i = 0; i < 12; i++){ el.textContent = (Math.random()*100).toFixed(2); await sleep(45); }
+    el.textContent = roll.toFixed(2);
+    const mk = $('#diceMarker'); mk.style.display = 'block'; mk.style.left = roll + '%'; mk.textContent = roll.toFixed(2);
+    const win = diceMode() === 'under' ? roll < +tgt.value : roll > +tgt.value;
+    const p = settle('Dice', s, win ? diceMult() : 0);
+    el.style.color = win ? 'var(--brand)' : 'var(--red)';
+    setMsg($('#diceMsg'), win ? `🎉 Ganhou! +${fmt(p)} CC` : `Não foi dessa vez. -${fmt(s)} CC`, win ? 'win' : 'lose');
+    diceBusy = false; $('#diceBtn').disabled = false; tgt.disabled = false; delete $('#diceChoice').dataset.lock;
+  };
+
+  /* ---------- CARA OU COROA ---------- */
+  const coinPick = choice('coinChoice');
+  let coinRot = 0, coinBusy = false;
+  $('#coinBtn').onclick = async () => {
+    if (coinBusy) return;
+    const s = take('coin'); if (!s) return;
+    coinBusy = true; $('#coinBtn').disabled = true; $('#coinChoice').dataset.lock = 1; setMsg($('#coinMsg'), 'Jogando...');
+    const res = Math.random() < .5 ? 'cara' : 'coroa';
+    coinRot = coinRot - (coinRot % 360) + 360 * 5 + (res === 'coroa' ? 180 : 0);
+    $('#coin').style.transform = `rotateY(${coinRot}deg)`;
+    await sleep(1700);
+    const win = res === coinPick();
+    const p = settle('Cara ou Coroa', s, win ? 1.96 : 0);
+    setMsg($('#coinMsg'), win ? `🎉 Deu ${res}! +${fmt(p)} CC` : `Deu ${res}. Você perdeu ${fmt(s)} CC`, win ? 'win' : 'lose');
+    coinBusy = false; $('#coinBtn').disabled = false; delete $('#coinChoice').dataset.lock;
+  };
+
+  renderBalance(); renderHistory();
 })();
 </script>
 </body>
