@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a0e17">
+<meta name="theme-color" content="#0b0d0c">
 <title>TatiBet — Jogos (Demo)</title>
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <style>
+  @font-face{font-family:"Archivo";src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
   :root{
-    --bg:#0a0e17; --bg2:#0e1420; --panel:#131a28; --panel2:#1a2334; --panel3:#212c40; --line:#26324a;
-    --text:#eef2f8; --muted:#93a1b8; --brand:#19e68c; --brand2:#0fb36b; --brand-glow:rgba(25,230,140,.35);
-    --accent:#8b5cf6; --gold:#ffc83d; --red:#ff4d5e; --black:#2a3442; --radius:16px;
+    --bg:#0b0d0c; --bg2:#0f1211; --panel:#151918; --panel2:#1d2321; --panel3:#28302d; --line:#2b3330;
+    --text:#eef2f8; --muted:#9ba8a2; --brand:#19e68c; --brand2:#0fb36b; --brand-glow:rgba(25,230,140,.35);
+    --gold:#ffc83d; --red:#ef3e4a; --black:#23282a; --radius:8px;
     --shadow:0 10px 30px rgba(0,0,0,.35);
-    --font:"Inter","Segoe UI",Roboto,system-ui,-apple-system,Arial,sans-serif;
-    --display:"Montserrat","Segoe UI",Roboto,system-ui,Arial,sans-serif;
+    --font:"Archivo","Segoe UI",Roboto,Arial,sans-serif;
+    --display:"Archivo","Segoe UI",Roboto,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -114,7 +115,7 @@
   }
   .tab.active{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 10px 30px rgba(25,230,140,.18)}
   .tab.active .meta{background:linear-gradient(180deg,rgba(25,230,140,.12),transparent)}
-  .tab.active b::after{content:" ● jogando";font-family:var(--font);font-size:.62rem;font-weight:800;color:var(--brand);letter-spacing:.3px;vertical-align:middle}
+  .tab.active b::after{content:"jogando";margin-left:8px;font-family:var(--font);font-size:.62rem;font-weight:800;color:var(--brand);letter-spacing:.3px;vertical-align:middle}
   .tab[data-g="mines"]{--g:linear-gradient(160deg,#16624a,#0b2b25 70%)}
   .tab[data-g="crash"]{--g:linear-gradient(160deg,#5b2bd1,#1d1046 70%)}
   .tab[data-g="double"]{--g:linear-gradient(160deg,#c62a3c,#3a0e18 70%)}
@@ -300,12 +301,51 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   }
+  /* ===== Visual de cassino: fotos reais, cores chapadas ===== */
+  body{background-image:none}
+  .i-svg{width:1.15em;height:1.15em;fill:currentColor;display:block;flex:none}
+  header{background:#0b0d0c;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .logo .mark,.logo:hover .mark{transform:none;border-radius:6px;background:var(--brand);box-shadow:none}
+  .btn,.btn.gold,.btn:hover:not(:disabled){box-shadow:none}
+  .btn{background:var(--brand);border-radius:6px}.btn.gold{background:var(--gold)}
+  .btn.ghost{background:rgba(0,0,0,.45);border-color:rgba(255,255,255,.35)}
+  .hero{display:flex;align-items:center;min-height:430px;padding:48px;border-radius:8px;border:0;box-shadow:none;
+    background:linear-gradient(90deg,rgba(8,10,9,.94) 0%,rgba(8,10,9,.78) 38%,rgba(8,10,9,.1) 75%),url(img/foto-hero.jpg) center/cover #10201a}
+  .hero::before{display:none}
+  .hero h1{font-stretch:88%;font-size:clamp(2.2rem,5vw,3.9rem);line-height:1;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+  .hero h1 em{background:none;color:var(--gold)}
+  .hero p{color:#dfe5e2}.trust{color:#cdd6d1}.trust .i-svg{color:var(--gold);width:18px;height:18px}
+  .n18{border:1.5px solid var(--red);color:#fff;border-radius:4px;font-size:.7rem;padding:1px 4px}
+  .sec-head h2 .dot-live{display:none}
+  .fchip,.tab .badge{border-radius:4px}
+  .tab .gthumb{aspect-ratio:3/4;background:var(--panel2)}
+  .tab .gthumb::after{z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(8,10,9,.92))}
+  .tab .meta{position:absolute;left:0;right:0;bottom:0;z-index:2;text-shadow:0 1px 6px #000}
+  .tab b{font-size:1.2rem;font-stretch:88%}.tab .sub{color:#d5ddd9}
+  .tab.active{box-shadow:0 0 0 1px var(--brand)}.tab.active .meta{background:none}
+  .tab .play{z-index:3}.tab .play i{box-shadow:none}
+  .controls{background:var(--panel)}
+  .stage{background:var(--panel)}
+  #g-baccarat .stage,#g-double .stage{background:radial-gradient(ellipse at 50% 30%,#12553a,#0a2f21 75%)}
+  #g-baccarat .bac-table{background:none;border:2px solid rgba(255,200,61,.55);box-shadow:none}
+  .tile{border-radius:6px;background:linear-gradient(180deg,#313a37,#232a28);border-bottom-color:#111514}
+  .tile:hover:not(:disabled){background:#3b4642}
+  .tile img{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+  .crash-box{background:linear-gradient(180deg,rgba(8,10,9,.72),rgba(8,10,9,.86)),url(img/foto-crash.jpg) center/cover #0b0d0c;border-radius:6px}
+  .sq{border-radius:4px}.dot.c-black,.sq.black{box-shadow:inset 0 0 0 1px #566059}
+  .face .big .i-svg{width:84px;height:84px;margin:0 auto 2px}
+  .face{background:radial-gradient(circle at 35% 28%,#f7dc8b,#cf9a26 58%,#8c5f0c);box-shadow:inset 0 0 0 3px #a87614,inset 0 0 0 7px #e9bf57;font-size:1.05rem;letter-spacing:.12em;font-stretch:88%}
+  .rg-strip{background:var(--panel);border-color:var(--line)}
+  .bnav{background:#0f1211;backdrop-filter:none;-webkit-backdrop-filter:none}.bnav .i-svg{width:22px;height:22px}
+  @media (max-width:900px){.hero{min-height:380px;padding:32px 24px}}
+  @media (max-width:520px){.hero{align-items:flex-end;padding:190px 18px 24px;background:linear-gradient(180deg,rgba(8,10,9,0) 15%,rgba(8,10,9,.93) 55%),url(img/foto-hero.jpg) 78% 0/auto 330px no-repeat #10201a}.tab b{font-size:1.05rem}.tab .sub{font-size:.75rem}}
 </style>
 <link rel="stylesheet" href="carteira.css">
 <script src="seguranca.js"></script>
 <!-- MODULOS -->
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-house" viewBox="0 0 256 256"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></symbol><symbol id="i-controller" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM60.4,71.72,77.47,88.79a63.66,63.66,0,0,0-13,31.21H40.37A87.6,87.6,0,0,1,60.4,71.72ZM40.37,136H64.52a63.66,63.66,0,0,0,13,31.21L60.4,184.28A87.6,87.6,0,0,1,40.37,136ZM120,215.63a87.6,87.6,0,0,1-48.28-20l17.07-17.07A63.66,63.66,0,0,0,120,191.48Zm0-151.11a63.66,63.66,0,0,0-31.21,13L71.72,60.4a87.6,87.6,0,0,1,48.28-20ZM215.63,120H191.48a63.66,63.66,0,0,0-12.95-31.21L195.6,71.72A87.6,87.6,0,0,1,215.63,120ZM136,40.37a87.6,87.6,0,0,1,48.28,20L167.21,77.47a63.66,63.66,0,0,0-31.21-13Zm0,175.26V191.48a63.66,63.66,0,0,0,31.21-12.95l17.07,17.07A87.6,87.6,0,0,1,136,215.63Zm59.6-31.35-17.07-17.07A63.66,63.66,0,0,0,191.48,136h24.15A87.6,87.6,0,0,1,195.6,184.28Z"/></symbol><symbol id="i-clock" viewBox="0 0 256 256"><path d="M224,128A96,96,0,0,1,62.11,197.82a8,8,0,1,1,11-11.64A80,80,0,1,0,71.43,71.43C67.9,75,64.58,78.51,61.35,82L77.66,98.34A8,8,0,0,1,72,112H32a8,8,0,0,1-8-8V64a8,8,0,0,1,13.66-5.66L50,70.7c3.22-3.49,6.54-7,10.06-10.55A96,96,0,0,1,224,128ZM128,72a8,8,0,0,0-8,8v48a8,8,0,0,0,3.88,6.86l40,24a8,8,0,1,0,8.24-13.72L136,123.47V80A8,8,0,0,0,128,72Z"/></symbol><symbol id="i-gift" viewBox="0 0 256 256"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM56,146.87C36.41,141.4,24,132.39,24,124V109.93c8.16,5.78,19.09,10.44,32,13.57Zm80-23.37c12.91-3.13,23.84-7.79,32-13.57V124c0,8.39-12.41,17.4-32,22.87Zm-16,71.37C100.41,189.4,88,180.39,88,172v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41Zm0-44.62A163,163,0,0,1,96,152a163,163,0,0,1-24-1.75V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54Zm64,48a165.45,165.45,0,0,1-48,0V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54ZM232,172c0,8.39-12.41,17.4-32,22.87V171.5c12.91-3.13,23.84-7.79,32-13.57Z"/></symbol><symbol id="i-shield" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-play" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-wallet" viewBox="0 0 256 256"><path d="M216,64H56a8,8,0,0,1,0-16H192a8,8,0,0,0,0-16H56A24,24,0,0,0,32,56V184a24,24,0,0,0,24,24H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Zm-36,80a12,12,0,1,1,12-12A12,12,0,0,1,180,144Z"/></symbol><symbol id="i-pix" viewBox="0 0 256 256"><path d="M235.34,139.28l-19.56,19.55A4,4,0,0,1,213,160H171.32l-32-32,32-32H213a4,4,0,0,1,2.82,1.17l19.56,19.55A16,16,0,0,1,235.34,139.28ZM67.05,80H88a8,8,0,0,1,5.65,2.34L128,116.68l34.35-34.34A8,8,0,0,1,168,80H189a4,4,0,0,0,2.83-6.83l-52.5-52.51a16,16,0,0,0-22.56,0L64.22,73.17A4,4,0,0,0,67.05,80ZM189,176H168a8,8,0,0,1-5.65-2.34L128,139.31,93.65,173.66A8,8,0,0,1,88,176h-21a4,4,0,0,0-2.83,6.83l52.5,52.51a16,16,0,0,0,22.56,0l52.5-52.51A4,4,0,0,0,189,176Zm-72.26-48-32-32H43a4,4,0,0,0-2.82,1.17L20.66,116.72a16,16,0,0,0,0,22.56l19.56,19.55A4,4,0,0,0,43,160H84.68Z"/></symbol><symbol id="i-card" viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM136,176H120a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Zm64,0H168a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16ZM32,88V64H224V88Z"/></symbol><symbol id="i-btc" viewBox="0 0 256 256"><path d="M176,152a16,16,0,0,1-16,16H112V136h48A16,16,0,0,1,176,152Zm64-24A104,104,0,1,1,136,24,104.11,104.11,0,0,1,240,128Zm-48,24a32,32,0,0,0-15.51-27.42A32,32,0,0,0,160,73V64a8,8,0,0,0-16,0v8H128V64a8,8,0,0,0-16,0v8H96a8,8,0,0,0,0,16v80a8,8,0,0,0,0,16h16v8a8,8,0,0,0,16,0v-8h16v8a8,8,0,0,0,16,0v-8A32,32,0,0,0,192,152Zm-24-48a16,16,0,0,0-16-16H112v32h40A16,16,0,0,0,168,104Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-warn" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z"/></symbol><symbol id="i-cara" viewBox="0 0 512 512"><path fill="currentColor" d="M264.234 33.64a95 95 0 0 0-10.957.608C190.895 41.376 131.82 93.06 100.975 152.756l.353-.287l7.463-5.899l5.477 7.778c1.554 2.208 2.872 4.663 4.033 7.34c7.928-17.487 21.63-34.571 40.363-46.084l7.61-4.676l4.734 7.572c2.502 4.003 4.31 8.702 5.713 14.016c9.889-16.645 25.602-32.252 45.758-41.608l8.101-3.76l3.822 8.073q.228.486.442.982c9.782-13.132 23.275-24.935 39.728-32.572l8.102-3.762l3.822 8.072c1.356 2.864 2.351 6.017 3.104 9.416c8.43-10.724 19.573-20.548 32.812-27.744c-18.601-9.895-38.4-15.936-58.178-15.972zm140.498 19.813c-21.58 4.89-40.88 18.458-50.029 31.264c-5.337 7.47-6.704 14.015-5.808 17.388s3.457 6.667 14.306 8.53c3.785.65 8.053-.756 13.291-5.094c5.239-4.338 10.728-11.384 15.358-19.36c4.629-7.974 8.462-16.865 10.949-24.75c.915-2.9 1.414-5.45 1.933-7.978m-71.066 10.74c-19.686 10.104-35.007 28.047-40.684 42.725c-1.002 2.592-1.669 5.007-2.07 7.205q-.202 2.01-.46 4.022c-.123 3.113.378 5.538 1.23 7.058c1.706 3.045 5.005 5.597 15.976 4.703c3.827-.312 7.612-2.734 11.608-8.238c3.995-5.505 7.56-13.695 10.06-22.57s4-18.44 4.45-26.696c.164-3.037.016-5.63-.11-8.209m-61.148 21.221c-15.32 10.048-27.077 25.116-32.995 38.63c.178 8.541-.428 17.78-1.966 26.833q-.005.03-.012.059c2.075 2.643 5.784 4.535 16.084 2.58c3.772-.716 7.28-3.525 10.668-9.422s6.065-14.421 7.61-23.512c1.544-9.09 2.021-18.762 1.591-27.018c-.158-3.037-.581-5.6-.98-8.15m-52.096 27.28c-18.503 12.135-31.833 31.6-35.92 46.798c-2.384 8.867-1.373 15.474.646 18.32s5.57 5.036 16.385 2.983c3.773-.716 7.28-3.527 10.668-9.424c3.389-5.897 6.065-14.419 7.61-23.51c1.544-9.09 2.021-18.761 1.591-27.017c-.158-3.038-.581-5.6-.98-8.15m172.715 1.915a65 65 0 0 1-5.164 4.795c-7.692 6.37-17.404 10.759-27.819 8.971a53 53 0 0 1-5.308-1.19a24 24 0 0 0-.545 1.585c9.883 3.882 19.338 8.95 27.293 14.312c.488.329.951.657 1.427.986c14.312-1.453 31.422-7.418 45.325-17.963c-2.27-1.23-4.543-2.485-7.352-3.652c-7.635-3.17-16.909-5.96-25.992-7.549c-.624-.109-1.244-.198-1.865-.295m-233.983 22.87c-16.968 14.203-27.946 35.087-30.238 50.658c-1.337 9.083.435 15.528 2.772 18.12s6.118 4.353 16.62 1.057c3.664-1.15 6.82-4.348 9.5-10.6c2.68-6.25 4.35-15.025 4.827-24.234c.477-9.208-.174-18.869-1.56-27.02c-.511-2.998-1.228-5.495-1.92-7.981zm167.551 2.595c-4.894 4.226-10.774 7.219-17.586 7.774c-.776.063-1.542.098-2.305.129c-4.164 5.764-3.952 9.104-2.789 11.761c1.4 3.198 6.544 7.467 15.371 9.99c15.132 4.326 38.685 2.928 58.618-6.681c-1.981-1.656-3.96-3.338-6.483-5.04c-6.855-4.62-15.39-9.193-23.978-12.552c-7.288-2.85-14.632-4.777-20.848-5.38zm86.656 15.182a107 107 0 0 1-13.511 4.318c.112.164.23.326.34.49l4.949 7.434l-7.397 5.006c-20.412 13.818-44.598 18.985-65.494 17.557c1.179 1.786 2.212 3.592 3.055 5.435l3.713 8.123l-8.094 3.776c-18.069 8.427-37.682 10.878-55.32 9.015c3.324 5.162 5.82 10.156 7.115 15.174l2.232 8.648l-8.63 2.3c-16.504 4.394-33.356 4.273-48.56 1.052c2.399 4.105 4.226 8.128 5.268 12.166l2.233 8.648l-8.631 2.3c-17.359 4.621-35.103 4.246-50.908.525c3.2 5.494 5.503 10.687 6.41 16.017l1.59 9.344l-9.414 1.103c-29.326 3.442-58.181-6.708-75.637-21.18c-4.087-3.387-7.717-7.113-10.414-11.218c17.989 59.19 62.717 123.576 62.717 123.576l-35.479 68.797c49.496 25.554 105.19 38.708 170.56 32.514c-1.767-32.096 16.473-55.814 33.022-74.514c-14.59-.975-29.987-2.226-44.846-5.064c-16.51-3.155-32.54-8.341-46.003-18.032c-13.464-9.69-24.033-24.105-28.956-43.7l17.458-4.387c3.99 15.88 11.622 26 22.011 33.478c10.39 7.478 23.863 12.094 38.87 14.961c25.516 4.875 54.75 4.428 79.554 7.643c26.748-2.02 57.07 2.601 63.441-8.596c15.568-27.36 5.054-63.93-3.44-92.492c18.463-.61 28.178-1.69 38.735-4.967c-8.607-34.5-21.86-54.883-43.703-73.5c1.629-20.453 4.194-42.05 1.164-61.75m-143.705 10.031c-3.632 2.872-7.843 4.998-12.672 5.914c-5.147.977-10.06 1.154-14.574.598c-2.391 3.278-2.569 5.739-2.08 7.879a119 119 0 0 1 9.176 7.135a140 140 0 0 1 7.195 6.628c14.405 5.749 36.32 7.451 56.233 1.496c-1.694-1.947-3.382-3.92-5.604-5.998c-6.039-5.646-13.746-11.51-21.695-16.183c-5.387-3.167-10.897-5.746-15.979-7.469m-165.892 9.828C91.6 189.035 84.35 207.673 83.58 221.33c-.47 8.343 1.653 14.076 3.498 15.916s4.091 3.065 12.469-.613c2.48-1.089 4.922-4.003 6.73-9.848s2.59-13.96 2.32-22.369c-.268-8.409-1.532-17.143-3.308-24.436c-.448-1.84-1.006-3.23-1.525-4.865m117.484 14.098c-4.367 4.56-9.797 8.02-16.357 9.266c-4.519.857-8.861 1.105-12.909.779q.006.21.02.418c.17 2.194 1.611 5.283 4.533 8.59q1.66 1.328 3.281 2.713a138 138 0 0 1 3.963 3.544c12.956 8.865 35.325 15.08 57.012 12.59c-1.326-2.214-2.642-4.454-4.465-6.888c-4.955-6.618-11.512-13.74-18.52-19.735c-5.473-4.682-11.249-8.637-16.558-11.277m-51.684 23.215c-3.888 5.477-9.097 9.938-15.865 12.062c-3.643 1.144-7.216 1.857-10.646 2.15c1.39 3.355 4.753 7.65 10.494 11.69c12.87 9.058 35.571 15.474 57.555 12.95c-1.327-2.215-2.642-4.455-4.465-6.89c-4.956-6.617-11.515-13.74-18.522-19.734c-6.165-5.274-12.72-9.645-18.55-12.228zm-48.607 26.136c-2.982 6.2-7.496 11.62-14.174 14.551c-.504.222-1.01.415-1.515.615a35 35 0 0 0 4.89 4.92c10.574 8.766 29.946 16.537 49.654 17.452c-.717-1.297-1.208-2.436-2.085-3.8c-3.937-6.115-9.315-12.875-15.207-18.734c-5.892-5.858-12.349-10.798-18.014-13.533a32 32 0 0 0-3.549-1.47zm-48.676 9.061l-33.43 21.395l9.704 15.162l38.591-24.698a30.5 30.5 0 0 1-1.767-3.634c-4.235-.94-8.022-2.876-11.012-5.858a27 27 0 0 1-2.086-2.367"/></symbol><symbol id="i-coroa" viewBox="0 0 512 512"><path fill="currentColor" d="M256 38.55c-30.5 0-55 24.52-55 55c0 30.45 24.5 54.95 55 54.95s55-24.5 55-54.95c0-30.48-24.5-55-55-55M191.3 164.4c-5.7 0-11.1.4-16 1.4c-19.9 4-34.1 15.6-43.1 35.4c-9.4 20.6-12.1 50.6-5.8 88l6 5.9c13.8 13.8 36.1 21.4 58.6 21.4c21.1 0 42.1-6.7 56-19V179.2c-21-9.8-39.8-14.5-55.7-14.8m129.4 0c-15.9.3-34.7 5-55.7 14.8v118.3c13.9 12.3 34.9 19 56 19c22.5 0 44.8-7.6 58.6-21.4l6-5.9c6.3-37.4 3.6-67.4-5.8-88c-9-19.8-23.2-31.4-43.1-35.4c-4.9-1-10.3-1.4-16-1.4m-209.1 14.4h-.2c-30 .7-55.2 12.1-70.2 32.1c-13.3 17.8-19.5 42.9-13.6 76c.9 5.1 2.1 10.5 3.7 16c24.5 18.5 54.3 18.6 78.9.3c-9.2-44.8-6.9-81.9 5.6-109.4q3.6-7.95 8.4-14.7c-2.9-.2-5.8-.3-8.6-.3h-3.9c-.1 0-.1-.1-.1 0m288.8 0c0-.1 0 0-.1 0h-3.9c-2.8 0-5.7.1-8.6.3q4.8 6.75 8.4 14.7c12.5 27.5 14.8 64.6 5.6 109.4c24.5 18.3 54.4 18.2 78.9-.3c1.5-5.5 2.8-10.9 3.7-16c5.9-33.1-.3-58.2-13.6-76c-15-20-40.2-31.4-70.2-32.1zM132.8 318.4c6.9 26.1 17.7 54.9 32.9 86.1h58.6l22.7-56.7v-28c-16.4 10-36.3 14.7-56 14.7c-20.7 0-41.5-5.2-58.2-16.1m246.4 0c-16.7 10.9-37.5 16.1-58.2 16.1c-19.7 0-39.6-4.7-56-14.7v28l22.7 56.7h58.6c15.2-31.2 26-60 32.9-86.1m-264.6 3.4c-23 13.9-50.1 16.1-74.5 6.4c9.6 23 24.1 48.5 44.5 76.3h61c-14-29.6-24.2-57.2-31-82.7m282.8 0c-6.8 25.5-17 53.1-31 82.7h61c20.4-27.8 34.9-53.3 44.5-76.3c-24.3 9.7-51.5 7.5-74.5-6.4M256 373.7l-22.1 55.4l22.1 44.3l22.1-44.3zM91.53 422.5l11.47 46h35.3l-23-23l23-23zm90.27 0l16.6 16.6l6.3 6.4l-23 23h51.7l-19.3-38.6l3-7.4zm113.1 0l1.5 3.7l1.5 3.7l-19.3 38.6h51.7l-23-23l23-23zm78.9 0l16.6 16.6l6.3 6.4l-23 23H409l11.5-46zM160 426.2l-19.3 19.3l19.3 19.3l19.3-19.3zm192 0l-19.3 19.3l19.3 19.3l19.3-19.3z"/></symbol></svg>
 
 <header>
   <div class="bar">
@@ -327,23 +367,15 @@
 <div class="wrap">
   <section class="hero" aria-label="Destaque">
     <div class="hero-copy">
-      <span class="pill"><i></i> 6 jogos originais · modo demonstração</span>
-      <h1>Diversão de cassino,<br><em>sem dinheiro real.</em></h1>
-      <p>Mines, Crash, Double, Baccarat, Dice e Cara ou Coroa. Comece com 1.000 TatiCoins grátis e pegue mais quando quiser. São créditos fictícios, sem valor em dinheiro.</p>
+      <h1>A mesa está aberta.<br><em>As fichas são grátis.</em></h1>
+      <p>Seis jogos de cassino para jogar por diversão. Você começa com 1.000 TatiCoins, créditos fictícios sem valor em dinheiro.</p>
       <div class="hero-cta">
         <a class="btn" href="#lobby">Escolher jogo</a>
-        <button class="btn ghost" type="button" data-refill>🎁 Pegar 1.000 TC grátis</button>
+        <button class="btn ghost" type="button" data-refill>Pegar 1.000 TC grátis</button>
       </div>
-      <div class="trust"><span>🔒 Depósito simulado</span><span>🪙 Créditos fictícios</span><span>🔞 Só para maiores de 18</span></div>
+      <div class="trust"><span><svg class="i-svg" aria-hidden="true"><use href="#i-shield"/></svg>Depósito simulado</span><span><svg class="i-svg" aria-hidden="true"><use href="#i-gift"/></svg>Créditos fictícios</span><span><b class="n18">18+</b>Só para maiores</span></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="orb o1">💣</div>
-      <div class="orb o2">🚀</div>
-      <div class="orb o3">🎲</div>
-      <div class="orb o4">🪙</div>
-      <div class="orb o5">🃏</div>
-    </div>
-  </section>
+      </section>
 
   <div class="sec-head" id="lobby">
     <div>
@@ -360,27 +392,27 @@
 
   <div class="tabs" id="tabs">
     <button class="tab active" data-g="mines" data-cat="instant">
-      <span class="gthumb"><span class="ic" aria-hidden="true">💣</span><img src="img/mines.svg" alt="Mines" loading="lazy" onerror="this.remove()"><span class="badge hot">HOT</span><span class="play"><i>▶</i></span></span>
+      <span class="gthumb"><img src="img/foto-mines.jpg" alt="Mines" loading="lazy" onerror="this.remove()"><span class="badge hot">HOT</span><span class="play"><i><svg class="i-svg" aria-hidden="true"><use href="#i-play"/></svg></i></span></span>
       <span class="meta"><b>Mines</b><span class="sub">Ache diamantes</span></span>
     </button>
     <button class="tab" data-g="crash" data-cat="instant">
-      <span class="gthumb"><span class="ic" aria-hidden="true">🚀</span><img src="img/crash.svg" alt="Crash" loading="lazy" onerror="this.remove()"><span class="badge hot">HOT</span><span class="play"><i>▶</i></span></span>
+      <span class="gthumb"><img src="img/foto-crash.jpg" alt="Crash" loading="lazy" onerror="this.remove()"><span class="badge hot">HOT</span><span class="play"><i><svg class="i-svg" aria-hidden="true"><use href="#i-play"/></svg></i></span></span>
       <span class="meta"><b>Crash</b><span class="sub">Retire antes de explodir</span></span>
     </button>
     <button class="tab" data-g="double" data-cat="instant classic">
-      <span class="gthumb"><span class="ic" aria-hidden="true">🎡</span><img src="img/double.svg" alt="Double" loading="lazy" onerror="this.remove()"><span class="play"><i>▶</i></span></span>
+      <span class="gthumb"><img src="img/foto-double.jpg" alt="Double" loading="lazy" onerror="this.remove()"><span class="play"><i><svg class="i-svg" aria-hidden="true"><use href="#i-play"/></svg></i></span></span>
       <span class="meta"><b>Double</b><span class="sub">Vermelho, preto ou branco</span></span>
     </button>
     <button class="tab" data-g="baccarat" data-cat="table classic">
-      <span class="gthumb"><span class="ic" aria-hidden="true">🃏</span><img src="img/baccarat.svg" alt="Baccarat" loading="lazy" onerror="this.remove()"><span class="badge">MESA</span><span class="play"><i>▶</i></span></span>
+      <span class="gthumb"><img src="img/foto-baccarat.jpg" alt="Baccarat" loading="lazy" onerror="this.remove()"><span class="badge">MESA</span><span class="play"><i><svg class="i-svg" aria-hidden="true"><use href="#i-play"/></svg></i></span></span>
       <span class="meta"><b>Baccarat</b><span class="sub">Jogador ou Banca</span></span>
     </button>
     <button class="tab" data-g="dice" data-cat="instant">
-      <span class="gthumb"><span class="ic" aria-hidden="true">🎲</span><img src="img/dice.svg" alt="Dice" loading="lazy" onerror="this.remove()"><span class="badge new">NOVO</span><span class="play"><i>▶</i></span></span>
+      <span class="gthumb"><img src="img/foto-dice.jpg" alt="Dice" loading="lazy" onerror="this.remove()"><span class="badge new">NOVO</span><span class="play"><i><svg class="i-svg" aria-hidden="true"><use href="#i-play"/></svg></i></span></span>
       <span class="meta"><b>Dice</b><span class="sub">Acima ou abaixo</span></span>
     </button>
     <button class="tab" data-g="coin" data-cat="classic instant">
-      <span class="gthumb"><span class="ic" aria-hidden="true">🪙</span><img src="img/coin.svg" alt="Cara ou Coroa" loading="lazy" onerror="this.remove()"><span class="badge new">NOVO</span><span class="play"><i>▶</i></span></span>
+      <span class="gthumb"><img src="img/foto-coin.jpg" alt="Cara ou Coroa" loading="lazy" onerror="this.remove()"><span class="badge new">NOVO</span><span class="play"><i><svg class="i-svg" aria-hidden="true"><use href="#i-play"/></svg></i></span></span>
       <span class="meta"><b>Cara ou Coroa</b><span class="sub">50% de chance</span></span>
     </button>
   </div>
@@ -393,7 +425,7 @@
   <!-- MINES -->
   <section class="game active" id="g-mines">
     <div class="controls">
-      <h2>💣 Mines</h2>
+      <h2>Mines</h2>
       <p class="desc">Abra casas e encontre diamantes. Cada acerto aumenta o multiplicador — retire antes de achar uma bomba.</p>
       <div><label>Valor da aposta</label><div class="amt" data-for="mines"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
       <div><label>Quantidade de minas</label><select id="minesCount"></select></div>
@@ -410,7 +442,7 @@
   <!-- CRASH -->
   <section class="game" id="g-crash">
     <div class="controls">
-      <h2>🚀 Crash</h2>
+      <h2>Crash</h2>
       <p class="desc">O multiplicador sobe até explodir. Retire antes do crash para ganhar.</p>
       <div><label>Valor da aposta</label><div class="amt" data-for="crash"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
       <div><label>Auto retirar em (opcional)</label><input class="field" id="crashAuto" type="number" step="0.1" min="1.01" placeholder="ex: 2.00 (ponto)"></div>
@@ -426,7 +458,7 @@
   <!-- DOUBLE -->
   <section class="game" id="g-double">
     <div class="controls">
-      <h2>🎡 Double</h2>
+      <h2>Double</h2>
       <p class="desc">Escolha uma cor e gire. Vermelho e preto pagam 2×, branco paga 14×.</p>
       <div><label>Valor da aposta</label><div class="amt" data-for="double"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
       <div class="choice" id="dblChoice" style="grid-template-columns:repeat(3,1fr)">
@@ -446,7 +478,7 @@
   <!-- BACCARAT -->
   <section class="game" id="g-baccarat">
     <div class="controls">
-      <h2>🃏 Baccarat</h2>
+      <h2>Baccarat</h2>
       <p class="desc">Aposte em quem chega mais perto de 9. Jogador paga 2×, Banca 1,95×, Empate 9× (no empate, apostas em Jogador/Banca são devolvidas).</p>
       <div><label>Valor da aposta</label><div class="amt" data-for="baccarat"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
       <div class="choice" id="bacChoice" style="grid-template-columns:repeat(3,1fr)">
@@ -468,7 +500,7 @@
   <!-- DICE -->
   <section class="game" id="g-dice">
     <div class="controls">
-      <h2>🎲 Dice</h2>
+      <h2>Dice</h2>
       <p class="desc">Sorteio de 0 a 100. Escolha o alvo e se o número sai acima ou abaixo dele.</p>
       <div><label>Valor da aposta</label><div class="amt" data-for="dice"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
       <div class="choice" id="diceChoice" style="grid-template-columns:1fr 1fr">
@@ -499,26 +531,26 @@
   <!-- COIN -->
   <section class="game" id="g-coin">
     <div class="controls">
-      <h2>🪙 Cara ou Coroa</h2>
+      <h2>Cara ou Coroa</h2>
       <p class="desc">Escolha um lado e jogue a moeda. Acertou, paga 1,96×.</p>
       <div><label>Valor da aposta</label><div class="amt" data-for="coin"><input type="number" value="10" min="1"><button data-a="half">½</button><button data-a="dbl">2×</button></div></div>
       <div class="choice" id="coinChoice" style="grid-template-columns:1fr 1fr">
-        <button class="on" data-c="cara">🙂 Cara</button>
-        <button data-c="coroa">👑 Coroa</button>
+        <button class="on" data-c="cara">Cara</button>
+        <button data-c="coroa">Coroa</button>
       </div>
       <button class="btn full" id="coinBtn">Jogar moeda</button>
     </div>
     <div class="stage">
       <div class="coin-scene"><div class="coin" id="coin">
-        <div class="face"><div><div class="big">🙂</div>CARA</div></div>
-        <div class="face back"><div><div class="big">👑</div>COROA</div></div>
+        <div class="face"><div><div class="big"><svg class="i-svg" aria-hidden="true"><use href="#i-cara"/></svg></div>CARA</div></div>
+        <div class="face back"><div><div class="big"><svg class="i-svg" aria-hidden="true"><use href="#i-coroa"/></svg></div>COROA</div></div>
       </div></div>
       <div class="msg" id="coinMsg"></div>
     </div>
   </section>
 
   <div class="history" id="historico">
-    <h3>📜 Últimas jogadas</h3>
+    <h3>Últimas jogadas</h3>
     <table><thead><tr><th>Jogo</th><th>Aposta</th><th>Mult.</th><th>Resultado</th></tr></thead><tbody id="histBody"></tbody></table>
   </div>
 
@@ -558,14 +590,15 @@
     <div class="age">18+</div>
     <p><strong>TatiBet</strong> — versão de demonstração. Todos os jogos usam <strong>TatiCoins (TC)</strong>, créditos fictícios sem valor monetário. Nenhum dinheiro real é aceito ou pago.</p>
     <p style="margin-top:8px">Jogue com responsabilidade. Apostas podem causar dependência. Precisa de ajuda? Ligue 188 (CVV).</p>
+    <p style="margin-top:8px;font-size:.75rem">Fotos: Pexels. Ícones: Phosphor e Game-icons.net (CC BY 3.0).</p>
   </div>
 </footer>
 
 <nav class="bnav" aria-label="Navegação rápida">
-  <a href="#lobby"><span class="i">🏠</span>Lobby</a>
-  <a href="#jogo"><span class="i">🎮</span>Jogar</a>
-  <a href="#historico"><span class="i">📜</span>Histórico</a>
-  <button type="button" class="plus" data-refill><span class="i">🎁</span>+1.000 TC</button>
+  <a href="#lobby"><span class="i"><svg class="i-svg" aria-hidden="true"><use href="#i-house"/></svg></span>Lobby</a>
+  <a href="#jogo"><span class="i"><svg class="i-svg" aria-hidden="true"><use href="#i-controller"/></svg></span>Jogar</a>
+  <a href="#historico"><span class="i"><svg class="i-svg" aria-hidden="true"><use href="#i-clock"/></svg></span>Histórico</a>
+  <button type="button" class="plus" data-refill><span class="i"><svg class="i-svg" aria-hidden="true"><use href="#i-gift"/></svg></span>+1.000 TC</button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -618,7 +651,7 @@
   }
   function setMsg(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
 
-  $('#refill').onclick = () => { state.balance = +(state.balance + 1000).toFixed(2); save(); renderBalance(); toast('🎁 +1.000 TC grátis!'); };
+  $('#refill').onclick = () => { state.balance = +(state.balance + 1000).toFixed(2); save(); renderBalance(); toast('+1.000 TC grátis!'); };
 
   $$('.amt').forEach(box => {
     const inp = box.querySelector('input');
@@ -654,6 +687,7 @@
   for (let i = 1; i <= 24; i++) sel.innerHTML += `<option ${i===3?'selected':''}>${i}</option>`;
   const minesMult = (k, m) => { let x = 1; for (let i = 0; i < k; i++) x *= (25 - i) / (25 - m - i); return x * EDGE; };
 
+  const GEM = '<img src="img/gem.svg" alt="Diamante">', BOMB = '<img src="img/bomb.svg" alt="Bomba">';
   function buildMines(){
     const g = $('#minesGrid'); g.innerHTML = '';
     for (let i = 0; i < 25; i++){
@@ -670,20 +704,20 @@
   }
   function revealAll(){
     $$('#minesGrid .tile').forEach((t, i) => {
-      if (!t.textContent){ t.textContent = mines.bombs.has(i) ? '💣' : '💎'; t.classList.add('dim', mines.bombs.has(i) ? 'bomb' : 'gem'); }
+      if (!t.firstChild){ t.innerHTML = mines.bombs.has(i) ? BOMB : GEM; t.classList.add('dim', mines.bombs.has(i) ? 'bomb' : 'gem'); }
       t.disabled = true;
     });
   }
   function endMines(){ mines.on = false; sel.disabled = false; $('#minesBtn').textContent = 'Começar'; $('#minesBtn').className = 'btn full'; updateMinesInfo(); }
   function openTile(i, t){
-    if (!mines.on || t.textContent) return;
+    if (!mines.on || t.firstChild) return;
     if (mines.bombs.has(i)){
-      t.textContent = '💣'; t.classList.add('bomb');
+      t.innerHTML = BOMB; t.classList.add('bomb');
       settle('Mines', mines.stake, 0);
-      setMsg($('#minesMsg'), `💥 Bomba! Você perdeu ${fmt(mines.stake)} TC`, 'lose');
+      setMsg($('#minesMsg'), `Bomba! Você perdeu ${fmt(mines.stake)} TC`, 'lose');
       revealAll(); endMines(); return;
     }
-    t.textContent = '💎'; t.classList.add('gem'); t.disabled = true;
+    t.innerHTML = GEM; t.classList.add('gem'); t.disabled = true;
     mines.opened++;
     updateMinesInfo();
     $('#minesBtn').textContent = `Retirar ${fmt(mines.stake * minesMult(mines.opened, mines.count))} TC`;
@@ -692,7 +726,7 @@
   function cashMines(){
     const m = minesMult(mines.opened, mines.count);
     const p = settle('Mines', mines.stake, m);
-    setMsg($('#minesMsg'), `🎉 Você retirou ${fmt(p)} TC (${x2(m)})`, 'win');
+    setMsg($('#minesMsg'), `Você retirou ${fmt(p)} TC (${x2(m)})`, 'win');
     revealAll(); endMines();
   }
   $('#minesBtn').onclick = () => {
@@ -709,6 +743,7 @@
   /* ---------- CRASH ---------- */
   const cv = $('#crashCanvas'), ctx = cv.getContext('2d');
   const crash = { phase:'idle', stake:0, point:1, start:0, mult:1, cashed:false, auto:0 };
+  const rocket = new Image(); rocket.src = 'img/rocket.svg';
   const K = 0.00015;
   const multAt = t => Math.exp(K * t);
   function sizeCanvas(){ const r = cv.getBoundingClientRect(); if (!r.width) return; cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; drawCrash(); }
@@ -725,15 +760,21 @@
     ctx.strokeStyle = boom ? '#ff4d5e' : '#19e68c'; ctx.lineWidth = 4 * d; ctx.stroke();
     ctx.lineTo(px(elapsed), H - 30*d); ctx.lineTo(px(0), H - 30*d); ctx.closePath();
     ctx.fillStyle = boom ? 'rgba(255,77,94,.12)' : 'rgba(25,230,140,.12)'; ctx.fill();
-    ctx.font = `${28 * d}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(boom ? '💥' : '🚀', px(elapsed), py(crash.mult) - 6 * d);
+    const ex = px(elapsed), ey = py(crash.mult);
+    if (boom){
+      const g = ctx.createRadialGradient(ex, ey, 0, ex, ey, 46 * d);
+      g.addColorStop(0, '#fff3c4'); g.addColorStop(.25, '#ffb02e'); g.addColorStop(.6, 'rgba(255,77,94,.55)'); g.addColorStop(1, 'rgba(255,77,94,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ex, ey, 46 * d, 0, 7); ctx.fill();
+    } else if (rocket.complete && rocket.naturalWidth){
+      ctx.save(); ctx.translate(ex, ey); ctx.rotate(.9); ctx.drawImage(rocket, -16 * d, -24 * d, 32 * d, 48 * d); ctx.restore();
+    }
   }
   function crashCashout(){
     if (crash.phase !== 'running' || crash.cashed) return;
     crash.cashed = true;
     const m = Math.floor(crash.mult * 100) / 100;
     const p = settle('Crash', crash.stake, m);
-    setMsg($('#crashMsg'), `🎉 Retirou em ${x2(m)} — +${fmt(p)} TC`, 'win');
+    setMsg($('#crashMsg'), `Retirou em ${x2(m)} — +${fmt(p)} TC`, 'win');
     $('#crashBtn').disabled = true; $('#crashBtn').textContent = 'Aguardando...';
   }
   function crashLoop(now){
@@ -743,7 +784,7 @@
     if (crash.mult >= crash.point){
       crash.mult = crash.point; crash.phase = 'crashed';
       $('#crashMult').textContent = x2(crash.point); $('#crashMult').classList.add('boom');
-      if (!crash.cashed){ settle('Crash', crash.stake, 0); setMsg($('#crashMsg'), `💥 Crash em ${x2(crash.point)} — perdeu ${fmt(crash.stake)} TC`, 'lose'); }
+      if (!crash.cashed){ settle('Crash', crash.stake, 0); setMsg($('#crashMsg'), `Crash em ${x2(crash.point)} — perdeu ${fmt(crash.stake)} TC`, 'lose'); }
       const h = $('#crashHist'); h.insertAdjacentHTML('afterbegin', `<span class="chip ${crash.point >= 2 ? 'g' : 'r'}">${x2(crash.point)}</span>`);
       while (h.children.length > 12) h.lastChild.remove();
       drawCrash();
@@ -800,7 +841,7 @@
     const m = c === pick ? (c === 'white' ? 14 : 2) : 0;
     const p = settle('Double', s, m);
     const name = {red:'Vermelho', black:'Preto', white:'Branco'}[c];
-    setMsg($('#dblMsg'), m ? `🎉 Deu ${name}! +${fmt(p)} TC` : `Deu ${name}. Você perdeu ${fmt(s)} TC`, m ? 'win' : 'lose');
+    setMsg($('#dblMsg'), m ? `Deu ${name}! +${fmt(p)} TC` : `Deu ${name}. Você perdeu ${fmt(s)} TC`, m ? 'win' : 'lose');
     const h = $('#dblHist'); h.insertAdjacentHTML('afterbegin', `<span class="dot c-${c}">${c === 'white' ? '★' : ''}</span>`);
     while (h.children.length > 16) h.lastChild.remove();
     dblBusy = false; $('#dblBtn').disabled = false; delete $('#dblChoice').dataset.lock;
@@ -808,7 +849,7 @@
 
   /* ---------- BACCARAT ---------- */
   const bacPick = choice('bacChoice');
-  const SUITS = ['♠','♥','♦','♣'], RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  const SUITS = ['♠\uFE0E','♥\uFE0E','♦\uFE0E','♣\uFE0E'], RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
   const draw = () => ({ r: RANKS[Math.floor(Math.random()*13)], s: SUITS[Math.floor(Math.random()*4)] });
   const val = c => c.r === 'A' ? 1 : ['10','J','Q','K'].includes(c.r) ? 0 : +c.r;
   const total = h => h.reduce((t, c) => t + val(c), 0) % 10;
@@ -821,7 +862,7 @@
     [hp, hb].forEach(h => { h.querySelector('.cards').innerHTML = ''; h.querySelector('.tot').textContent = '–'; h.classList.remove('winner'); });
     const deal = async (arr, el) => {
       const c = draw(); arr.push(c);
-      const red = c.s === '♥' || c.s === '♦';
+      const red = c.s[0] === '♥' || c.s[0] === '♦';
       el.querySelector('.cards').insertAdjacentHTML('beforeend', `<div class="card ${red?'r':''}"><span>${c.r}${c.s}</span><span>${c.r}${c.s}</span></div>`);
       el.querySelector('.tot').textContent = total(arr);
       await sleep(550);
@@ -845,7 +886,7 @@
     else if (res === 'tie') m = 1; // empate devolve a aposta
     const p = settle('Baccarat', s, m);
     const name = {player:'Jogador vence', banker:'Banca vence', tie:'Empate'}[res];
-    if (m > 1) setMsg($('#bacMsg'), `🎉 ${name} (${fp} a ${fb})! +${fmt(p)} TC`, 'win');
+    if (m > 1) setMsg($('#bacMsg'), `${name} (${fp} a ${fb})! +${fmt(p)} TC`, 'win');
     else if (m === 1) setMsg($('#bacMsg'), `${name} — aposta devolvida.`);
     else setMsg($('#bacMsg'), `${name} (${fp} a ${fb}). Você perdeu ${fmt(s)} TC`, 'lose');
     bacBusy = false; $('#bacBtn').disabled = false; delete $('#bacChoice').dataset.lock;
@@ -880,7 +921,7 @@
     const win = diceMode() === 'under' ? roll < diceTgt() : roll > diceTgt();
     const p = settle('Dice', s, win ? diceMult() : 0);
     el.style.color = win ? 'var(--brand)' : 'var(--red)';
-    setMsg($('#diceMsg'), win ? `🎉 Ganhou! +${fmt(p)} TC` : `Não foi dessa vez. -${fmt(s)} TC`, win ? 'win' : 'lose');
+    setMsg($('#diceMsg'), win ? `Ganhou! +${fmt(p)} TC` : `Não foi dessa vez. -${fmt(s)} TC`, win ? 'win' : 'lose');
     diceBusy = false; $('#diceBtn').disabled = false; tgt.disabled = false; delete $('#diceChoice').dataset.lock;
   };
 
@@ -897,7 +938,7 @@
     await sleep(1700);
     const win = res === coinPick();
     const p = settle('Cara ou Coroa', s, win ? 1.96 : 0);
-    setMsg($('#coinMsg'), win ? `🎉 Deu ${res}! +${fmt(p)} TC` : `Deu ${res}. Você perdeu ${fmt(s)} TC`, win ? 'win' : 'lose');
+    setMsg($('#coinMsg'), win ? `Deu ${res}! +${fmt(p)} TC` : `Deu ${res}. Você perdeu ${fmt(s)} TC`, win ? 'win' : 'lose');
     coinBusy = false; $('#coinBtn').disabled = false; delete $('#coinChoice').dataset.lock;
   };
 

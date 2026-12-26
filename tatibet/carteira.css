@@ -86,3 +86,5 @@
 
 /* deixa o toast do site visível por cima do modal da carteira */
 #toast.toast{z-index:120}
+
+.cw-ok{color:var(--brand,#19e68c)}.cw-ok .i-svg{width:56px;height:56px;margin:0 auto 6px}

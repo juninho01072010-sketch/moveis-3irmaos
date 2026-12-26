@@ -33,10 +33,10 @@
   /* ---------- HTML ---------- */
   var html =
     '<div class="cw-modal" role="dialog" aria-modal="true" aria-labelledby="cwTitle">' +
-      '<div class="cw-head"><h2 id="cwTitle">💼 Carteira</h2>' +
+      '<div class="cw-head"><h2 id="cwTitle">Carteira</h2>' +
         '<div class="cw-bal">Saldo: <b id="cwBal">0,00</b> TC</div>' +
         '<button class="cw-x" id="cwClose" aria-label="Fechar">×</button></div>' +
-      '<div class="cw-warn">⚠️ ' + AVISO + '</div>' +
+      '<div class="cw-warn">' + AVISO + '</div>' +
       '<div class="cw-tabs" role="tablist">' +
         '<button class="cw-tab cw-on" role="tab" aria-selected="true" data-tab="dep">Depositar</button>' +
         '<button class="cw-tab" role="tab" aria-selected="false" data-tab="saq">Sacar</button>' +
@@ -47,9 +47,9 @@
           '<div id="cwDepForm">' +
             '<span class="cw-label">Método (simulado)</span>' +
             '<div class="cw-methods" id="cwDepMethods">' +
-              '<button class="cw-method cw-on" aria-pressed="true" data-m="pix"><span>⚡</span>Pix</button>' +
-              '<button class="cw-method" aria-pressed="false" data-m="cartao"><span>💳</span>Cartão</button>' +
-              '<button class="cw-method" aria-pressed="false" data-m="cripto"><span>🪙</span>Cripto</button></div>' +
+              '<button class="cw-method cw-on" aria-pressed="true" data-m="pix"><span><svg class="i-svg" aria-hidden="true"><use href="#i-pix"/></svg></span>Pix</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cartao"><span><svg class="i-svg" aria-hidden="true"><use href="#i-card"/></svg></span>Cartão</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cripto"><span><svg class="i-svg" aria-hidden="true"><use href="#i-btc"/></svg></span>Cripto</button></div>' +
             '<span class="cw-label">Valor em TatiCoins</span>' +
             '<div class="cw-quick" data-for="cwDepVal"><button>20</button><button>50</button><button>100</button><button>500</button></div>' +
             '<input class="cw-input" id="cwDepVal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cwDepHint cwDepErr" value="100" style="margin-top:8px">' +
@@ -73,9 +73,9 @@
           '<div id="cwSaqForm">' +
             '<span class="cw-label">Destino (simulado)</span>' +
             '<div class="cw-methods" id="cwSaqMethods">' +
-              '<button class="cw-method cw-on" aria-pressed="true" data-m="pix"><span>⚡</span>Pix</button>' +
-              '<button class="cw-method" aria-pressed="false" data-m="cartao"><span>💳</span>Cartão</button>' +
-              '<button class="cw-method" aria-pressed="false" data-m="cripto"><span>🪙</span>Cripto</button></div>' +
+              '<button class="cw-method cw-on" aria-pressed="true" data-m="pix"><span><svg class="i-svg" aria-hidden="true"><use href="#i-pix"/></svg></span>Pix</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cartao"><span><svg class="i-svg" aria-hidden="true"><use href="#i-card"/></svg></span>Cartão</button>' +
+              '<button class="cw-method" aria-pressed="false" data-m="cripto"><span><svg class="i-svg" aria-hidden="true"><use href="#i-btc"/></svg></span>Cripto</button></div>' +
             '<span class="cw-label">Valor em TatiCoins</span>' +
             '<div class="cw-quick" data-for="cwSaqVal"><button>20</button><button>50</button><button>100</button><button>500</button></div>' +
             '<input class="cw-input" id="cwSaqVal" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cwSaqHint cwSaqErr" value="50" style="margin-top:8px">' +
@@ -131,9 +131,9 @@
     var w = W();
     if (!w || !w.credit(v)) { $('#cwFlow').innerHTML = '<div class="cw-big" style="color:var(--red,#ff4d5e)">Falha na simulação</div><button class="cw-go cw-alt" data-back="dep">Voltar</button>'; busy = false; return; }
     addHist('deposito', metodo, v, extra);
-    toast('✅ Depósito simulado: +' + fmt(v) + ' TC');
+    toast('Depósito simulado: +' + fmt(v) + ' TC');
     $('#cwFlow').innerHTML =
-      '<div style="font-size:2.4rem">✅</div><div class="cw-big cw-okc">+' + fmt(v) + ' TC</div>' +
+      '<div class="cw-ok"><svg class="i-svg" aria-hidden="true"><use href="#i-check"/></svg></div><div class="cw-big cw-okc">+' + fmt(v) + ' TC</div>' +
       '<div class="cw-hint">Depósito simulado concluído via ' + esc(METODOS[metodo]) + '. Nenhum valor real foi cobrado.</div>' +
       '<button class="cw-go" data-back="dep">Novo depósito</button>';
     busy = false; renderBal();
@@ -158,7 +158,7 @@
         '<button class="cw-go cw-alt" id="cwCancel">Cancelar</button>';
       drawFakeQR($('#cwQR'));
       $('#cwCopy').onclick = function () {
-        var done = function () { toast('📋 Código de exemplo copiado (não é Pix real).'); };
+        var done = function () { toast('Código de exemplo copiado (não é Pix real).'); };
         try { navigator.clipboard.writeText(code).then(done, function () { $('#cwPixCode').select(); done(); }); }
         catch (e) { $('#cwPixCode').select(); done(); }
       };
@@ -213,9 +213,9 @@
     f.innerHTML = '<div class="cw-spin"></div><div class="cw-big">Processando saque…</div><div class="cw-hint">' + fmt(v) + ' TC via ' + esc(METODOS[saqM]) + ' (simulado)</div>';
     later(function () {
       addHist('saque', saqM, v);
-      toast('✅ Saque simulado concluído: -' + fmt(v) + ' TC');
+      toast('Saque simulado concluído: -' + fmt(v) + ' TC');
       f.innerHTML =
-        '<div style="font-size:2.4rem">✅</div><div class="cw-big cw-okc">Saque simulado concluído</div>' +
+        '<div class="cw-ok"><svg class="i-svg" aria-hidden="true"><use href="#i-check"/></svg></div><div class="cw-big cw-okc">Saque simulado concluído</div>' +
         '<div class="cw-big" style="color:var(--red,#ff4d5e)">-' + fmt(v) + ' TC</div>' +
         '<div class="cw-hint">Os TatiCoins saíram do saldo. Nenhum valor real foi pago.</div>' +
         '<button class="cw-go" data-back="saq">Novo saque</button>';
@@ -291,7 +291,7 @@
     /* botão no cabeçalho, ou flutuante */
     var btn = document.createElement('button');
     btn.type = 'button'; btn.id = 'cwOpen'; btn.className = 'cw-open-btn';
-    btn.innerHTML = '💼 <span class="cw-txt">Carteira</span>';
+    btn.innerHTML = '<svg class="i-svg" aria-hidden="true"><use href="#i-wallet"/></svg><span class="cw-txt">Carteira</span>';
     btn.setAttribute('aria-label', 'Abrir carteira (simulada)');
     var bal = document.getElementById('balance');
     var bar = (bal && bal.closest('.bar')) || document.querySelector('.bar');
