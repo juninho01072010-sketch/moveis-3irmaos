@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" width="360" height="96" role="img" aria-label="TatiBet">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3dffa8"/><stop offset="1" stop-color="#0fb36b"/></linearGradient>
+    <linearGradient id="lgd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f0a800"/></linearGradient>
+  </defs>
+  <g transform="translate(48 48)">
+    <circle r="40" fill="url(#lgd)"/>
+    <circle r="33" fill="none" stroke="#0b0f14" stroke-width="3" stroke-dasharray="6 5" opacity=".55"/>
+    <circle r="26" fill="#0b0f14"/>
+    <path d="M-14-13h28v8h-9.5v24h-9v-24H-14z" fill="url(#lg)"/>
+    <circle cx="17" cy="-20" r="5" fill="#ff4d5e"/>
+  </g>
+  <text x="100" y="63" font-family="Arial Black,Segoe UI,Arial,sans-serif" font-weight="900" font-size="46" letter-spacing="-1.5" fill="#ffffff">Tati<tspan fill="url(#lg)">Bet</tspan></text>
+  <rect x="102" y="74" width="232" height="4" rx="2" fill="url(#lgd)" opacity=".85"/>
+</svg>
